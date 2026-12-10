@@ -6,7 +6,9 @@ Với cùng tài khoản, khi bài báo **Đã đồng bộ**, mục **Làm ti�
 
 Câu nhiều ý được tính một câu gốc. Kết quả hiển thị riêng số ý đúng và điểm của câu. Nút **Báo lỗi nội dung** gắn ghi chú với câu hoặc ý cụ thể. Trong phần quản trị, có thể xem lại ghi chú, lịch sử sửa và bản xem trước của bộ câu sắp nhập.
 
-Trong **Cài đặt**, chủ trang tạo bản sao rồi chọn **Tải gói đầy đủ** để lưu dữ liệu cùng nội dung tệp lên thiết bị. **Nhập gói từ thiết bị** kiểm tra SHA-256 của danh mục và tệp, sau đó thêm một bản sao để chủ trang chủ động khôi phục. Khi khôi phục, hệ thống tạo điểm sao lưu trước và gộp bản ghi theo khóa.
+Trong **Cài đặt**, chủ trang tạo bản sao rồi chọn **Tải gói đầy đủ** để lưu dữ liệu cùng nội dung tệp lên thiết bị. **Nhập gói từ thiết bị** kiểm tra SHA-256 của danh mục và tệp, sau đó thêm một bản sao để chủ trang chủ động khôi phục. Khi khôi phục, hệ thống tạo điểm sao lưu trước và gộp bản ghi theo khóa. Tiến độ của người học không bị lùi: bài đã nộp, bài viết và thẻ học mới hơn bản sao được giữ nguyên. Bản ghi trùng tên hoặc trùng đề với một bản ghi khác, hoặc thiếu mục cha, được bỏ qua và liệt kê sau khi khôi phục; bản sao được kiểm tra trước khi tạo điểm khôi phục.
+
+Khi chủ trang xóa một câu hỏi, câu được lưu vào lịch sử sửa và không tự quay lại khi nội dung trong `content/added` cập nhật (tương tự với chương và môn đã xóa). Trong lúc người học đang làm bài thi của một chương, trang đáp án trắc nghiệm của chương đó bị khóa cho đến khi nộp bài. Thẻ học tính hạn ôn theo ngày: thẻ đến hạn trong hôm nay hiện ngay từ đầu ngày.
 
 Website ôn tập cá nhân bằng tiếng Việt với ngân hàng câu hỏi, bài thi, tự luận và thư viện tài liệu. Bản hosted dùng Cloudflare Worker, D1 và R2 do ChatGPT Sites quản lý. Quyền quản trị được kiểm tra phía máy chủ bằng email đăng nhập ChatGPT của chủ website, đối chiếu với biến môi trường bí mật `QUIZ_OWNER_EMAIL`. Người học đăng nhập có dữ liệu bài làm riêng.
 

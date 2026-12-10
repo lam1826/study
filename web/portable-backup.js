@@ -126,8 +126,8 @@ function bindPortableBackup(){
     finally{busy=false;controls.forEach(el=>el.disabled=false);}
   };
   for(const button of main.querySelectorAll('[data-portable]'))button.addEventListener('click',()=>run(()=>downloadPortableBackup(button.dataset.portable,status)));
-  // "Khôi phục" is handled here, in the capture phase, so the click does not
-  // also reach the older per-button handler that settingsPage() binds.
+  // "Khôi phục" is handled only here (settingsPage loads this file for the owner):
+  // it shows skipped records and refreshes the backup list after success or failure.
   section.closest('section')?.addEventListener('click',event=>{
     const button=event.target.closest('[data-restore]');
     if(!button)return;

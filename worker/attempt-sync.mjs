@@ -23,7 +23,7 @@ function reconcilePick(question, base, mine, theirs) {
 
 async function syncAttemptChanges(db, entry, owner, payload) {
   const items=JSON.parse(entry.items), changes=payload.changes;
-  needed(Array.isArray(changes) && changes.length<=100 && (changes.length || payload.position),'Thay đổi bài làm không hợp lệ.');
+  needed(Array.isArray(changes) && changes.length<=100 && (changes.length || payload.position) && changes.every(change=>change && typeof change==='object'),'Thay đổi bài làm không hợp lệ.');
   needed(!payload.position || items.some(q=>q.id===payload.position),'Vị trí câu không thuộc bài này.');
   needed(new Set(changes.map(c=>c?.question)).size===changes.length,'Câu bị lặp trong một lần lưu.');
   for (let retry=0; retry<5; retry++) {
@@ -39,6 +39,8 @@ async function syncAttemptChanges(db, entry, owner, payload) {
         const picks=selectedIds(option);
         needed((typeof option==='string' || Array.isArray(option)) && new Set(picks).size===picks.length && picks.every(value=>q.options.some(o=>o.id===value)) && (selectedIds(q.correct).length>1 || picks.length<=1),'Phương án không hợp lệ.');
         if (q.parts) needed(Array.isArray(option) && q.parts.every(part=>part.optionIds.filter(id=>picks.includes(id)).length<=1),'Mỗi ý chỉ được chọn một phương án.');
+        // The base is an answer this server sent, so it names known options only.
+        needed(selectedIds(change.base).every(value=>q.options.some(o=>o.id===value)),'Thay đổi bài làm không hợp lệ.');
         const remote=answers[question] ?? [];
         const merged=reconcilePick(q,change.base,option,remote);
         const practiceSingleLocked=config.mode!=='exam' && !q.parts && selectedIds(q.correct).length===1 && selectedIds(remote).length>0 && !comparePicks(remote,option);

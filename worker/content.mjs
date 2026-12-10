@@ -15,13 +15,50 @@ export async function ensureCourseContent(env) {
   })().catch(error => {contentReady = null; throw error;});
   return contentReady;
 }
+// Pages that read the catalog stay usable when an import step fails: the
+// error is logged, the rows already stored are served, and the next request
+// retries (a failed import is forgotten above).
+export async function ensureCourseContentOrLog(env) {
+  try { await ensureCourseContent(env); }
+  catch (error) { console.error('Content import failed', error); }
+}
+// The original subjects: created by the first import, described once. Only
+// empty texts are filled, so the owner's own wording stays.
+const courseSubjects = [
+  {id:'history', title:'Lịch sử Đảng Cộng sản Việt Nam', description:'Các giai đoạn lịch sử, chủ trương và vai trò lãnh đạo của Đảng.', icon:'▤'},
+  {id:'lan', title:'Công nghệ mạng LAN', description:'Mạng chuyển mạch, VLAN, cấu hình và vận hành mạng LAN.', icon:'⌘'},
+  {id:'distributed', title:'Phát triển ứng dụng phân tán', description:'Mô hình giao tiếp, API và vận hành ứng dụng phân tán.', icon:'◇'}
+];
+const courseTextUpdates = sql => [
+  ...Object.entries(chapterOverviews).map(([id,overview])=>sql("UPDATE chapters SET overview=? WHERE id=? AND overview=''",overview,id)),
+  ...courseSubjects.map(s=>sql("UPDATE subjects SET description=?,icon=? WHERE id=? AND description=''",s.description,s.icon,s.id))
+];
+// Owner deletions leave markers in content_imports ('deleted-question:<id>',
+// 'deleted-chapter:<id>', 'deleted-subject:<id>'; no schema change), so a later
+// content revision never brings a deleted item back. Returns null when the
+// revision is already imported, else the markers (same D1 round trip).
+async function pendingImport(env, revision) {
+  const [done, deleted] = (await env.DB.batch([
+    env.DB.prepare('SELECT revision FROM content_imports WHERE revision=?').bind(revision),
+    env.DB.prepare("SELECT revision FROM content_imports WHERE revision LIKE 'deleted-%'").bind()
+  ])).map(result => result.results || []);
+  if (done.length) return null;
+  const markers = new Set(deleted.map(row => row.revision));
+  return {subject:id => markers.has('deleted-subject:'+id), chapter:id => markers.has('deleted-chapter:'+id), question:id => markers.has('deleted-question:'+id)};
+}
+// The full question row as archived in question_edits (owner edits, source
+// corrections and deletions use the same shape).
+const questionArchiveColumns = ['id','chapter','kind','tier','prompt','normalized','explanation','options','correct','sources','code','key_points'];
+const questionArchiveSQL = 'json_object(' + questionArchiveColumns.map(column => "'"+column+"',"+column).join(',') + ')';
 async function importCourse(env) {
   const sql = (q,...args) => env.DB.prepare(q).bind(...args);
-  if (await sql('SELECT revision FROM content_imports WHERE revision=?',courseContent.revision).first()) return;
-  const subjects = [['history','Lịch sử Đảng Cộng sản Việt Nam'],['lan','Công nghệ mạng LAN'],['distributed','Phát triển ứng dụng phân tán']];
-  await env.DB.batch(subjects.map(([id,title])=>sql('INSERT OR IGNORE INTO subjects (id,title) VALUES (?,?)',id,title)));
-  await env.DB.batch(courseContent.chapters.map(c=>sql('INSERT INTO chapters (id,subject,title) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title',c.id,c.subject,c.title)));
-  const statements = courseContent.questions.map(q=>sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(chapter,kind,normalized) DO NOTHING',q.id,q.chapter,q.kind,q.tier,q.prompt,q.normalized,q.explanation,JSON.stringify(q.options),Array.isArray(q.correct)?JSON.stringify(q.correct):q.correct,JSON.stringify(q.sources)));
+  const deleted = await pendingImport(env, courseContent.revision);
+  if (!deleted) return;
+  const subjects = courseSubjects.filter(s=>!deleted.subject(s.id)), chapters = courseContent.chapters.filter(c=>!deleted.chapter(c.id));
+  if (subjects.length) await env.DB.batch(subjects.map(s=>sql('INSERT OR IGNORE INTO subjects (id,title) VALUES (?,?)',s.id,s.title)));
+  // A chapter needs its subject row (D1 enforces the foreign key).
+  if (chapters.length) await env.DB.batch(chapters.map(c=>sql('INSERT INTO chapters (id,subject,title) SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM subjects WHERE id=?) ON CONFLICT(id) DO UPDATE SET title=excluded.title ON CONFLICT DO NOTHING',c.id,c.subject,c.title,c.subject)));
+  const statements = courseContent.questions.filter(q=>!deleted.question(q.id)).map(q=>sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources) SELECT ?,?,?,?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM chapters WHERE id=?) ON CONFLICT DO NOTHING',q.id,q.chapter,q.kind,q.tier,q.prompt,q.normalized,q.explanation,JSON.stringify(q.options),Array.isArray(q.correct)?JSON.stringify(q.correct):q.correct,JSON.stringify(q.sources),q.chapter));
   for(let start=0;start<statements.length;start+=50) await env.DB.batch(statements.slice(start,start+50));
   await sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',courseContent.revision,Date.now()).run();
 }
@@ -31,19 +68,23 @@ async function importCourse(env) {
 // revision. A question whose prompt already exists in its chapter is left as
 // it is; a chapter that already exists keeps its title; questions for a
 // chapter that could not be created (e.g. the same title under another id)
-// are skipped instead of failing the import.
+// are skipped instead of failing the import. A subject whose title the owner
+// already uses under another id is skipped too (UNIQUE subjects.title), and
+// so are its chapters. Items the owner deleted are never re-created.
 async function importAddedQuestions(env) {
   const sql = (q,...args) => env.DB.prepare(q).bind(...args);
   const revision = addedQuestions.revision;
-  if (await sql('SELECT revision FROM content_imports WHERE revision=?',revision).first()) return;
-  if (addedQuestions.subjects.length) {
-    await env.DB.batch(addedQuestions.subjects.map(s => sql('INSERT INTO subjects (id,title,description) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING',s.id,s.title,s.description)));
-  }
-  if (addedQuestions.chapters.length) await env.DB.batch(addedQuestions.chapters.map(c=>sql('INSERT OR IGNORE INTO chapters (id,subject,title) VALUES (?,?,?)',c.id,c.subject,c.title)));
+  const deleted = await pendingImport(env, revision);
+  if (!deleted) return;
+  const subjects = addedQuestions.subjects.filter(s => !deleted.subject(s.id));
+  if (subjects.length) await env.DB.batch(subjects.map(s => sql('INSERT OR IGNORE INTO subjects (id,title,description) VALUES (?,?,?)',s.id,s.title,s.description)));
+  // A chapter needs its subject row (D1 enforces the foreign key).
+  const newChapters = addedQuestions.chapters.filter(c => !deleted.chapter(c.id));
+  if (newChapters.length) await env.DB.batch(newChapters.map(c=>sql('INSERT OR IGNORE INTO chapters (id,subject,title) SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM subjects WHERE id=?)',c.id,c.subject,c.title,c.subject)));
   const chapters = new Set((await sql('SELECT id FROM chapters').all()).results.map(row=>row.id));
   // Source files are not part of the bundle (see sourceDocuments). Questions
   // keep their source IDs as written: the pages skip IDs not uploaded yet.
-  const statements = addedQuestions.questions.filter(q=>chapters.has(q.chapter)).map(q=>sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',
+  const statements = addedQuestions.questions.filter(q=>chapters.has(q.chapter) && !deleted.question(q.id)).map(q=>sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',
     q.id,q.chapter,q.kind,q.tier,q.prompt,q.normalized,q.explanation,JSON.stringify(q.parts ? {format:q.format,parts:q.parts,options:q.options} : q.options),Array.isArray(q.correct)?JSON.stringify(q.correct):q.correct,JSON.stringify(q.sources)));
   for(let start=0;start<statements.length;start+=50) await env.DB.batch(statements.slice(start,start+50));
   await applySourceQuestionUpdates(env);
@@ -61,8 +102,7 @@ async function applySourceQuestionUpdates(env) {
   const marker = update.revision;
   const sql = (query,...params) => env.DB.prepare(query).bind(...params);
   if (await sql('SELECT revision FROM content_imports WHERE revision=?',marker).first()) return;
-  const columns = ['id','chapter','kind','tier','prompt','normalized','explanation','options','correct','sources','code','key_points'];
-  const archive = 'json_object(' + columns.map(column => "'"+column+"',"+column).join(',') + ')';
+  const archive = questionArchiveSQL;
   const pending = "NOT EXISTS (SELECT 1 FROM content_imports WHERE revision=?)";
   const statements = [];
   for (const q of addedQuestions.questions.filter(question => update.chapters.includes(question.chapter))) {
@@ -93,7 +133,7 @@ export function sourceDocuments() {
 // Listed files whose chapter exists but which are not on the site yet.
 // One D1 round trip after the content import check.
 export async function pendingSourceDocuments(env) {
-  await ensureCourseContent(env);
+  await ensureCourseContentOrLog(env);
   const [present, chapters] = (await env.DB.batch([
     env.DB.prepare('SELECT id FROM documents').bind(), env.DB.prepare('SELECT id,title FROM chapters').bind()
   ])).map(result => result.results || []);
@@ -106,14 +146,23 @@ export async function storeSourceDocument(env, doc, bytes) {
   if (bytes.byteLength !== doc.size) return {error:'Kích thước tệp không đúng.', status:400};
   const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
   if (hash !== doc.sha256) return {error:'Nội dung tệp không khớp nguồn.', status:400};
-  await ensureCourseContent(env);
-  const [present, chapter] = (await env.DB.batch([
-    env.DB.prepare('SELECT id FROM documents WHERE id=?').bind(doc.id), env.DB.prepare('SELECT id FROM chapters WHERE id=?').bind(doc.chapter)
+  await ensureCourseContentOrLog(env);
+  const [present, chapter, keyUsed] = (await env.DB.batch([
+    env.DB.prepare('SELECT id FROM documents WHERE id=?').bind(doc.id), env.DB.prepare('SELECT id FROM chapters WHERE id=?').bind(doc.chapter),
+    env.DB.prepare('SELECT id FROM documents WHERE storage_key=?').bind(doc.storage_key)
   ])).map(result => result.results || []);
   if (present.length) return {ok:true, id:doc.id, alreadyImported:true};
   if (!chapter.length) return {error:'Chương của tài liệu chưa có trên website.', status:404};
-  await env.BUCKET.put(doc.storage_key, bytes, {httpMetadata:{contentType:doc.mime}});
-  await env.DB.prepare('INSERT OR IGNORE INTO documents (id,chapter,title,filename,mime,storage_key) VALUES (?,?,?,?,?,?)').bind(doc.id,doc.chapter,doc.title,doc.filename,doc.mime,doc.storage_key).run();
+  // storage_key is UNIQUE: the same file listed under another id (or an older
+  // id of this file) keeps its row, and this one gets its own key.
+  const key = keyUsed.length ? 'sources/'+doc.id+'/'+doc.sha256 : doc.storage_key;
+  await env.BUCKET.put(key, bytes, {httpMetadata:{contentType:doc.mime}});
+  const saved = await env.DB.prepare('INSERT OR IGNORE INTO documents (id,chapter,title,filename,mime,storage_key) VALUES (?,?,?,?,?,?)').bind(doc.id,doc.chapter,doc.title,doc.filename,doc.mime,key).run();
+  if (!saved.meta?.changes) {
+    // A parallel upload of the same file won; anything else is not stored.
+    if (await env.DB.prepare('SELECT id FROM documents WHERE id=?').bind(doc.id).first()) return {ok:true, id:doc.id, alreadyImported:true};
+    return {error:'Chưa lưu được tài liệu. Hãy thử lại.', status:409};
+  }
   return {ok:true, id:doc.id, sha256:hash};
 }
 export async function importSourceDocument(request,env) {
@@ -121,7 +170,9 @@ export async function importSourceDocument(request,env) {
   // exact source files, checked against their SHA-256 fingerprints.
   const header = request.headers.get('Authorization') || '';
   const expected = env.CONTENT_IMPORT_TOKEN ? 'Bearer '+env.CONTENT_IMPORT_TOKEN : '';
-  if (!expected || Date.now()>=Number(env.CONTENT_IMPORT_EXPIRES_AT || 0) || header.length!==expected.length) return Response.json({error:'Không được phép.'},{status:403});
+  // The expiry must be a number (ms since epoch); anything else never opens the route.
+  const expires = Number(env.CONTENT_IMPORT_EXPIRES_AT);
+  if (!expected || !Number.isFinite(expires) || Date.now()>=expires || header.length!==expected.length) return Response.json({error:'Không được phép.'},{status:403});
   let mismatch=0;
   for(let i=0;i<expected.length;i++) mismatch |= header.charCodeAt(i)^expected.charCodeAt(i);
   if(mismatch) return Response.json({error:'Không được phép.'},{status:403});
@@ -140,9 +191,7 @@ async function updateExplanations(env) {
   if(await sql('SELECT revision FROM content_imports WHERE revision=?',revision).first()) return;
   const statements=courseContent.questions.filter(q=>q.kind==='quiz' && courseExplanations[q.id]).map(q=>sql('UPDATE questions SET explanation=? WHERE id=? AND normalized=?',courseExplanations[q.id],q.id,q.normalized));
   for(let i=0;i<statements.length;i+=50) await env.DB.batch(statements.slice(i,i+50));
-  await env.DB.batch(Object.entries(chapterOverviews).map(([id,overview])=>sql("UPDATE chapters SET overview=? WHERE id=? AND overview=''",overview,id)));
- await env.DB.batch([['history','Các giai đoạn lịch sử, chủ trương và vai trò lãnh đạo của Đảng.','▤'],['lan','Mạng chuyển mạch, VLAN, cấu hình và vận hành mạng LAN.','⌘'],['distributed','Mô hình giao tiếp, API và vận hành ứng dụng phân tán.','◇']].map(([id,description,icon])=>sql("UPDATE subjects SET description=?,icon=? WHERE id=? AND description=''",description,icon,id)));
- await sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',revision,Date.now()).run();
+  await env.DB.batch([...courseTextUpdates(sql), sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',revision,Date.now())]);
 }
 
 async function updateEssayGuides(env) {
@@ -152,7 +201,5 @@ async function updateEssayGuides(env) {
  await sql("UPDATE essays SET status=CASE WHEN learned=1 THEN 'mastered' WHEN length(trim(draft))>0 THEN 'answered' ELSE status END WHERE status='unseen'").run();
  const statements=courseContent.questions.filter(q=>q.kind==='essay'&&essayGuides[q.id]).map(q=>{const g=essayGuides[q.id];return sql('UPDATE questions SET explanation=?,code=?,key_points=? WHERE id=? AND normalized=?',g.explanation,g.code,JSON.stringify(g.key_points),q.id,q.normalized);});
  for(let i=0;i<statements.length;i+=40)await env.DB.batch(statements.slice(i,i+40));
- await env.DB.batch(Object.entries(chapterOverviews).map(([id,overview])=>sql("UPDATE chapters SET overview=? WHERE id=? AND overview=''",overview,id)));
- await env.DB.batch([['history','Các giai đoạn lịch sử, chủ trương và vai trò lãnh đạo của Đảng.','▤'],['lan','Mạng chuyển mạch, VLAN, cấu hình và vận hành mạng LAN.','⌘'],['distributed','Mô hình giao tiếp, API và vận hành ứng dụng phân tán.','◇']].map(([id,description,icon])=>sql("UPDATE subjects SET description=?,icon=? WHERE id=? AND description=''",description,icon,id)));
- await sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',revision,Date.now()).run();
+ await env.DB.batch([...courseTextUpdates(sql), sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',revision,Date.now())]);
 }

@@ -120,8 +120,10 @@ select { text-overflow: ellipsis; }
 select[multiple] { min-height: 110px; }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; margin-bottom: .5rem; }
 .list { display: grid; gap: .75rem; }
+.list > * { min-width: 0; }
 .listitem { display: flex; align-items: center; justify-content: space-between; gap: .9rem 1.2rem; flex-wrap: wrap; }
-.listitem > div:first-child { flex: 1 1 240px; min-width: 0; }
+/* Long file names (no spaces) wrap instead of widening the page on phones. */
+.listitem > div:first-child { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
 .listitem h3 { margin: 0 0 .3rem; overflow-wrap: anywhere; }
 .listitem small { overflow-wrap: anywhere; }
 .chapter-list .actions { flex-shrink: 0; }
@@ -262,6 +264,16 @@ details summary { cursor: pointer; padding: .4rem 0; }
 .admin-tabs button { font-size: .85rem; color: var(--muted); }
 .admin-tabs [aria-selected="true"] { background: var(--soft); color: var(--blue); border-color: var(--blue); }
 .admin-panel.section { margin-top: 0; }
+/* Source files declared by the content but not uploaded yet (Quản trị → Tài liệu). */
+.source-pending { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 1.2rem; min-width: 0; }
+.source-pending h3 { margin: 0 0 .4rem; display: flex; align-items: center; gap: .5rem; }
+.source-pending-list, .source-results { list-style: none; margin: .8rem 0; padding: 0; display: grid; gap: .45rem; }
+.source-pending-list li { display: grid; gap: .1rem; overflow-wrap: anywhere; }
+.source-pending-list small { color: var(--muted); }
+.source-results:empty { display: none; }
+.source-results li { overflow-wrap: anywhere; }
+.source-results .is-saved { color: var(--good); }
+.source-results .is-refused { color: var(--bad); }
 @media (max-width: 680px) {
   .admin-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-tabs button { font-size: .78rem; padding: .65rem .5rem; }

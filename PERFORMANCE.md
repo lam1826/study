@@ -34,4 +34,18 @@
 ## Còn cần đo trên website thật
 
 - Độ trễ D1 thực tế (vị trí cơ sở dữ liệu so với nơi worker chạy) và việc ChatGPT Sites có chuyển tiếp phản hồi stream ngay hay gom lại rồi mới gửi. Nếu bị gom, trang vẫn đúng: lần đầu chậm hơn khoảng một lượt mạng vì phải tải JS/CSS sau HTML; từ lần sau JS/CSS lấy từ bộ nhớ đệm.
-- Thời gian khởi động worker: gói `dist/server/index.js` khoảng 1,26 MB vì chứa toàn bộ nội dung để nhập. Lần sửa này chưa động tới phần đó.
+- Thời gian khởi động worker: gói `dist/server/index.js` chứa toàn bộ nội dung để nhập.
+
+## Bản v32 (2026-12-10)
+
+| Đo trên máy (Node 24, SQLite giả lập D1) | Trước | Sau |
+|---|---|---|
+| Gói worker | 5,09 MB (nén gzip 2,37 MB) | 2,44 MB (nén 0,60 MB) |
+| Lần mở đầu tiên trên cơ sở dữ liệu mới | 186 ms, 77 lượt D1, ghi 1,9 MB vào R2 | 90 ms, 56 lượt D1, không ghi R2 |
+| Tải và chạy gói worker | 34 ms | 29 ms |
+
+- 10 tệp DOCX của `content/added` không còn nhúng dạng base64 trong worker (2,5 MB). Worker chỉ giữ dung lượng và SHA-256; chủ trang tải tệp lên một lần ở Quản trị → Tài liệu.
+- Tệp CSS/JS được dựng với xuống dòng LF, nên bản dựng từ máy Windows hay Linux cho cùng tên tệp; người học không phải tải lại khi mã không đổi.
+- Bỏ bản `/app.js` và `/style.css` không có mã băm (trang luôn dùng tên có mã băm).
+- Các lệnh sửa lời giải lúc nhập gộp thành một batch.
+- `scripts/bench-state.mjs` chạy lại được (thêm R2 giả lập). Dữ liệu trang vẫn 1 lượt D1, khoảng 5 ms với 1.082 câu.

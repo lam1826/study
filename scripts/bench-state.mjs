@@ -15,7 +15,10 @@ const db=new DatabaseSync(':memory:');
 for(const {tag} of JSON.parse(readFileSync('drizzle/meta/_journal.json','utf8')).entries)
   db.exec(readFileSync('drizzle/'+tag+'.sql','utf8'));
 let trips=0;
-const env={QUIZ_OWNER_EMAIL:'owner@example.test',DB:{
+// R2 is not measured; the stub keeps an upload or a file read from failing.
+const files=new Map();
+const BUCKET={put:async(key,value)=>{files.set(key,value);},get:async key=>files.has(key)?{body:files.get(key)}:null,delete:async key=>{files.delete(key);}};
+const env={QUIZ_OWNER_EMAIL:'owner@example.test',BUCKET,DB:{
   prepare(query){return {bind(...args){
     const statement=db.prepare(query);
     const execute=()=>/^\s*SELECT/i.test(query)?{results:statement.all(...args)}:{meta:statement.run(...args)};

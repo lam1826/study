@@ -1,0 +1,88 @@
+{
+  "id": "3dc26edc-d8d0-5689-82d5-fa7ffe781205",
+  "chapter": "requirements-2",
+  "kind": "quiz",
+  "tier": "main",
+  "prompt": "Câu 1. Các phát biểu sau đúng hay sai về Tháp yêu cầu? (nhập đáp án Đúng, hoặc Sai)",
+  "normalized": "câu 1. các phát biểu sau đúng hay sai về tháp yêu cầu? (nhập đáp án đúng, hoặc sai)",
+  "explanation": "Đối chiếu hướng truy vết, nhu cầu nghiệp vụ và tính năng sản phẩm. Hai ý giữa có khóa nguồn chưa thống nhất với các câu sau trong cùng tài liệu.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 1.",
+  "format": "trueFalseGroup",
+  "parts": [
+    {
+      "text": "Backward traceability giúp ngăn chặn gold plating — tự thêm tính năng không được yêu cầu vào hệ thống.",
+      "optionIds": [
+        "53c23b31-4b7a-5a5b-94b6-0c6445786922",
+        "774cb339-4cf5-5c88-9ebf-0028874d6a51"
+      ],
+      "explanation": "Truy vết ngược nối một tính năng hoặc hạng mục triển khai với nhu cầu đã thống nhất. Khi không tìm thấy nhu cầu tương ứng, nhóm có thể phát hiện phần được tự ý thêm vào."
+    },
+    {
+      "text": "Tầng NEED trả lời câu hỏi “Tại sao chúng ta cần hệ thống này?”",
+      "optionIds": [
+        "68bd216f-6460-5b1f-abfc-7e7515fc9de0",
+        "87be00da-38e6-5a15-9f05-f4199f0d92dc"
+      ],
+      "explanation": "Lưu ý: Tệp đánh dấu ý này là Sai, trong khi câu 12 và câu 16 ý 2 của chính tệp xác định NEED giải thích vì sao cần hệ thống. Khi học khái niệm, hãy đối chiếu hai câu đó."
+    },
+    {
+      "text": "Tầng FEAT mô tả cách thức / giải pháp hệ thống thực hiện tính năng.",
+      "optionIds": [
+        "de153fef-9df4-53d8-a70d-fcdda2c2d5fd",
+        "39bc36fd-7d36-5201-a7d4-8064e39a2ee6"
+      ],
+      "explanation": "Lưu ý: Tệp đánh dấu ý này là Đúng. Câu 16 ý 1 lại mô tả FEAT là khả năng hệ thống cần có. Khi phân biệt các tầng, cách hiện thực khả năng đó được làm rõ ở thiết kế và triển khai."
+    },
+    {
+      "text": "Traceability cho phép truy vết yêu cầu hai chiều: forward và backward",
+      "optionIds": [
+        "be906544-68d7-552c-bebc-80c12731539e",
+        "e55a44d8-00e2-5915-86b4-1a564926bf42"
+      ],
+      "explanation": "Nhóm có thể đi từ nhu cầu đến sản phẩm thực hiện nhu cầu đó hoặc lần ngược từ sản phẩm về nhu cầu ban đầu."
+    }
+  ],
+  "options": [
+    {
+      "id": "53c23b31-4b7a-5a5b-94b6-0c6445786922",
+      "text": "Đúng"
+    },
+    {
+      "id": "774cb339-4cf5-5c88-9ebf-0028874d6a51",
+      "text": "Sai"
+    },
+    {
+      "id": "68bd216f-6460-5b1f-abfc-7e7515fc9de0",
+      "text": "Đúng"
+    },
+    {
+      "id": "87be00da-38e6-5a15-9f05-f4199f0d92dc",
+      "text": "Sai"
+    },
+    {
+      "id": "de153fef-9df4-53d8-a70d-fcdda2c2d5fd",
+      "text": "Đúng"
+    },
+    {
+      "id": "39bc36fd-7d36-5201-a7d4-8064e39a2ee6",
+      "text": "Sai"
+    },
+    {
+      "id": "be906544-68d7-552c-bebc-80c12731539e",
+      "text": "Đúng"
+    },
+    {
+      "id": "e55a44d8-00e2-5915-86b4-1a564926bf42",
+      "text": "Sai"
+    }
+  ],
+  "correct": [
+    "53c23b31-4b7a-5a5b-94b6-0c6445786922",
+    "87be00da-38e6-5a15-9f05-f4199f0d92dc",
+    "de153fef-9df4-53d8-a70d-fcdda2c2d5fd",
+    "be906544-68d7-552c-bebc-80c12731539e"
+  ],
+  "sources": [
+    "lms-requirements-2-20261202"
+  ],
+  "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 1"
+}

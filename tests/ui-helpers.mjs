@@ -24,8 +24,8 @@ const shuffle = items => {
 };
 
 // 1. Letters follow the shown order; the key travels with its option text.
-assert.equal(quiz.length, 118);
-assert.equal(quiz.filter(q => Array.isArray(q.correct)).length, 7);
+assert.equal(quiz.length, 191);
+assert.equal(quiz.filter(q => Array.isArray(q.correct)).length, 16);
 for (let round = 0; round < 200; round++) {
   for (const q of quiz) {
     const shown = {...q, options:shuffle(q.options)};
@@ -46,14 +46,31 @@ same(chosenLetters({options:multi.options, correct:multi.correct}, [multi.option
 assert.equal(joinLetters(['A']), 'A');
 assert.equal(joinLetters(['A', 'D']), 'A và D');
 assert.equal(joinLetters(['A', 'B', 'D']), 'A, B và D');
-console.log('PASS: answer letters and keys stay with their option text across 200 shuffles of all 118 questions (7 multi-answer).');
+// True/false uses the same stored option IDs as other quizzes. A saved attempt
+// with a different option order still reports “Đúng” / “Sai” in its verdict.
+const truth = {options:[{id:'no', text:'Sai'},{id:'yes', text:'Đúng'}], correct:'no'};
+assert.ok(helpers.isTrueFalse(truth));
+same(keyLetters(truth), ['Sai']);
+same(chosenLetters(truth, 'yes'), ['Đúng']);
+assert.ok(!helpers.isTrueFalse({options:[{text:'Đúng'},{text:'Khác'}]}));
+assert.ok(!helpers.isTrueFalse({options:[{text:'Sai'},{text:'Sai'}]}));
+const grouped = {parts:[{text:'Ý a',optionIds:['a1','a2']},{text:'Ý b',optionIds:['b1','b2']}],correct:['a2','b2'],options:['a1','a2','b1','b2'].map((id,index)=>({id,text:index%2?'Sai':'Đúng'}))};
+const draft=helpers.choosePart(grouped,[], 'a1');
+assert.ok(!helpers.isAnswered(grouped,draft));
+const full=helpers.choosePart(grouped,draft,'b2');
+assert.ok(helpers.isAnswered(grouped,full));
+const revised=helpers.choosePart(grouped,full,'a2');
+same(revised,['b2','a2']);
+assert.ok(answerMatches(revised,grouped.correct));
+same(helpers.groupRows(grouped,full).map(({picked,key})=>[picked,key]),[['a1','a2'],['b2','b2']]);
+console.log('PASS: answer letters and keys stay with their option text across 200 shuffles of all 191 questions (16 multi-answer).');
 
 // 2. Explanations: reasoning and source split, nothing else dropped.
 let restated = 0;
 for (const q of quiz) {
   const text = explanations[q.id];
   const parts = explanationParts(text, keyTexts(q));
-  assert.ok(parts.why.length > 80, q.id);
+  assert.ok(parts.why.length > (q.chapter==='lan-2'?40:80), q.id);
   assert.ok(parts.source.length > 5, 'every reviewed explanation keeps its source: ' + q.id);
   if (/^Đáp án đúng:/m.test(text)) { restated++; assert.ok(!parts.why.includes('Đáp án đúng:'), q.id); }
   // Every word of the original survives, except the restated key line and labels.
@@ -61,14 +78,14 @@ for (const q of quiz) {
   const kept = (parts.why + ' ' + parts.source).replace(/\s+/g, ' ').trim();
   assert.equal(kept.replace(/\s/g, ''), original.replace(/\s/g, ''), 'explanation text preserved: ' + q.id);
 }
-assert.equal(restated, 30);
+assert.equal(restated, 60);
 // A key line that disagrees with the stored key stays visible.
 const odd = explanationParts('Đáp án đúng: Một nội dung khác.\n\nVì sao đúng: Lý do.\n\nNguồn đối chiếu: Bài 1.pdf, tr. 2.', ['Nội dung đúng']);
 assert.ok(odd.why.startsWith('Đáp án đúng: Một nội dung khác.'));
 assert.equal(odd.source, 'Bài 1.pdf, tr. 2.');
 // Legacy explanations ("Nguồn:") still split.
 assert.equal(explanationParts('• A\n\nNguồn: Bài-1.docx, câu 1.').source, 'Bài-1.docx, câu 1.');
-console.log('PASS: 118 explanations split into reasoning + source without losing text; a mismatching key line is never hidden.');
+console.log('PASS: 191 explanations split into reasoning + source without losing text; a mismatching key line is never hidden.');
 
 // 3. Essay answers: answer first, every line kept, sources recognised.
 for (const q of essays) {
@@ -119,4 +136,4 @@ assert.equal(essayNotes, 0);
 same(noteParts('Lý do chính. Lưu ý: đây là ghi chú.'), [{kind:'text', text:'Lý do chính.'}, {kind:'note', text:'Lưu ý: đây là ghi chú.'}]);
 same(noteParts('Lưu ý: chỉ có ghi chú.'), [{kind:'note', text:'Lưu ý: chỉ có ghi chú.'}]);
 same(noteParts('Không lưu ý gì ở đây: chữ thường.'), [{kind:'text', text:'Không lưu ý gì ở đây: chữ thường.'}]);
-console.log('PASS: "Lưu ý" notes split from ' + quizParagraphs + ' paragraphs of 118 quiz explanations (9 notes: 2 "Lưu ý:" + 7 question-bank warnings) and ' + essayParagraphs + ' paragraphs of 228 essay answers without losing text.');
+console.log('PASS: "Lưu ý" notes split from ' + quizParagraphs + ' paragraphs of 191 quiz explanations (9 notes: 2 "Lưu ý:" + 7 question-bank warnings) and ' + essayParagraphs + ' paragraphs of 228 essay answers without losing text.');

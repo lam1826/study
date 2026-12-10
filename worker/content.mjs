@@ -36,14 +36,60 @@ async function importAddedQuestions(env) {
   const sql = (q,...args) => env.DB.prepare(q).bind(...args);
   const revision = addedQuestions.revision;
   if (await sql('SELECT revision FROM content_imports WHERE revision=?',revision).first()) return;
+  if (addedQuestions.subjects.length) {
+    await env.DB.batch(addedQuestions.subjects.map(s => sql('INSERT INTO subjects (id,title,description) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING',s.id,s.title,s.description)));
+  }
   if (addedQuestions.chapters.length) await env.DB.batch(addedQuestions.chapters.map(c=>sql('INSERT OR IGNORE INTO chapters (id,subject,title) VALUES (?,?,?)',c.id,c.subject,c.title)));
   const chapters = new Set((await sql('SELECT id FROM chapters').all()).results.map(row=>row.id));
+  for (const doc of addedQuestions.documents || []) {
+    const marker = 'document-' + doc.id;
+    if (!chapters.has(doc.chapter) || await sql('SELECT revision FROM content_imports WHERE revision=?',marker).first()) continue;
+    const mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    const key = 'sources/' + doc.sha256;
+    await env.BUCKET.put(key, Uint8Array.from(atob(doc.base64), letter => letter.charCodeAt(0)), {httpMetadata:{contentType:mime}});
+    await env.DB.batch([
+      sql('INSERT OR IGNORE INTO documents (id,chapter,title,filename,mime,storage_key) VALUES (?,?,?,?,?,?)',doc.id,doc.chapter,doc.title,doc.filename,mime,key),
+      sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',marker,Date.now())
+    ]);
+  }
   // Source document IDs are kept as written: on a new database the files are
   // imported after the content, and the pages skip IDs they cannot find.
-  const statements = addedQuestions.questions.filter(q=>chapters.has(q.chapter)).map(q=>sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(chapter,kind,normalized) DO NOTHING',
-    q.id,q.chapter,q.kind,q.tier,q.prompt,q.normalized,q.explanation,JSON.stringify(q.options),Array.isArray(q.correct)?JSON.stringify(q.correct):q.correct,JSON.stringify(q.sources)));
+  const statements = addedQuestions.questions.filter(q=>chapters.has(q.chapter)).map(q=>sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',
+    q.id,q.chapter,q.kind,q.tier,q.prompt,q.normalized,q.explanation,JSON.stringify(q.parts ? {format:q.format,parts:q.parts,options:q.options} : q.options),Array.isArray(q.correct)?JSON.stringify(q.correct):q.correct,JSON.stringify(q.sources)));
   for(let start=0;start<statements.length;start+=50) await env.DB.batch(statements.slice(start,start+50));
+  await applySourceQuestionUpdates(env);
+  // Correct known previous text only; preserve explanations edited by the owner.
+  for (const {id, previous} of addedQuestions.explanationCorrections) {
+    await sql('UPDATE questions SET explanation=? WHERE id=? AND explanation=?',courseExplanations[id],id,previous).run();
+  }
   await sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',revision,Date.now()).run();
+}
+async function applySourceQuestionUpdates(env) {
+  const update = addedQuestions.questionUpdates;
+  if (!update) return;
+  const marker = update.revision;
+  const sql = (query,...params) => env.DB.prepare(query).bind(...params);
+  if (await sql('SELECT revision FROM content_imports WHERE revision=?',marker).first()) return;
+  const columns = ['id','chapter','kind','tier','prompt','normalized','explanation','options','correct','sources','code','key_points'];
+  const archive = 'json_object(' + columns.map(column => "'"+column+"',"+column).join(',') + ')';
+  const pending = "NOT EXISTS (SELECT 1 FROM content_imports WHERE revision=?)";
+  const statements = [];
+  for (const q of addedQuestions.questions.filter(question => update.chapters.includes(question.chapter))) {
+    const options = JSON.stringify(q.parts ? {format:q.format,parts:q.parts,options:q.options} : q.options);
+    const correct = Array.isArray(q.correct) ? JSON.stringify(q.correct) : q.correct;
+    const sources = JSON.stringify(q.sources);
+    const changed = 'NOT (prompt=? AND options=? AND correct=? AND explanation=? AND sources=?)';
+    const values = [q.prompt,options,correct,q.explanation,sources];
+    // Archive and correction commit together. A concurrent isolate sees the
+    // same marker and cannot reapply a source release after an owner edit.
+    statements.push(sql('INSERT INTO question_edits (id,question,created,reason,previous_json) SELECT ?,id,?,?,'
+      +archive+' FROM questions WHERE id=? AND '+pending+' AND '+changed,
+      uid(),Date.now(),update.reason,q.id,marker,...values));
+    statements.push(sql('UPDATE questions SET prompt=?,normalized=?,options=?,correct=?,explanation=?,sources=? WHERE id=? AND '+pending,
+      q.prompt,q.normalized,options,correct,q.explanation,sources,q.id,marker));
+  }
+  statements.push(sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',marker,Date.now()));
+  await env.DB.batch(statements);
 }
 export async function importSourceDocument(request,env) {
   // No visitor impersonation: a dedicated service secret only authorizes these

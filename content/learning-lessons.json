@@ -1,0 +1,820 @@
+{
+  "history-1": {
+    "summary": "Môn học gắn cương lĩnh và đường lối của Đảng với quá trình lãnh đạo cách mạng. Sự xuất hiện của ba tổ chức cộng sản năm 1929 đặt ra yêu cầu thống nhất lực lượng lãnh đạo.",
+    "cards": [
+      {
+        "id": "nhiem-vu",
+        "title": "Đọc sự kiện qua đường lối",
+        "idea": "Khi học một sự kiện, hãy ghi chủ trương được đề ra, cách tổ chức thực hiện và kinh nghiệm rút ra. Ba ghi chú đó giúp tái hiện cả tiến trình lãnh đạo.",
+        "prompt": "Nếu chỉ chép ngày tháng và tên sự kiện, bạn còn thiếu những phần nào?",
+        "answer": "Cần nêu cương lĩnh hoặc đường lối liên quan, trình bày quá trình lãnh đạo và đấu tranh, rồi tổng kết kinh nghiệm.",
+        "questionId": "cfb74070-044b-5447-8e8b-bebc27527ca0"
+      },
+      {
+        "id": "to-chuc",
+        "title": "Ba tổ chức cộng sản năm 1929",
+        "idea": "Năm 1929 xuất hiện Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng và Đông Dương Cộng sản Liên đoàn. Sự phát triển theo nhiều tổ chức riêng đặt ra vấn đề thống nhất lực lượng lãnh đạo.",
+        "prompt": "Bạn có thể gọi tên ba tổ chức và giải thích vì sao sự xuất hiện của cả ba lại đặt ra một nhiệm vụ mới?",
+        "answer": "Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng và Đông Dương Cộng sản Liên đoàn cùng hoạt động. Cần thống nhất các tổ chức để tập hợp lực lượng và phối hợp lãnh đạo.",
+        "questionId": "8d7d9fc3-cf73-5aa1-96cd-46c4f21a1234"
+      },
+      {
+        "id": "ra-doi",
+        "title": "Từ phong trào đến sự thành lập Đảng",
+        "idea": "Đặt sự thành lập Đảng trong bối cảnh đấu tranh dân tộc và giai cấp. Chủ nghĩa Mác – Lênin kết hợp với phong trào công nhân và phong trào yêu nước ở Việt Nam.",
+        "prompt": "Nếu phải giải thích sự ra đời của Đảng bằng một câu có cả lý luận và thực tiễn, bạn sẽ nói gì?",
+        "answer": "Trong quá trình đấu tranh dân tộc và giai cấp, chủ nghĩa Mác – Lênin kết hợp với phong trào công nhân và phong trào yêu nước, tạo cơ sở cho sự ra đời của Đảng.",
+        "questionId": "078292e6-89c5-56b0-af69-7894f3e6ead3"
+      }
+    ]
+  },
+  "history-2": {
+    "summary": "Từ phong trào dân chủ đến Tổng khởi nghĩa tháng Tám, mỗi giai đoạn có một nhiệm vụ trước mắt. Hãy ghép từng chủ trương với hoàn cảnh khiến nó trở nên cấp thiết.",
+    "cards": [
+      {
+        "id": "dan-chu",
+        "title": "Những yêu sách giai đoạn 1936–1939",
+        "idea": "Trước nguy cơ phát xít và chiến tranh, phong trào tập hợp lực lượng quanh các yêu sách tự do, dân chủ, cơm áo và hòa bình.",
+        "prompt": "Khẩu hiệu “tự do, dân chủ, cơm áo, hòa bình” gắn với giai đoạn nào và nhằm đáp ứng điều gì trước mắt?",
+        "answer": "Giai đoạn 1936–1939. Phong trào chống phát xít, chiến tranh đế quốc và phản động thuộc địa, đồng thời đòi các quyền dân sinh, dân chủ.",
+        "questionId": "0e54814f-be8b-5fc6-92b3-19322f01513f"
+      },
+      {
+        "id": "giai-phong",
+        "title": "Trọng tâm chuyển sang giải phóng dân tộc",
+        "idea": "Hội nghị Trung ương 8 tháng 5/1941 đặt giải phóng dân tộc lên hàng đầu. Việc tạm gác một số khẩu hiệu giúp tập hợp các lực lượng cho mục tiêu giành độc lập.",
+        "prompt": "Tại sao tháng 5/1941 nhiệm vụ giải phóng dân tộc lại chi phối việc lựa chọn khẩu hiệu đấu tranh?",
+        "answer": "Khi chưa giành được độc lập, quyền lợi của các giai cấp đều khó được bảo đảm. Ưu tiên độc lập và tạm gác khẩu hiệu cách mạng ruộng đất giúp mở rộng đoàn kết.",
+        "questionId": "32c2f3c3-711b-5d71-8e3a-f145acfa96c4"
+      },
+      {
+        "id": "khoi-nghia",
+        "title": "Chỉ đạo Tổng khởi nghĩa",
+        "idea": "Hội nghị toàn quốc ở Tân Trào tháng 8/1945 chủ trương chỉ đạo khởi nghĩa theo ba nguyên tắc tập trung, thống nhất và kịp thời. Mỗi nguyên tắc giải quyết một yêu cầu của hành động trên phạm vi cả nước.",
+        "prompt": "Hãy ghép ba việc “dồn lực lượng”, “phối hợp chỉ đạo” và “chớp thời cơ” với ba nguyên tắc ở Tân Trào.",
+        "answer": "Dồn lực lượng ứng với tập trung, phối hợp chỉ đạo ứng với thống nhất, chớp thời cơ ứng với kịp thời.",
+        "questionId": "90b8062c-a3e9-52f5-9c5b-26ae83f09fb2"
+      }
+    ]
+  },
+  "history-3": {
+    "summary": "Sau Cách mạng tháng Tám, chính quyền mới phải vừa ổn định trong nước vừa chống xâm lược. Hai mốc tiếp theo của chương là Đại hội II năm 1951 và chiến dịch Điện Biên Phủ năm 1954.",
+    "cards": [
+      {
+        "id": "kien-quoc",
+        "title": "Bốn nhiệm vụ cuối năm 1945",
+        "idea": "Chỉ thị Kháng chiến kiến quốc ngày 25/11/1945 gắn bảo vệ chính quyền với đời sống nhân dân. Việc chống xâm lược diễn ra đồng thời với củng cố bộ máy và ổn định trong nước.",
+        "prompt": "Chỉ thị Kháng chiến kiến quốc xác định những việc gì cần làm ngay?",
+        "answer": "Củng cố chính quyền, chống thực dân Pháp, bài trừ nội phản và cải thiện đời sống nhân dân.",
+        "questionId": "46fe1276-6a07-5f46-aa35-5a6d9df25056"
+      },
+      {
+        "id": "dai-hoi",
+        "title": "Đại hội II tháng 2/1951",
+        "idea": "Đại hội đại biểu toàn quốc lần thứ II quyết định đưa Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam.",
+        "prompt": "Mốc tháng 2/1951 đánh dấu thay đổi nào về hoạt động và tên gọi của Đảng ở Việt Nam?",
+        "answer": "Tại Đại hội II, Đảng quyết định hoạt động công khai ở Việt Nam với tên Đảng Lao động Việt Nam.",
+        "questionId": "b59ecbce-b7a7-5c7c-8436-f671cf9e875e"
+      },
+      {
+        "id": "dien-bien",
+        "title": "Phương châm tại Điện Biên Phủ",
+        "idea": "Khi nối sự kiện năm 1954 với chủ trương quân sự, hãy gắn chiến dịch Điện Biên Phủ với phương châm “đánh chắc, tiến chắc”.",
+        "prompt": "Nếu thấy cụm từ “đánh chắc, tiến chắc”, bạn sẽ đặt nó vào chiến dịch và năm nào?",
+        "answer": "Chiến dịch Điện Biên Phủ năm 1954.",
+        "questionId": "ffa6d4bc-c7b7-552a-859c-ec8b826a0c8d"
+      }
+    ]
+  },
+  "lan-1": {
+    "summary": "Switch chia đường truyền theo cổng và chuyển khung Ethernet dựa trên địa chỉ MAC. Để dự đoán lưu lượng, hãy xét loại khung, VLAN và chiều truyền của liên kết.",
+    "cards": [
+      {
+        "id": "phan-doan",
+        "title": "Mỗi cổng một đoạn mạng",
+        "idea": "Khi thay hub bằng switch, mỗi PC nối trực tiếp có một đoạn mạng riêng. Các máy vẫn thuộc cùng miền quảng bá nếu cùng VLAN.",
+        "prompt": "Tám PC chuyển từ một hub sang tám cổng switch cùng VLAN. Điều gì thay đổi và điều gì được giữ lại?",
+        "answer": "Các PC có các đoạn mạng riêng theo cổng. Phạm vi quảng bá vẫn là VLAN chung.",
+        "questionId": "7ccafaeb-6ec3-5e16-bcc0-9acec29e4657"
+      },
+      {
+        "id": "quang-ba",
+        "title": "Vì sao ARP vẫn được phát rộng",
+        "idea": "Một ARP Request để tìm địa chỉ MAC được gửi dưới dạng khung broadcast. Switch chuyển nó đến các cổng đang chuyển tiếp trong cùng VLAN, trừ cổng nhận.",
+        "prompt": "Switch đã học đủ MAC của mọi máy. Khi một PC phát ARP Request dạng broadcast, các máy nào còn nhận được?",
+        "answer": "Các máy trên những cổng khác đang chuyển tiếp trong cùng VLAN. Bảng MAC đầy đủ không đổi địa chỉ đích broadcast của khung.",
+        "questionId": "a848b99e-3b85-5df3-a218-79c8532d5bb9"
+      },
+      {
+        "id": "song-cong",
+        "title": "Tốc độ theo từng chiều",
+        "idea": "Full-duplex cho phép gửi và nhận đồng thời. Tốc độ danh nghĩa của một chiều và tổng tốc độ hai chiều là hai đại lượng khác nhau.",
+        "prompt": "Với liên kết full-duplex 1 Gb/s và bỏ qua chi phí giao thức, một máy có thể gửi 2 Gb/s theo riêng chiều đi không?",
+        "answer": "Không. Mỗi chiều tối đa 1 Gb/s. Nếu hai đầu cùng gửi thì tổng hai chiều có thể đạt 2 Gb/s.",
+        "questionId": "2fb83dcb-f7a5-54bd-b93b-44acfe61717a"
+      }
+    ]
+  },
+  "lan-2": {
+    "summary": "Khi cấu hình switch, hãy phân biệt cách thiết bị xử lý khung với cách người quản trị thay đổi cấu hình. Một thay đổi có hiệu lực ngay vẫn cần được lưu để dùng sau khi khởi động lại.",
+    "cards": [
+      {
+        "id": "khung",
+        "title": "Kiểm tra khung trước khi chuyển",
+        "idea": "Store-and-forward đợi nhận đủ khung Ethernet mới kiểm tra FCS. Nhờ vậy switch có thể loại khung lỗi trước khi chuyển tiếp.",
+        "prompt": "Muốn phát hiện lỗi nằm gần cuối một khung dài trước khi gửi khung ra cổng khác, nên chọn cách chuyển mạch nào?",
+        "answer": "Store-and-forward. Phải chờ nhận hết khung mới đối chiếu được FCS ở cuối khung.",
+        "questionId": "f0d17eeb-aa56-54a2-b2fd-b32384d18f11"
+      },
+      {
+        "id": "che-do",
+        "title": "Nhận biết chế độ cấu hình",
+        "idea": "Trong Cisco IOS, dấu nhắc đặc quyền kết thúc bằng #. Lệnh configure terminal từ chế độ này đưa người quản trị vào chế độ cấu hình toàn cục, thường có dấu nhắc (config)#.",
+        "prompt": "Đang ở SW1#, bạn cần vào đâu để thay đổi cấu hình toàn cục và nhận biết bằng dấu hiệu nào?",
+        "answer": "Nhập configure terminal. Dấu nhắc chuyển sang SW1(config)#.",
+        "questionId": "5a179168-be3b-5455-9a46-7a58331ac37f"
+      },
+      {
+        "id": "luu",
+        "title": "Cấu hình đang chạy và cấu hình khởi động",
+        "idea": "running-config có hiệu lực trong phiên hiện tại. startup-config là bản được nạp khi khởi động, nên hai bản có thể khác nhau ngay sau khi thay đổi thiết lập.",
+        "prompt": "Bạn đổi hostname, thấy tên mới ngay nhưng sau khi khởi động lại tên cũ xuất hiện. Bước nào đã bị bỏ sót?",
+        "answer": "Chưa lưu bản đang chạy thành bản khởi động. Sau khi kiểm tra cấu hình, dùng copy running-config startup-config.",
+        "questionId": "e2ba4e98-c23e-5006-8029-1d1c933116f7"
+      }
+    ]
+  },
+  "lan-3": {
+    "summary": "VLAN chia switch thành các miền quảng bá logic. Khi thiết kế, hãy kiểm tra cổng thuộc VLAN nào, khung có thể đi đến đâu và subnet còn đủ địa chỉ cho cả máy trạm lẫn gateway hay không.",
+    "cards": [
+      {
+        "id": "broadcast",
+        "title": "Giới hạn miền quảng bá",
+        "idea": "Khung broadcast phát từ một máy trong VLAN 10 chỉ được chuyển trong VLAN 10. Hai VLAN khác nhau vẫn tách biệt dù dùng chung một switch vật lý.",
+        "prompt": "A, B và C ở VLAN 10, còn D ở VLAN 20. A phát ARP Request qua switch, những máy nào nhận được?",
+        "answer": "B và C nhận được. D ở VLAN 20 nên nằm ngoài miền quảng bá của A.",
+        "questionId": "835c38c3-92bc-5508-aac1-94193400435f"
+      },
+      {
+        "id": "cong",
+        "title": "Gán VLAN theo cổng",
+        "idea": "Với VLAN tĩnh theo cổng, một máy thừa hưởng VLAN access của cổng nó đang cắm. MAC hoặc địa chỉ IP cũ của máy không quyết định VLAN của cổng mới.",
+        "prompt": "Máy giữ nguyên IP khi chuyển từ cổng access VLAN 10 sang cổng access VLAN 20. Máy thuộc VLAN nào ngay sau khi cắm?",
+        "answer": "Thuộc VLAN 20. Sau đó cần kiểm tra IP và gateway có phù hợp với subnet mới hay không.",
+        "questionId": "456a4864-d319-59b7-abc6-8dbcf3e0c3b8"
+      },
+      {
+        "id": "subnet",
+        "title": "Tính cả địa chỉ gateway",
+        "idea": "Với subnet IPv4 thông thường, hai địa chỉ dành cho mạng và broadcast. Hãy cộng cả địa chỉ gateway trước khi chọn kích thước subnet.",
+        "prompt": "Một VLAN cần 30 IP cho máy và một IP riêng cho gateway. Chọn /27 hay /26 để đủ chỗ?",
+        "answer": "Cần 31 địa chỉ sử dụng được. /27 chỉ có 30, còn /26 có 62 nên /26 là khối nhỏ nhất đủ dùng.",
+        "questionId": "119cc5b9-9b9f-581b-b0af-43aea45c0ba0"
+      }
+    ]
+  },
+  "lan-4": {
+    "summary": "Khi một khung đến, switch học MAC nguồn từ cổng vào rồi tra MAC đích trong VLAN để chuyển tiếp. Bảng CAM giữ các ánh xạ này và cho bản ghi động hết hạn. Port Security giới hạn những MAC nguồn được phép trên cổng; với sticky, việc lưu cấu hình quyết định địa chỉ nào còn sau khi khởi động lại.",
+    "cards": [
+      {
+        "id": "bang-mac",
+        "title": "Khóa tra cứu trong bảng MAC",
+        "idea": "Switch lớp 2 tra theo VLAN và MAC đích để chọn cổng ra. Cùng một chuỗi địa chỉ MAC có thể xuất hiện ở hai VLAN khác nhau.",
+        "prompt": "Bảng MAC liệt kê cùng một MAC tại cổng A trong VLAN 10 và cổng B trong VLAN 20. Chỉ riêng dấu hiệu đó cho biết điều gì?",
+        "answer": "Có hai ánh xạ độc lập theo VLAN. Cần thêm dấu hiệu khác mới có thể kết luận mạng có sự cố.",
+        "questionId": "c85c9148-d334-565a-9ef6-a7eff6780e81"
+      },
+      {
+        "id": "anh-xa",
+        "title": "Khi máy có MAC tĩnh đổi cổng",
+        "idea": "Một ánh xạ MAC tĩnh được khai báo cho vị trí cụ thể. Nếu chuyển thiết bị sang cổng khác, bản ghi cũ vẫn hướng khung về cổng ban đầu.",
+        "prompt": "Máy chủ đã chuyển từ cổng 1 sang cổng 5 cùng VLAN, nhưng MAC tĩnh vẫn chỉ cổng 1. Cần đối chiếu điều gì?",
+        "answer": "Kiểm tra VLAN và cổng của ánh xạ, sau đó cập nhật MAC tĩnh sang đúng vị trí máy chủ. Chờ bảng MAC động hết hạn không sửa được ánh xạ tĩnh.",
+        "questionId": "17ead64a-efb5-5d56-9786-3b84b0371aa1"
+      },
+      {
+        "id": "bao-mat",
+        "title": "Phản ứng khi có MAC vi phạm",
+        "idea": "Ở chế độ restrict, Port Security loại khung vi phạm, giữ cổng hoạt động và tăng bộ đếm vi phạm. Điều này giúp phát hiện sai phạm mà thiết bị hợp lệ vẫn liên lạc được.",
+        "prompt": "Cổng phải duy trì dịch vụ cho thiết bị hợp lệ, loại khung vi phạm và ghi nhận số lần vi phạm. Chế độ nào phù hợp?",
+        "answer": "Chọn restrict. Đối chiếu bộ đếm để kiểm tra trong khi cổng vẫn chuyển lưu lượng hợp lệ.",
+        "questionId": "51adda64-4cb5-58e1-b7ca-cc16d6c836dc"
+      },
+      {
+        "id": "hoc-va-lao-hoa",
+        "title": "Theo dõi một bản ghi MAC động",
+        "idea": "Switch học MAC từ khung đi vào. Nếu PC ngừng phát khung đủ lâu, bản ghi động có thể hết hạn; khi PC phát khung mới, switch học lại được.",
+        "prompt": "PC chỉ nhận dữ liệu trong thời gian dài. Vì sao mục MAC động của PC vẫn có thể biến mất trên switch?",
+        "answer": "Bộ đếm aging của mục động được làm mới bởi khung có MAC nguồn của PC. Lưu lượng đi đến PC không tự làm mới mục đó.",
+        "questionId": "9020185a-6722-5949-b612-4091754efbd0"
+      },
+      {
+        "id": "sticky-sau-khoi-dong",
+        "title": "Giữ địa chỉ sticky sau khởi động lại",
+        "idea": "Địa chỉ sticky được học vào running-config. Cần lưu cấu hình đang chạy sau lúc học để startup-config cũng có địa chỉ ấy.",
+        "prompt": "Đã bật sticky và đã thấy MAC của máy trong running-config. Cần làm thêm gì để switch có thể dùng lại MAC ấy sau khi reload?",
+        "answer": "Lưu running-config vào startup-config sau khi switch học MAC. Có thể kiểm tra lại bản cấu hình khởi động để xác nhận.",
+        "questionId": "8ede89a9-0677-5f29-8d18-2339915aa9d6"
+      }
+    ]
+  },
+  "lan-5": {
+    "summary": "Đường trunk cho phép nhiều VLAN dùng chung một liên kết. Trên khung Ethernet có thẻ 802.1Q, VLAN ID xác định VLAN của khung. VTP phân phối cấu hình VLAN trong miền và dùng số revision để theo dõi thay đổi. Khi xét một đường truyền, hãy kiểm tra cả trạng thái VLAN, cấu hình cổng và VLAN được phép qua trunk.",
+    "cards": [
+      {
+        "id": "native",
+        "title": "Hai đầu trunk phải hiểu khung không thẻ giống nhau",
+        "idea": "Khi native VLAN đi không thẻ, đầu nhận xếp khung theo native VLAN cục bộ. Nếu hai đầu chọn VLAN khác nhau, cùng một khung có thể bị gán nhầm VLAN.",
+        "prompt": "Đầu gửi đặt native VLAN 99, đầu nhận đặt native VLAN 1. Đầu nhận xếp khung không thẻ vào VLAN nào?",
+        "answer": "VLAN 1 theo cấu hình tại đầu nhận. Cần thống nhất native VLAN trên hai đầu trunk.",
+        "questionId": "a7ca3f45-3279-5ca6-a08c-663117c0c696"
+      },
+      {
+        "id": "co-so",
+        "title": "VTP và việc gán cổng access",
+        "idea": "VTP giúp các switch trong miền biết danh sách VLAN. Việc gán cổng access vào VLAN của phòng ban là cấu hình riêng trên từng switch.",
+        "prompt": "VTP đã đồng bộ VLAN 20 nhưng PC ở cổng access vẫn thuộc VLAN 1. Cần kiểm tra thiết lập nào?",
+        "answer": "Kiểm tra VLAN access của chính cổng nối PC. VLAN 20 xuất hiện trong cơ sở dữ liệu chưa đưa cổng đó vào VLAN 20.",
+        "questionId": "9c292cb6-522a-560d-8cd2-5dd66b2d4010"
+      },
+      {
+        "id": "pruning",
+        "title": "Cắt bớt lưu lượng trên trunk",
+        "idea": "VTP pruning có thể hạn chế lưu lượng bị phát tràn sang nhánh không cần VLAN đó. Cơ sở dữ liệu VLAN và danh sách VLAN được phép trên trunk vẫn có thể giữ nguyên.",
+        "prompt": "Một VLAN còn trong danh sách được phép, nhưng broadcast của VLAN không đi sang nhánh không có máy cần nhận. Pruning đã tác động vào đâu?",
+        "answer": "Vào quyết định phát lưu lượng sang nhánh đó. VLAN vẫn có thể tồn tại và vẫn nằm trong danh sách được phép.",
+        "questionId": "189aade7-eaf0-5946-8ea4-668337a2fe11"
+      },
+      {
+        "id": "the-8021q",
+        "title": "Thẻ VLAN nằm ở đâu trong khung?",
+        "idea": "Khi cần gắn thẻ, switch chèn thẻ 802.1Q giữa MAC nguồn và trường Type/Length. Switch nhận đọc VLAN ID để đưa khung về đúng VLAN.",
+        "prompt": "Hai VLAN dùng chung một trunk. Khung Ethernet có thẻ mang thông tin phân biệt chúng ở vị trí nào?",
+        "answer": "Trong thẻ 802.1Q thuộc phần đầu khung, ngay sau MAC nguồn. Trường VLAN ID cho biết VLAN của khung.",
+        "questionId": "d80a0b0d-6fb0-5b87-a4cb-444c4b2fcfe7"
+      },
+      {
+        "id": "revision",
+        "title": "Đọc số phiên bản của cơ sở dữ liệu VLAN",
+        "idea": "Trong VTP v1/v2, một lần thay đổi cấu hình VLAN làm số revision tăng một đơn vị. Switch trong cùng miền dùng số này để nhận biết bản cập nhật mới hơn.",
+        "prompt": "Miền VTP vừa thay đổi cơ sở dữ liệu VLAN một lần. Revision trước đó là 12. Giá trị mới dự kiến là bao nhiêu?",
+        "answer": "13. Mức tăng là 1, còn giá trị sau cập nhật bằng giá trị cũ cộng 1.",
+        "questionId": "617ba5f1-7c10-57de-a823-f2ded054f197"
+      }
+    ]
+  },
+  "lan-6": {
+    "summary": "EtherChannel gộp nhiều liên kết vật lý thành một cổng logic. Muốn dự đoán hiệu năng và khả năng dự phòng, hãy xét cách chọn thành viên cho từng luồng và cách hai đầu thương lượng nhóm.",
+    "cards": [
+      {
+        "id": "luong",
+        "title": "Băng thông tổng và băng thông một luồng",
+        "idea": "Với cách phân phối theo luồng, mỗi luồng đi qua một liên kết thành viên. Nhiều luồng có thể tận dụng nhiều thành viên và tăng tổng băng thông.",
+        "prompt": "Gộp bốn đường 1 Gb/s. Nếu một luồng luôn được chọn vào cùng một đường, tốc độ lý thuyết tối đa của riêng luồng ấy là bao nhiêu?",
+        "answer": "1 Gb/s theo một chiều, bằng tốc độ của thành viên được chọn. 4 Gb/s là tổng danh nghĩa khi dùng được cả bốn đường.",
+        "questionId": "3e1e8105-505b-516a-88af-3a2e7389b4b5"
+      },
+      {
+        "id": "lacp",
+        "title": "Đầu chủ động của LACP",
+        "idea": "Ở chế độ active, cổng khởi tạo trao đổi LACP. Cổng passive phản hồi trao đổi. Nếu cả hai cùng đợi thì nhóm không hình thành.",
+        "prompt": "Cáp và thuộc tính cổng đều phù hợp nhưng hai đầu đều LACP passive. Một thay đổi tối thiểu để nhóm thương lượng được là gì?",
+        "answer": "Chuyển ít nhất một đầu sang active. Đầu kia ở passive có thể phản hồi.",
+        "questionId": "debc282f-8e3d-5c7c-87ca-af9aca97b675"
+      },
+      {
+        "id": "du-phong",
+        "title": "Mất một liên kết thành viên",
+        "idea": "Nếu Port-channel vẫn đủ điều kiện hoạt động sau khi mất một thành viên, lưu lượng có thể đi trên các thành viên còn lại. Tổng dung lượng khi đó giảm.",
+        "prompt": "Nhóm hai đường 1 Gb/s mất một đường, còn một đường hợp lệ và Port-channel vẫn up. Lưu lượng sẽ ra sao?",
+        "answer": "Vẫn có thể đi qua thành viên còn lại, với tổng năng lực danh nghĩa 1 Gb/s theo mỗi chiều.",
+        "questionId": "499715c6-8334-5d85-86d4-dd9a997fe863"
+      }
+    ]
+  },
+  "lan-7": {
+    "summary": "Gói IP đi sang VLAN khác phải qua thiết bị lớp 3. Tại mỗi chặng, router tra địa chỉ IP đích để chọn tuyến, rồi dùng địa chỉ lớp 2 phù hợp với liên kết tiếp theo.",
+    "cards": [
+      {
+        "id": "tien-to",
+        "title": "Chọn tuyến khớp dài nhất",
+        "idea": "Khi nhiều tiền tố đều chứa địa chỉ đích, router chọn tuyến khớp cụ thể nhất. Tuyến mặc định có tiền tố /0 nên chỉ được dùng khi không có tuyến cụ thể hơn phù hợp.",
+        "prompt": "Một địa chỉ đích cùng khớp tuyến /16, /24 và /0 trong bảng định tuyến. Router dùng tuyến nào?",
+        "answer": "Dùng /24 vì đây là tiền tố dài nhất trong các tuyến cùng khớp địa chỉ đích.",
+        "questionId": "07340566-ace9-57a1-b626-011115e560c2"
+      },
+      {
+        "id": "gateway",
+        "title": "MAC của chặng kế và IP của đích cuối",
+        "idea": "Khi đích IP nằm ngoài subnet, máy nguồn gửi khung Ethernet đầu tiên tới MAC của gateway. Địa chỉ IP đích trong gói vẫn là địa chỉ của máy cần liên lạc.",
+        "prompt": "A gửi dữ liệu sang B ở VLAN khác qua router, không có NAT. Khung đầu tiên mang MAC đích và gói bên trong mang IP đích của ai?",
+        "answer": "MAC đích là MAC của gateway trong VLAN của A. IP đích là IP của B.",
+        "questionId": "573e6630-2b65-51ae-8971-f736f0c0afda"
+      },
+      {
+        "id": "hai-chieu",
+        "title": "Định tuyến cho cả lượt đi và lượt về",
+        "idea": "Có tuyến đến mạng đích mới bảo đảm được một chiều của hành trình. Gói phản hồi còn phải có đường về subnet của máy gửi.",
+        "prompt": "R1 đã biết đường tới LAN B qua R2. Gói từ LAN A tới được B nhưng phản hồi không về. Ở R2 nên kiểm tra tuyến nào?",
+        "answer": "Kiểm tra tuyến về LAN A qua R1 hoặc một tuyến phù hợp khác. R2 cần biết cách chuyển phản hồi tới mạng nguồn.",
+        "questionId": "db61716c-6afa-5585-9c0a-f123f455dc5e"
+      }
+    ]
+  },
+  "lan-8": {
+    "summary": "Hai cách đưa lưu lượng qua ranh giới VLAN là dùng cổng phụ của router trên trunk hoặc dùng SVI trên switch lớp 3. Hãy kiểm tra ánh xạ VLAN, trạng thái giao diện và chức năng định tuyến theo thứ tự ấy.",
+    "cards": [
+      {
+        "id": "dot1q",
+        "title": "Thẻ VLAN của cổng phụ",
+        "idea": "Trên router, lệnh encapsulation dot1Q xác định VLAN gắn với cổng phụ. Số sau dấu chấm trong tên cổng chỉ là chỉ số đặt tại thiết bị.",
+        "prompt": "Cổng phụ G0/0.7 có encapsulation dot1Q 30. Nó nhận lưu lượng được gắn thẻ VLAN 7 hay 30?",
+        "answer": "VLAN 30. Số 7 trong tên cổng phụ không thay thế giá trị VLAN trong cấu hình đóng thẻ.",
+        "questionId": "26485a7d-1397-514e-a47f-471e98f3c172"
+      },
+      {
+        "id": "svi",
+        "title": "Điều kiện để SVI hoạt động",
+        "idea": "Tạo interface vlan mới chỉ tạo giao diện lớp 3. VLAN tương ứng phải tồn tại, SVI được bật và phải có cổng hoạt động mang VLAN đó.",
+        "prompt": "SVI VLAN 40 đã có IP và đã bật, nhưng VLAN 40 chưa tồn tại trong cơ sở dữ liệu VLAN. Vì sao SVI chưa hoạt động?",
+        "answer": "SVI còn thiếu VLAN lớp 2 tương ứng. Sau khi tạo VLAN, cần kiểm tra có cổng hoạt động mang VLAN 40.",
+        "questionId": "1360ddab-75ca-5f5f-9290-23d59822dda0"
+      },
+      {
+        "id": "chuyen-tiep",
+        "title": "Bật chuyển tiếp lớp 3",
+        "idea": "Mỗi SVI có thể trả lời gói gửi đến chính IP của nó. Để chuyển gói giữa các subnet IPv4 trên switch lớp 3, chức năng định tuyến còn phải được bật.",
+        "prompt": "Hai PC đều ping được gateway SVI của mình nhưng chưa đi sang VLAN kia. Khi IP, cổng và ACL đã đúng, nên kiểm tra gì trên switch lớp 3?",
+        "answer": "Kiểm tra ip routing. Giao tiếp với địa chỉ của switch và chuyển tiếp qua switch là hai hành vi khác nhau.",
+        "questionId": "584976e0-27c1-5809-bf2b-07d694ccf4d9"
+      }
+    ]
+  },
+  "lan-9": {
+    "summary": "STP duy trì đường dự phòng nhưng hình thành một cây chuyển tiếp để tránh vòng lặp lớp 2. Hãy xác định root bridge trước, tính đường về root rồi xét vai trò và trạng thái cổng.",
+    "cards": [
+      {
+        "id": "root",
+        "title": "Chọn root bridge",
+        "idea": "Trong cùng VLAN, STP chọn bridge có Bridge ID nhỏ nhất. Với cùng phần định danh VLAN, so priority trước và dùng MAC để phân xử nếu priority bằng nhau.",
+        "prompt": "Hai switch cùng VLAN có priority 8192 và 16384. Switch nào thắng nếu switch có priority 8192 lại có MAC lớn hơn?",
+        "answer": "Switch có priority 8192. Giá trị priority nhỏ hơn đã quyết định trước khi cần so MAC.",
+        "questionId": "a38e2c20-028d-5bcb-b449-408acdfa564c"
+      },
+      {
+        "id": "chi-phi",
+        "title": "Tổng chi phí đường về root",
+        "idea": "STP xét tổng chi phí của cả đường đi về root. Một đường có thêm chặng vẫn có thể tốt hơn nếu các liên kết trên đó có chi phí thấp.",
+        "prompt": "Một đường thẳng có cost 19, còn đường vòng qua hai liên kết mỗi liên kết cost 4. Nếu chỉ xét cost, đường nào được chọn?",
+        "answer": "Đường hai liên kết, vì tổng cost là 8, nhỏ hơn 19.",
+        "questionId": "defbe885-c894-52b1-8f9a-97e047504501"
+      },
+      {
+        "id": "hoc-mac",
+        "title": "Trạng thái learning trong 802.1D",
+        "idea": "Khi hội tụ theo STP 802.1D, cổng ở trạng thái learning đã ghi nhận MAC nguồn nhưng chưa chuyển khung dữ liệu người dùng.",
+        "prompt": "Trên cổng đang hội tụ, bảng MAC bắt đầu có mục mới trong khi khung dữ liệu người dùng chưa đi qua. Cổng ở trạng thái nào?",
+        "answer": "Learning. Việc học MAC diễn ra trước khi cổng chuyển sang forwarding để chuyển dữ liệu.",
+        "questionId": "ac9aa54b-fb36-5929-8582-dbbdda1fe5b1"
+      }
+    ]
+  },
+  "distributed-1": {
+    "summary": "Một ứng dụng phân tán phối hợp nhiều tiến trình để cung cấp cùng một chức năng cho người dùng. Trước khi chọn công nghệ, hãy xác định bên nào gửi, bên nào xử lý và bên gửi có cần chờ kết quả hay không.",
+    "cards": [
+      {
+        "id": "tien-trinh",
+        "title": "Ranh giới tiến trình",
+        "idea": "Trong một tiến trình, các thành phần có thể gọi hàm trực tiếp. Khi các thành phần chạy tách biệt và trao đổi qua mạng, mỗi lần gọi còn phụ thuộc vào kết nối và việc chuyển thông điệp.",
+        "prompt": "Nếu tách bộ chấm bài từ một hàm trong API thành dịch vụ chạy riêng, cách API gọi nó thay đổi thế nào?",
+        "answer": "API phải trao đổi qua một cơ chế giao tiếp giữa các tiến trình, chẳng hạn gửi yêu cầu qua mạng. Lời gọi có thể chậm hoặc không nhận được phản hồi.",
+        "questionId": "e560e163-43b0-532f-80f1-d6fcedc9fe88"
+      },
+      {
+        "id": "kieu-trao-doi",
+        "title": "Chọn kiểu trao đổi từ nhu cầu",
+        "idea": "Yêu cầu–phản hồi phù hợp khi bên gọi cần một kết quả trực tiếp. Với việc có thể hoàn tất về sau, hệ thống có thể tách thời điểm gửi và xử lý.",
+        "prompt": "Trước khi tranh luận dùng HTTP hay một hàng đợi, nhóm nên làm rõ điều gì về luồng nghiệp vụ?",
+        "answer": "Xác định ai gửi và nhận, có cần phản hồi ngay không và kết quả được chuyển tới đâu. Dựa trên kiểu trao đổi đó mới chọn công nghệ.",
+        "questionId": "4efaa8de-efff-5616-a9a8-5d056a64f80e"
+      },
+      {
+        "id": "tach-viec",
+        "title": "Tách tiếp nhận khỏi xử lý",
+        "idea": "Trong luồng qua hàng đợi, bên gửi đặt công việc vào hàng và bên xử lý lấy nó sau. API có thể phản hồi đã tiếp nhận trước khi worker hoàn tất.",
+        "prompt": "Hệ thống vừa xác nhận đã nhận bài vào hàng chấm. Người học có thể suy ra đã có điểm chưa?",
+        "answer": "Chưa. Công việc đã được tiếp nhận, còn worker phải lấy công việc ra và thực hiện bước chấm.",
+        "questionId": "a9b46041-e37b-5164-82fe-bdcfa4957531"
+      }
+    ]
+  },
+  "distributed-2": {
+    "summary": "REST mô tả tài nguyên bằng URI và dùng thông điệp HTTP để đọc hoặc thay đổi chúng. Hợp đồng của API phải giúp máy khách hiểu mỗi yêu cầu cần gửi gì và mỗi phản hồi xác nhận điều gì.",
+    "cards": [
+      {
+        "id": "tai-nguyen",
+        "title": "Đặt tên tài nguyên",
+        "idea": "URI nhận diện đối tượng nghiệp vụ hoặc tập hợp đối tượng. Phương thức HTTP thể hiện thao tác trên tài nguyên đó, chẳng hạn đọc một bài nộp hoặc tạo một bài mới.",
+        "prompt": "Nếu API quản lý bài nộp, tài nguyên nào có thể được nhận diện bằng /submissions/42?",
+        "answer": "Bài nộp có mã 42. Ví dụ, GET tới URI này thể hiện yêu cầu đọc bài nộp ấy.",
+        "questionId": "aa6b9a8c-f9df-577d-8e55-83baf7a2ff46"
+      },
+      {
+        "id": "phi-trang-thai",
+        "title": "Mỗi yêu cầu đủ thông tin",
+        "idea": "Nguyên tắc stateless yêu cầu máy chủ có thể hiểu từng yêu cầu dựa trên thông tin đi kèm. Máy chủ vẫn có thể lưu dữ liệu về tài nguyên trong cơ sở dữ liệu.",
+        "prompt": "Lần gọi trước người dùng đã chọn sản phẩm 7. Với API stateless, lần đọc tiếp theo có nên dựa vào việc máy chủ nhớ lựa chọn đó không?",
+        "answer": "Không. Yêu cầu đọc cần chỉ rõ sản phẩm, chẳng hạn qua URI, và gửi thông tin xác thực khi cần.",
+        "questionId": "2d05b871-020b-5a6e-a46d-1bc3ef027c7e"
+      },
+      {
+        "id": "tao-moi",
+        "title": "Đọc phản hồi tạo tài nguyên",
+        "idea": "HTTP 201 Created thể hiện việc tạo tài nguyên đã thành công. Trong ví dụ của chương, Results.Created cung cấp URI của tài nguyên mới cùng dữ liệu trả về.",
+        "prompt": "API vừa tạo xong một bài nộp. Phản hồi nào giúp máy khách biết đã tạo thành công và tìm lại đúng bài?",
+        "answer": "Trả 201 Created kèm URI của tài nguyên mới, thường trong Location. Máy khách có thể dùng URI đó để đọc lại bài nộp.",
+        "questionId": "8d59fbc6-4a94-5b11-b58b-9a3c29865e31"
+      }
+    ]
+  },
+  "distributed-3": {
+    "summary": "SignalR hỗ trợ máy chủ đẩy cập nhật tới những kết nối đang theo dõi. Với màn hình kết quả, cần quyết định lúc nào nên đẩy, ai được nhận và cách lấy lại trạng thái nếu người dùng mất kết nối.",
+    "cards": [
+      {
+        "id": "nhu-cau",
+        "title": "Chọn khi cần cập nhật tức thời",
+        "idea": "Trang đọc tài liệu ít thay đổi có thể tải bằng một yêu cầu thông thường. Màn hình người học đang chờ điểm có nhu cầu khác vì kết quả xuất hiện sau khi trang đã mở.",
+        "prompt": "Giữa trang đọc giáo trình và màn hình đang chờ thông báo chấm xong, nơi nào có lý do rõ hơn để dùng SignalR?",
+        "answer": "Màn hình chờ kết quả. Máy chủ có thể đẩy cập nhật ngay khi có điểm, còn trang giáo trình có thể đọc theo yêu cầu.",
+        "questionId": "b8cf34ae-3cc0-5d2f-802e-72de931aa01b"
+      },
+      {
+        "id": "nguoi-nhan",
+        "title": "Gửi đúng nhóm theo dõi",
+        "idea": "Một nhóm kết nối có thể đại diện cho những người được phép theo dõi một bài nộp. Sau khi kiểm tra quyền tham gia, máy chủ gửi cập nhật tới nhóm của bài đó.",
+        "prompt": "Khi bài 42 đổi trạng thái, làm sao để chỉ các kết nối có quyền theo dõi bài ấy nhận cập nhật?",
+        "answer": "Cho các kết nối đã kiểm tra quyền tham gia nhóm của bài 42, rồi phát sự kiện tới chính nhóm đó.",
+        "questionId": "7c233a59-e756-5e35-ac45-0b4e1316fd4e"
+      },
+      {
+        "id": "khoi-phuc",
+        "title": "Khôi phục trạng thái sau khi mất mạng",
+        "idea": "Kết nối được mở lại không bảo đảm máy khách nhận những thông báo đã phát trong lúc ngắt kết nối. Một lần đọc trạng thái hiện tại có thể bù khoảng trống này.",
+        "prompt": "Ứng dụng nối lại sau khi mất mạng đúng lúc bài được chấm. Nó nên làm gì trước khi tiếp tục chờ thông báo mới?",
+        "answer": "Đọc trạng thái mới nhất của bài qua API và cập nhật màn hình. Sau đó tiếp tục nhận các thông báo của bài.",
+        "questionId": "df9b709d-fdef-54f2-8c6a-522dca787c0d"
+      }
+    ]
+  },
+  "distributed-4": {
+    "summary": "Trong GraphQL, schema mô tả những gì máy khách có thể hỏi, truy vấn chọn các trường cần dùng, còn resolver lấy giá trị cho các trường đó. Một phản hồi có thể có cả dữ liệu và thông tin lỗi.",
+    "cards": [
+      {
+        "id": "chon-truong",
+        "title": "Yêu cầu vừa đủ dữ liệu",
+        "idea": "Máy khách chỉ định các trường cần lấy trong phạm vi schema cho phép. Mỗi màn hình có thể nhận một hình dạng dữ liệu phù hợp với nhu cầu hiển thị.",
+        "prompt": "Màn hình kết quả chỉ dùng tên và điểm nhưng đang nhận cả hồ sơ sinh viên. Một truy vấn GraphQL nên thay đổi gì?",
+        "answer": "Chỉ chọn hai trường tên và điểm được schema hỗ trợ. Điều này giảm phần dữ liệu thừa trong phản hồi.",
+        "questionId": "4de80615-44bc-5a33-88f7-6af703de122c"
+      },
+      {
+        "id": "phan-giai",
+        "title": "Từ schema đến dữ liệu thực",
+        "idea": "Schema là hợp đồng về kiểu và trường. Resolver thực hiện logic phân giải giá trị, ví dụ lấy điểm của một bài nộp từ kho dữ liệu.",
+        "prompt": "Trường score đã có trong schema nhưng chưa có cách lấy điểm từ kho dữ liệu. Cần bổ sung phần nào?",
+        "answer": "Bổ sung hoặc điều chỉnh resolver cho trường score hay kiểu liên quan để trả đúng dữ liệu.",
+        "questionId": "7adb7615-9b09-5659-81da-193abab1927c"
+      },
+      {
+        "id": "loi",
+        "title": "Phản hồi thành công từng phần",
+        "idea": "Nếu việc phân giải một trường gặp lỗi, GraphQL có thể trả lỗi cho trường ấy cùng với dữ liệu mà các trường khác vẫn lấy được.",
+        "prompt": "Khi phản hồi có cả data và errors, giao diện nên đọc phần nào?",
+        "answer": "Đọc cả hai. Hiển thị phần dữ liệu dùng được, đồng thời xác định trường nào lỗi hoặc thiếu để phản hồi phù hợp.",
+        "questionId": "a4707da5-496b-57f6-a5f4-41d4c806d0e6"
+      },
+      {
+        "id": "bien-truy-van",
+        "title": "Dùng lại truy vấn với biến",
+        "idea": "Một màn hình có thể dùng cùng một truy vấn cho nhiều sinh viên. Khai báo biến cho mã sinh viên rồi cung cấp giá trị của biến khi gửi yêu cầu.",
+        "prompt": "Muốn đổi mã sinh viên mỗi lần tra cứu mà vẫn giữ cùng văn bản truy vấn, bạn làm thế nào?",
+        "answer": "Khai báo biến trong truy vấn, sử dụng biến làm đối số của trường và truyền mã cần tra cứu trong phần variables.",
+        "questionId": "99a6b469-9413-5799-916b-07756163cfbb"
+      },
+      {
+        "id": "so-luot-doc",
+        "title": "Nhận biết vấn đề N+1",
+        "idea": "Một truy vấn GraphQL gửi từ máy khách có thể dẫn tới nhiều lượt đọc dữ liệu ở máy chủ. Hãy đếm cả lượt lấy danh sách cha lẫn các lượt truy xuất bản ghi con.",
+        "prompt": "Máy chủ đọc danh sách 30 lớp một lần, rồi truy vấn sinh viên riêng cho từng lớp. Tổng cộng có bao nhiêu lượt đọc?",
+        "answer": "Có 31 lượt đọc, gồm một lượt lấy danh sách và 30 lượt lấy sinh viên. Đây là mẫu N+1.",
+        "questionId": "783c8569-3f2b-5be8-a733-7d0ccf25a56c"
+      }
+    ]
+  },
+  "distributed-5": {
+    "summary": "gRPC dùng hợp đồng kiểu để các dịch vụ gọi nhau qua mạng. Khi đọc một ví dụ, hãy xác định điều hai phía thống nhất, hướng di chuyển của các thông điệp và thời điểm lời gọi dừng.",
+    "cards": [
+      {
+        "id": "hop-dong",
+        "title": "Kiểu dữ liệu và ý nghĩa nghiệp vụ",
+        "idea": "Tệp .proto mô tả thủ tục và cấu trúc thông điệp. Các bên còn phải thống nhất ý nghĩa nghiệp vụ, chẳng hạn điều kiện để coi thao tác đã hoàn tất.",
+        "prompt": "Hai nhóm sinh mã thành công từ cùng một .proto nhưng hiểu khác nhau về “hoàn tất”. Hợp đồng còn thiếu gì?",
+        "answer": "Thiếu mô tả ngữ nghĩa của thao tác, bao gồm điều kiện hoàn tất và cách diễn giải kết quả. Cùng kiểu dữ liệu mới bảo đảm được phần hình thức.",
+        "questionId": "372b6ce1-ea0f-574a-935d-2b60da577671"
+      },
+      {
+        "id": "luong",
+        "title": "Một yêu cầu, nhiều lần cập nhật",
+        "idea": "Với server streaming, máy khách gửi một yêu cầu rồi máy chủ trả nhiều thông điệp theo thời gian trên cùng lời gọi. Kiểu unary chỉ có một phản hồi.",
+        "prompt": "Máy khách muốn theo dõi các mốc tiến độ của một tác vụ sau một lần đăng ký. Kiểu gRPC nào khớp với hình dạng thông điệp này?",
+        "answer": "Chọn server streaming. Máy khách gửi một yêu cầu và máy chủ trả một luồng thông điệp tiến độ.",
+        "questionId": "b72f7cc3-fdb9-5739-be72-eeb343edd5c5"
+      },
+      {
+        "id": "gioi-han",
+        "title": "Hủy lời gọi và hết hạn",
+        "idea": "Deadline giới hạn thời gian một lời gọi được phép kéo dài. Người dùng cũng có thể hủy sớm hơn nếu tín hiệu hủy được truyền đến lời gọi.",
+        "prompt": "Deadline là 5 giây, nhưng token bị hủy ở giây thứ 2 khi lời gọi vẫn đang chạy. Điều kiện nào đến trước?",
+        "answer": "Tín hiệu hủy đến trước nên lời gọi kết thúc với trạng thái Cancelled ở giây thứ 2.",
+        "questionId": "d4552285-c0d2-516f-a4da-73e5dc8f7425"
+      }
+    ]
+  },
+  "distributed-6": {
+    "summary": "Hàng đợi cho phép API nhận việc nhanh rồi giao phần xử lý dài cho worker. Để hệ thống đáng tin cậy, cần hiểu việc được phân phối cho ai và điều gì xảy ra khi một thông điệp được giao lại.",
+    "cards": [
+      {
+        "id": "tiep-nhan",
+        "title": "Phản hồi tiếp nhận",
+        "idea": "API có thể xác nhận đã nhận yêu cầu ngay khi đưa công việc vào luồng xử lý nền. Thời gian người dùng đợi phản hồi đầu tiên và thời gian hoàn tất công việc là hai phép đo khác nhau.",
+        "prompt": "Tác vụ dựng báo cáo vẫn cần vài phút. Khi đưa nó qua hàng đợi, khoảng chờ nào có thể giảm trước tiên?",
+        "answer": "Thời gian máy khách chờ API xác nhận tiếp nhận. Thời gian dựng xong báo cáo còn phụ thuộc worker và tải hệ thống.",
+        "questionId": "3a5602c3-9751-5aa2-aa7a-0a6e1f84d8ec"
+      },
+      {
+        "id": "chia-viec",
+        "title": "Nhiều worker trên cùng một hàng",
+        "idea": "Các worker dùng chung một hàng đợi cạnh tranh để nhận việc. Mô hình này phân phối tải giữa các worker. Nếu mỗi dịch vụ cần nhận mọi sự kiện thì cần cơ chế phân phối riêng.",
+        "prompt": "Hai worker cùng đọc một hàng. Có thể mặc định mỗi công việc sẽ được cả hai xử lý để tạo hai kết quả độc lập không?",
+        "answer": "Không. Chúng chia nhau công việc. Nếu cần cả hai dịch vụ nhận cùng thông tin, phải tổ chức các đăng ký hoặc hàng đợi riêng phù hợp.",
+        "questionId": "f70246b3-2625-5875-99f3-2ff08a65b777"
+      },
+      {
+        "id": "giao-lai",
+        "title": "Xử lý an toàn khi giao lại",
+        "idea": "ACK báo cho broker rằng thông điệp đã được xử lý. Nếu worker đã ghi kết quả nhưng mất kết nối trước ACK, broker có thể giao lại đúng công việc ấy.",
+        "prompt": "Làm sao tránh ghi kết quả chấm hai lần nếu worker nhận lại công việc sau khi đã lưu điểm?",
+        "answer": "Dùng định danh tác vụ ổn định và lưu kết quả theo cách lũy đẳng hoặc kiểm tra trùng lặp trước khi lặp tác dụng nghiệp vụ.",
+        "questionId": "3a455984-c29a-57db-8fb3-ae72929ff093"
+      }
+    ]
+  },
+  "distributed-7": {
+    "summary": "Trong pub/sub, dịch vụ phát thông báo về một việc đã xảy ra để các dịch vụ khác tự phản ứng. Mỗi bên đăng ký cần nhận đúng sự kiện và nhận ra các lần giao lại của cùng một sự kiện.",
+    "cards": [
+      {
+        "id": "su-kien",
+        "title": "Gọi tên việc đã xảy ra",
+        "idea": "Một sự kiện mô tả sự thay đổi đã xảy ra trong nghiệp vụ. Sau khi lưu điểm, dịch vụ có thể phát tin “bài đã được chấm” để mỗi bên nhận quyết định cách phản ứng.",
+        "prompt": "Sau khi ghi điểm, bạn chọn “hãy gửi email” hay “bài đã được chấm” để đặt tên cho sự kiện? Vì sao?",
+        "answer": "“Bài đã được chấm” mô tả sự việc đã xảy ra. “Hãy gửi email” là lệnh yêu cầu thực hiện một hành động cụ thể.",
+        "questionId": "f7b3e32c-cc98-564c-b0bf-2a24d6171b16"
+      },
+      {
+        "id": "dang-ky",
+        "title": "Mỗi dịch vụ có đăng ký riêng",
+        "idea": "Dịch vụ gửi thư và dịch vụ thống kê có thể cùng quan tâm đến một sự kiện. Muốn cả hai nhận được mỗi lần phát, cần thiết kế đường phân phối đến từng bên.",
+        "prompt": "Vì sao cho cả dịch vụ gửi thư và dịch vụ thống kê cùng đọc một queue lại khiến mỗi bên chỉ thấy một phần sự kiện?",
+        "answer": "Các consumer của cùng queue chia nhau thông điệp. Có thể gắn hai queue riêng vào cùng chủ đề để mỗi dịch vụ nhận được bản dành cho mình.",
+        "questionId": "3d75cc2f-ea73-5e05-8868-9cdcc5a232ef"
+      },
+      {
+        "id": "dinh-danh",
+        "title": "Nhận diện cùng một sự kiện",
+        "idea": "EventId cho phép subscriber nhận ra một sự kiện đã xử lý. Dấu vết chỉ lưu trong bộ nhớ tiến trình sẽ mất sau khi khởi động lại.",
+        "prompt": "Subscriber gửi thư xong rồi khởi động lại. Làm sao nhận ra một sự kiện cũ được giao lại mà không gửi thêm thư?",
+        "answer": "Dùng EventId ổn định và lưu dấu vết xử lý ở nơi còn tồn tại sau khi khởi động lại. Kiểm tra và cập nhật dấu vết gắn với việc thực hiện tác vụ.",
+        "questionId": "3da3d294-2d8c-5c09-a551-543471e0a33d"
+      }
+    ]
+  },
+  "distributed-8": {
+    "summary": "Khi triển khai nhiều dịch vụ, địa chỉ mạng, thời điểm sẵn sàng và phản ứng khi mất phản hồi đều ảnh hưởng đến kết quả. Một container có thể đã chạy dù ứng dụng bên trong chưa tiếp nhận được yêu cầu.",
+    "cards": [
+      {
+        "id": "dia-chi",
+        "title": "Địa chỉ trong container",
+        "idea": "Mỗi container có môi trường mạng riêng trong cấu hình Compose thông thường. Từ container của API, localhost trỏ về chính môi trường đó.",
+        "prompt": "API và backend là hai service trên cùng mạng Compose. Vì sao gọi localhost của API không tới được backend?",
+        "answer": "Địa chỉ đó trỏ về container API. Dùng tên service của backend trên mạng chung và cổng mà backend đang lắng nghe.",
+        "questionId": "677a677e-91ef-5fdd-a5fc-14592bda8e3c"
+      },
+      {
+        "id": "thu-lai",
+        "title": "Timeout và thao tác lũy đẳng",
+        "idea": "Khi hết thời gian chờ, máy khách biết mình chưa nhận được phản hồi đúng hạn. Máy chủ có thể đã hoàn tất và chỉ có phản hồi bị mất.",
+        "prompt": "Máy khách gửi lại thao tác tạo sau timeout. Cần giữ thông tin gì để máy chủ nhận ra đó là cùng một thao tác?",
+        "answer": "Giữ cùng khóa lũy đẳng cho yêu cầu ban đầu và lần thử lại. Máy chủ dùng khóa để tránh tạo hai bản ghi.",
+        "questionId": "c1c819e7-8c4b-5b6a-960c-afe4a8b9adeb"
+      },
+      {
+        "id": "san-sang",
+        "title": "Phân biệt đã chạy và sẵn sàng",
+        "idea": "Khởi động container trước chỉ bảo đảm thứ tự bắt đầu. Ứng dụng bên trong có thể còn đang nạp cấu hình hoặc thiết lập kết nối trước khi phục vụ được.",
+        "prompt": "API thỉnh thoảng gọi backend thất bại lúc khởi động dù container backend đã chạy. Làm thế nào để xử lý khoảng thời gian này?",
+        "answer": "Kiểm tra trạng thái sẵn sàng của backend và dùng cơ chế thử lại có giới hạn cho lỗi tạm thời.",
+        "questionId": "d51da2ba-8304-5c27-95ad-8dad25956dee"
+      }
+    ]
+  },
+  "distributed-9": {
+    "summary": "Khi sinh viên bấm gửi bài, API nhận yêu cầu rồi hàng đợi giao việc cho worker chấm. Sau khi điểm được lưu, hệ thống thông báo kết quả tới giao diện. Mỗi chặng có mục đích và giới hạn riêng.",
+    "cards": [
+      {
+        "id": "nhan-bai",
+        "title": "Ranh giới tiếp nhận và chấm bài",
+        "idea": "Bước nhận bài cần phản hồi sớm, còn bước chấm có thể kéo dài. Hàng đợi nằm giữa bên điều phối và worker để hai bước có thể tiến hành ở các thời điểm khác nhau.",
+        "prompt": "Trên sơ đồ luồng nộp bài, bạn đặt hàng đợi ở đâu để API không phải chờ việc chấm hoàn tất?",
+        "answer": "Đặt giữa phần tiếp nhận, điều phối và worker chấm. API xác nhận tiếp nhận rồi worker lấy công việc ra để xử lý.",
+        "questionId": "296d2345-18c4-5cab-8ccd-f0297d7b4b5e"
+      },
+      {
+        "id": "tra-diem",
+        "title": "Từ kết quả đến thông báo",
+        "idea": "Sau khi ghi kết quả, worker phát sự kiện đã chấm. Dịch vụ đăng ký nhận sự kiện này có thể chuyển cập nhật đến người học qua SignalR.",
+        "prompt": "Người học thấy thông báo, worker lưu điểm, subscriber nhận sự kiện và worker phát sự kiện. Bốn việc này cần diễn ra theo thứ tự nào?",
+        "answer": "Worker lưu điểm, phát sự kiện đã chấm, subscriber nhận sự kiện rồi đẩy thông báo tới người học.",
+        "questionId": "1d0bf333-f948-509a-a4bd-9d76c853199a"
+      },
+      {
+        "id": "nut-that",
+        "title": "Tìm đúng nơi cần mở rộng",
+        "idea": "Hàng chờ dài có thể do worker thiếu năng lực tính toán hoặc do chúng đang đợi tài nguyên phía sau. Cần quan sát chỗ tiêu tốn thời gian trước khi thêm bản sao dịch vụ.",
+        "prompt": "Worker chủ yếu đợi ghi kết quả và cơ sở dữ liệu gần bão hòa. Vì sao thêm worker có thể không làm việc chấm nhanh hơn?",
+        "answer": "Nút thắt là khả năng ghi của cơ sở dữ liệu. Thêm worker có thể tăng số yêu cầu tranh chấp mà chưa cải thiện thông lượng hoàn tất.",
+        "questionId": "57a3f2dd-93bb-5691-b45b-698da9d0137f"
+      }
+    ]
+  },
+  "requirements-1": {
+    "summary": "Kỹ nghệ yêu cầu nối mục tiêu nghiệp vụ với nhu cầu của người dùng và hành vi có thể kiểm chứng của hệ thống. Khi học, hãy đi từ lý do cần sản phẩm đến cách nghiệm thu, rồi xem AI hỗ trợ ở bước nào.",
+    "cards": [
+      {
+        "id": "ba-muc",
+        "title": "Từ mục tiêu đến yêu cầu cụ thể",
+        "idea": "Với chức năng tra cứu điểm, giảm thời gian báo kết quả là mục tiêu nghiệp vụ. Sinh viên cần xem điểm của mình là nhu cầu người dùng. Việc hệ thống hiển thị kết quả của bài đã chấm là hành vi cụ thể cần mô tả.",
+        "prompt": "“Vì sao đầu tư?”, “Người dùng cần làm việc gì?” và “Hệ thống phải thực hiện hành vi nào?” tương ứng với ba mức yêu cầu nào?",
+        "answer": "Lần lượt là mức nghiệp vụ, mức người dùng và mức hệ thống. Mỗi mức cụ thể hóa mục tiêu ở mức trước.",
+        "questionId": "f15fc319-47c7-58c7-9088-05afb5a76096"
+      },
+      {
+        "id": "nguyen-tac",
+        "title": "Làm rõ sớm, kiểm chứng và giao tiếp",
+        "idea": "Nhóm cần trao đổi sớm để hiểu đúng vấn đề, viết yêu cầu sao cho biết cách kiểm tra và giữ liên lạc giữa nghiệp vụ với kỹ thuật khi hiểu biết thay đổi.",
+        "prompt": "Nếu bên nghiệp vụ chỉ nói “trang tra cứu phải nhanh”, người phân tích có thể vận dụng ba nguyên tắc của RE thế nào?",
+        "answer": "Trao đổi sớm về tình huống sử dụng, thống nhất một tiêu chí đo được và xác nhận cách kiểm tra với cả nghiệp vụ lẫn kỹ thuật. Có thể tiếp tục điều chỉnh khi có thông tin mới.",
+        "questionId": "4e38fc2e-1ebb-56e7-9b60-b5a2ba541b16"
+      },
+      {
+        "id": "ai",
+        "title": "Quan hệ hai chiều giữa AI và RE",
+        "idea": "AI có thể hỗ trợ con người rà soát và diễn đạt yêu cầu. Theo chiều ngược lại, chính một sản phẩm có AI cũng cần được xác định mục tiêu, ràng buộc và tiêu chí chấp nhận.",
+        "prompt": "Hãy nêu một ví dụ dùng AI trong công việc phân tích yêu cầu và một ví dụ phân tích yêu cầu cho một sản phẩm AI.",
+        "answer": "Dùng AI để gợi ý các chỗ mơ hồ trong bản đặc tả là AI hỗ trợ RE. Xác định các trường hợp một trợ lý AI phải chuyển cho con người xử lý là đặt yêu cầu cho sản phẩm AI.",
+        "questionId": "c07e0e46-153c-5e03-ada2-678fc1b1917c"
+      },
+      {
+        "id": "chi-phi-re",
+        "title": "Phát hiện sớm sai sót yêu cầu",
+        "idea": "Một yêu cầu sai được phát hiện sau khi thiết kế, lập trình và kiểm thử có thể buộc nhóm làm lại nhiều phần. Làm rõ yêu cầu từ đầu giúp hạn chế chi phí phụ thuộc này.",
+        "prompt": "Vì sao sửa một yêu cầu sai ở giai đoạn cuối thường tốn công hơn lúc khai thác yêu cầu?",
+        "answer": "Vì thiết kế, mã và kiểm thử có thể đã được xây dựng dựa trên yêu cầu ấy. Sửa muộn kéo theo việc điều chỉnh nhiều sản phẩm công việc và xác nhận lại với các bên liên quan.",
+        "questionId": "5365e6b3-298c-5f4a-a71f-65f50730abff"
+      }
+    ]
+  },
+  "history-4": {
+    "summary": "Sau Hiệp định Giơnevơ năm 1954, Việt Nam tạm thời bị chia cắt. Hãy theo dõi cách hai miền thực hiện những nhiệm vụ khác nhau để đi đến mục tiêu thống nhất, rồi nối Hiệp định Pari năm 1973 với thắng lợi mùa Xuân 1975.",
+    "cards": [
+      {
+        "id": "sau-gionevo",
+        "title": "Bối cảnh sau tháng 7/1954",
+        "idea": "Miền Bắc được giải phóng và trở thành hậu phương của cả nước. Sự chia cắt đất nước và nền kinh tế miền Bắc còn nghèo nàn đặt ra những khó khăn mới.",
+        "prompt": "Hãy nêu một thuận lợi và một khó khăn của Việt Nam sau Hiệp định Giơnevơ.",
+        "answer": "Có thể nêu miền Bắc được giải phóng, làm hậu phương cho cả nước. Một khó khăn là đất nước tạm thời bị chia cắt thành hai miền có chế độ chính trị khác nhau.",
+        "questionId": "ceffea8b-38f8-5ac3-918e-62c252c0cc54"
+      },
+      {
+        "id": "hai-nhiem-vu",
+        "title": "Hai nhiệm vụ chiến lược từ Đại hội III",
+        "idea": "Năm 1960, Đại hội III xác định miền Bắc tiến hành cách mạng xã hội chủ nghĩa, còn miền Nam tiến hành cách mạng dân tộc dân chủ nhân dân. Hai nhiệm vụ cùng hướng tới thống nhất đất nước.",
+        "prompt": "Theo Đại hội III, mỗi miền có nhiệm vụ chiến lược nào và hai nhiệm vụ cùng hướng tới mục tiêu gì?",
+        "answer": "Miền Bắc xây dựng chủ nghĩa xã hội, làm hậu phương cho cả nước. Miền Nam tiến hành cách mạng dân tộc dân chủ nhân dân để giải phóng miền Nam. Hai nhiệm vụ gắn với mục tiêu thống nhất đất nước.",
+        "questionId": "8f6f8094-7f83-5dae-8607-ed4a7772e035"
+      },
+      {
+        "id": "mua-xuan-1975",
+        "title": "Các chặng của mùa Xuân 1975",
+        "idea": "Sau Hiệp định Pari năm 1973, tiến trình giải phóng miền Nam tiếp tục. Mùa Xuân 1975 có ba chiến dịch lớn nối tiếp nhau, kết thúc với sự kiện ngày 30/4 tại Sài Gòn.",
+        "prompt": "Hãy sắp xếp ba chiến dịch lớn của mùa Xuân 1975 theo trình tự thời gian.",
+        "answer": "Chiến dịch Tây Nguyên mở đầu, tiếp đến chiến dịch Huế – Đà Nẵng, sau cùng là chiến dịch Hồ Chí Minh.",
+        "questionId": "136037d6-a89f-553c-bafd-45d094439406"
+      }
+    ]
+  },
+  "requirements-2": {
+    "summary": "Bắt đầu bằng vấn đề mà stakeholder cần giải quyết. Chuyển nhu cầu (NEED) thành những khả năng sản phẩm phải có (FEAT), rồi dùng truy vết để kiểm tra mức độ bao phủ. Phỏng vấn, phản hồi ứng dụng và công cụ xử lý ngôn ngữ cung cấp những góc nhìn để kiểm chứng nhu cầu.",
+    "cards": [
+      {
+        "id": "nhu-cau",
+        "title": "Từ mục tiêu nghiệp vụ đến tính năng",
+        "idea": "Sinh viên muốn biết đơn xin xác nhận đã được xử lý đến đâu. Nhu cầu ở đây là giảm sự không chắc chắn khi chờ kết quả. Khả năng tra cứu trạng thái là một FEAT có thể đáp ứng nhu cầu ấy.",
+        "prompt": "Stakeholder đề xuất “hãy thêm bản đồ theo dõi”. Bạn có thể hỏi gì để tìm NEED phía sau đề xuất?",
+        "answer": "Hỏi họ đang gặp khó khăn gì khi chưa có bản đồ và muốn biết điều gì. Câu trả lời có thể làm rõ nhu cầu biết vị trí hoặc thời điểm giao hàng, từ đó xem xét các tính năng phù hợp.",
+        "questionId": "e31f09a4-142c-57a0-99f0-b3d005b7792b"
+      },
+      {
+        "id": "truy-vet",
+        "title": "Truy vết hai chiều",
+        "idea": "Theo hướng xuôi, nhóm đi từ mỗi nhu cầu đến các tính năng và trường hợp kiểm thử tương ứng. Theo hướng ngược, nhóm lần từ một tính năng về nhu cầu ban đầu để tìm lý do tính năng đó tồn tại.",
+        "prompt": "Bạn muốn biết có nhu cầu nào còn thiếu tính năng đáp ứng. Bạn bắt đầu từ đâu và lần theo hướng nào?",
+        "answer": "Bắt đầu từ danh sách nhu cầu và lần theo hướng xuôi tới các tính năng. Một nhu cầu chưa có liên kết là điểm cần xem lại.",
+        "questionId": "306fdcbb-a952-57b2-b269-044bf0c1894e"
+      },
+      {
+        "id": "phong-van",
+        "title": "Dùng bản ghi phỏng vấn làm bằng chứng",
+        "idea": "Sau phỏng vấn, nhóm có thể dùng LLM tóm tắt bản ghi, gợi ý nhu cầu và soạn câu hỏi tiếp nối. Mỗi nhu cầu được đề xuất cần gắn với lời của người được hỏi hoặc được xác minh lại.",
+        "prompt": "LLM đề xuất rằng sinh viên cần nhận tin nhắn SMS, nhưng bản ghi chỉ nói “tôi muốn được báo khi có kết quả”. Bạn ghi nhận thế nào?",
+        "answer": "Ghi nhận nhu cầu được báo khi có kết quả cùng lời trích. SMS là một phương án chưa xác nhận. Hỏi thêm người dùng về kênh thông báo phù hợp trước khi đưa SMS vào yêu cầu.",
+        "questionId": "7bd42014-ab27-5186-b441-f18dd4b752b4"
+      }
+    ]
+  },
+  "requirements-3": {
+    "summary": "Dùng BPMN để mô tả các bước công việc, trách nhiệm của từng bên và những điểm ra quyết định. Đọc nhật ký sự kiện để so sánh luồng thực tế với mô hình. Kế hoạch quản lý yêu cầu (RMP) xác định người phụ trách, cách truy vết và cách phê duyệt thay đổi khi quy trình được điều chỉnh.",
+    "cards": [
+      {
+        "id": "bpmn-message",
+        "title": "Luồng thực hiện và trao đổi thông điệp",
+        "idea": "Trong quy trình đăng ký môn, nhà trường và ngân hàng là hai bên tham gia. Sơ đồ có thể dùng hai Pool, nối các bước trong từng Pool bằng Sequence Flow và biểu diễn thông báo thanh toán giữa hai bên bằng Message Flow.",
+        "prompt": "Phòng đào tạo gửi lệnh thu học phí sang ngân hàng. Trên mô hình có hai Pool riêng, bạn chọn đường nối nào cho lệnh thu?",
+        "answer": "Chọn Message Flow giữa hai Pool để biểu diễn trao đổi thông điệp. Bên trong mỗi Pool, dùng Sequence Flow để thể hiện thứ tự các bước xử lý.",
+        "questionId": "112be781-4bf8-599c-88b7-75b68fb0bd59"
+      },
+      {
+        "id": "rmp-thay-doi",
+        "title": "Quy trình xử lý thay đổi trong RMP",
+        "idea": "Khi khách hàng đề nghị thêm tính năng giữa sprint, nhóm tra RMP để biết ai tiếp nhận yêu cầu, ai đánh giá tác động, ai được phê duyệt và cách cập nhật các tài liệu liên quan.",
+        "prompt": "Một đề nghị thay đổi vừa gửi đến BA. Mục nào của RMP giúp nhóm xử lý đề nghị này nhất quán?",
+        "answer": "Mục kiểm soát thay đổi nêu các bước tiếp nhận, phân tích tác động và phê duyệt. Bảng vai trò giúp xác định người chịu trách nhiệm ở từng bước.",
+        "questionId": "1ed30ef1-085b-5d74-88fa-9bbf16591061"
+      },
+      {
+        "id": "quy-trinh-thuc-te",
+        "title": "Chọn cách khai phá quy trình",
+        "idea": "Từ nhật ký gồm mã hồ sơ, hoạt động và thời điểm, nhóm có thể dựng luồng thực tế. Khi đã có mô hình chuẩn, nhóm so các lần chạy với mô hình để tìm sai lệch hoặc bổ sung thời gian chờ để xác định điểm nghẽn.",
+        "prompt": "Bạn muốn tìm những hồ sơ đi thẳng từ “Đã nộp” đến “Đã chi” trong khi quy trình bắt buộc có bước duyệt. Nên dùng cách nào?",
+        "answer": "Dùng Conformance Checking để đối chiếu từng chuỗi sự kiện của hồ sơ với mô hình có bước duyệt. Với hồ sơ bị báo sai lệch, kiểm tra thêm xem thao tác duyệt đã được ghi nhật ký đầy đủ chưa.",
+        "questionId": "b5e7771f-e3c6-5d07-bb7e-1df7b4b1fa78"
+      },
+      {
+        "id": "bpmn-flow-objects",
+        "title": "Đọc ba loại Flow Objects",
+        "idea": "Activity biểu diễn công việc, Gateway biểu diễn rẽ nhánh hoặc hội tụ, Event biểu diễn sự kiện như bắt đầu và kết thúc. Nhận diện ý nghĩa trước khi ghép tên ký hiệu.",
+        "prompt": "Ghép theo thứ tự: hoạt động, điểm rẽ nhánh, điểm bắt đầu hoặc kết thúc.",
+        "answer": "Activity, Gateway, Event. Bản Word đầy đủ đảo ba đáp án ở Câu 26, nên câu trên trang được sửa theo nghĩa ký hiệu BPMN.",
+        "questionId": "91492f08-bed6-5206-b188-8cc0bcaf713e"
+      }
+    ]
+  },
+  "history-5": {
+    "summary": "Sau thắng lợi mùa Xuân 1975, việc bầu Quốc hội chung mở đường cho thống nhất đất nước về mặt nhà nước. Hai Đại hội IV và V xác định đường lối xây dựng đất nước, trong bối cảnh nền kinh tế còn nhiều khó khăn và cơ chế quản lý từng bước được xem xét lại.",
+    "cards": [
+      {
+        "id": "quoc-hoi-khoa-vi",
+        "title": "Từ tổng tuyển cử đến thống nhất nhà nước",
+        "idea": "Ngày 25/4/1976, cử tri hai miền bầu Quốc hội khóa VI. Tại kì họp đầu tiên từ 24/6 đến 3/7/1976, Quốc hội quyết định tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam.",
+        "prompt": "Cuộc tổng tuyển cử và kì họp đầu tiên của Quốc hội khóa VI năm 1976 có vai trò khác nhau như thế nào?",
+        "answer": "Cuộc tổng tuyển cử bầu Quốc hội chung cho cả nước. Kì họp đầu tiên của Quốc hội khóa VI quyết định các vấn đề chung, trong đó có tên nước, đánh dấu hoàn thành thống nhất về mặt nhà nước.",
+        "questionId": "fb9903d2-da9a-58f2-92d9-b1a0c11a3c8b"
+      },
+      {
+        "id": "ke-hoach-1976-1980",
+        "title": "Hai mục tiêu của kế hoạch 1976–1980",
+        "idea": "Kế hoạch kết hợp đầu tư cơ sở vật chất, kỹ thuật cho chủ nghĩa xã hội với việc từng bước cải thiện đời sống vật chất và văn hóa của người lao động.",
+        "prompt": "Khi nhắc lại hai mục tiêu của kế hoạch 1976–1980, bạn sẽ gắn một mục tiêu với sản xuất và mục tiêu còn lại với ai?",
+        "answer": "Một mục tiêu là xây dựng một bước cơ sở vật chất, kỹ thuật của chủ nghĩa xã hội. Mục tiêu kia là cải thiện một bước đời sống vật chất và văn hóa của nhân dân lao động.",
+        "questionId": "4f3fb0ec-0904-5187-a1cf-676c8d2b0fe0"
+      },
+      {
+        "id": "dai-hoi-v-trung-uong-8",
+        "title": "Hai quyết định trong nhiệm kỳ Đại hội V",
+        "idea": "Đại hội V năm 1982 coi nông nghiệp là mặt trận hàng đầu. Đến tháng 6/1985, Hội nghị Trung ương 8 khóa V đề ra chủ trương xóa bỏ cơ chế tập trung quan liêu bao cấp.",
+        "prompt": "Đại hội V nhấn mạnh mặt trận kinh tế nào? Hội nghị Trung ương 8 khóa V bàn đến thay đổi gì về quản lý?",
+        "answer": "Đại hội V coi nông nghiệp là mặt trận hàng đầu. Hội nghị Trung ương 8 tháng 6/1985 đề ra chủ trương xóa bỏ cơ chế tập trung quan liêu bao cấp và thực hiện hạch toán kinh doanh xã hội chủ nghĩa.",
+        "questionId": "95a3b282-8a64-56ed-bf03-9fa453acd00e"
+      }
+    ]
+  }
+}

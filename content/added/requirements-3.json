@@ -1,0 +1,859 @@
+[
+  {
+    "tier": "main",
+    "prompt": "Trong BPMN, Exclusive Gateway tương đương với cấu trúc lập trình nào?",
+    "options": [
+      "Vòng lặp for",
+      "Hàm đệ quy",
+      "if-else",
+      "try-catch"
+    ],
+    "correct": 2,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 1",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Ở điểm tách XOR, điều kiện quyết định một đường đi. Với hai khả năng loại trừ nhau, cách rẽ nhánh này tương tự lệnh if-else.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 1."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 2. Các phát biểu sau đúng hay sai? (Nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Trong một quy trình xử lý đơn hàng, BA có thể sử dụng Message Flow (đường nét đứt) để nối từ Task 'Tạo hóa đơn' sang Task 'Gửi email cho khách' nằm cùng trong Lane 'Bộ phận Kế toán' nhằm thể hiện luồng dữ liệu.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Hai tác vụ trong cùng Pool được nối theo thứ tự xử lý bằng Sequence Flow. Message Flow biểu diễn trao đổi giữa các bên tham gia ở những Pool khác nhau."
+      },
+      {
+        "text": "Một sơ đồ quy trình có thể có nhiều Start Event (đường viền mảnh) đại diện cho các phương thức kích hoạt khác nhau (ví dụ: Timer, Message, Signal...), nhưng bắt buộc phải có ít nhất một End Event (đường viền đậm) để kết thúc luồng xử lý.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Ở cùng một mức quy trình, nếu mô hình có Start Event thì cần có ít nhất một End Event. Nhiều Start Event có thể biểu thị những cách kích hoạt khác nhau."
+      },
+      {
+        "text": "Khi một Parallel Gateway (Cổng song song (dấu +)) đóng vai trò chia nhánh (Diverging), tất cả các nhánh đầu ra đều được thực thi đồng thời mà không phụ thuộc vào bất kỳ điều kiện dữ liệu nào.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Khi tách luồng, cổng song song kích hoạt tất cả các nhánh đi ra. Mỗi nhánh có thể tiến triển độc lập."
+      },
+      {
+        "text": "Inclusive Gateway cho phép chọn 1, nhiều hoặc tất cả các nhánh thỏa mãn điều kiện).",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Ở cổng bao hàm, từng điều kiện được xét riêng nên một hoặc nhiều nhánh có thể được chọn trong cùng một lượt."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 2",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Đối chiếu phạm vi của đường nối, điều kiện dùng sự kiện kết thúc, quy tắc tách luồng song song và quy tắc chọn nhánh bao hàm.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 2."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi vẽ sơ đồ BPMN, để mô tả sự trao đổi thông tin hoặc tín hiệu giữa hai quy trình nằm ở hai Pool độc lập khác nhau (ví dụ: giữa 'Khách hàng' và 'Hệ thống Bán hàng'), bạn bắt buộc phải sử dụng loại đường liên kết nào?",
+    "options": [
+      "Sequence Flow (Luồng thực thi)",
+      "Message Flow (Luồng thông điệp)",
+      "Association (Liên kết dữ liệu)",
+      "Conditional Flow (Luồng điều kiện)"
+    ],
+    "correct": 1,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 3",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Các tương tác trao đổi thông điệp giữa participant thường được biểu diễn bằng Message Flow giữa các Pool. Từ “tín hiệu” trong ngữ cảnh trao đổi nghiệp vụ cần phân biệt với BPMN Signal Event có cơ chế phát quảng bá. Không được suy ra mọi Signal Event đều cần Message Flow.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 3."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 4. Các phát biểu sau đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "CMMI yêu cầu phải có RMP để đạt Mức 2 (Managed) - Quản lý yêu cầu như một Process Area then chốt.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "CMMI-DEV v1.3 đặt Requirements Management ở maturity level 2 và đề cập việc lập kế hoạch, nhưng không bắt buộc mọi dự án phải có một tệp riêng mang tên RMP. Phát biểu đang gộp hai yêu cầu khác nhau nên là Sai. Khóa Đúng trong Word đã được sửa. Nguồn SEI: https://insights.sei.cmu.edu/documents/853/2010_005_001_15287.pdf"
+      },
+      {
+        "text": "Với dự án Agile nhỏ, RMP có thể được trình bày gọn khoảng 2–3 trang theo ví dụ của bài, tập trung vào DoR, DoD, công cụ và nhịp sự kiện RE.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Hai đến ba trang là ví dụ về một kế hoạch gọn cho nhóm nhỏ trong bài. Nội dung cần làm rõ điều kiện sẵn sàng, điều kiện hoàn thành và cách nhóm phối hợp."
+      },
+      {
+        "text": "RMP mô tả các yêu cầu chức năng và phi chức năng của hệ thống.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "RMP quy định cách làm việc với yêu cầu. Nội dung chi tiết về chức năng và thuộc tính chất lượng của hệ thống được ghi trong đặc tả yêu cầu."
+      },
+      {
+        "text": "RMP là tài liệu tĩnh, không cần cập nhật sau khi đã được phê duyệt.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Khi trách nhiệm, công cụ hoặc cách duyệt thay đổi, nhóm cần cập nhật kế hoạch để các bên làm việc theo cùng một quy trình."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 4",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "RMP mô tả cách tổ chức và kiểm soát công việc với yêu cầu. Độ dài và cách lưu kế hoạch phụ thuộc dự án. CMMI-DEV v1.3 không quy định một tệp RMP riêng cho mọi trường hợp. Khóa sau rà soát là Sai, Đúng, Sai, Sai.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong RMP cho DevOps, thành phần nào được bổ sung so với RMP truyền thống?",
+    "options": [
+      "Ma trận traceability dự kiến",
+      "Các yêu cầu vận hành (giám sát, logging, alerting, rollback)",
+      "Phân công vai trò RE Lead và BA",
+      "Tiêu chí chấp nhận yêu cầu"
+    ],
+    "correct": 1,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 5",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Trong DevOps, yêu cầu cần theo được sản phẩm đến lúc vận hành. Kế hoạch phải tính đến giám sát, nhật ký, cảnh báo và khôi phục phiên bản khi triển khai gặp sự cố.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 5."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 6. Hãy kéo các “Mô tả công việc thực tế” ở cột bên phải thả vào đúng “Thành phần của RMP” tương ứng ở cột bên trái:",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Tiêu chí chất lượng yêu cầu (Requirements Quality Criteria)",
+        "options": [
+          "Thiết lập bộ kiểm tra checklist để đảm bảo mọi User Story đạt chuẩn INVEST trước khi đưa vào Sprint Backlog.",
+          "Lập quy trình xử lý khi khách hàng muốn bổ sung tính năng mới, hoặc muốn thay đổi yêu cầu.",
+          "Quyết định sử dụng Jira để quản lý Product Backlog, Confluence làm kho tri thức và Figma cho sơ đồ Mockup.",
+          "Xác định BA là người thu thập yêu cầu, Tech Lead thẩm định tính khả thi, và Product Owner là người có quyền phán quyết cuối cùng."
+        ],
+        "correct": 0,
+        "explanation": "Checklist INVEST đặt ra căn cứ để kiểm tra chất lượng của từng User Story trước khi đưa vào sprint."
+      },
+      {
+        "text": "Cơ chế kiểm soát thay đổi (Change Control Mechanism)",
+        "options": [
+          "Thiết lập bộ kiểm tra checklist để đảm bảo mọi User Story đạt chuẩn INVEST trước khi đưa vào Sprint Backlog.",
+          "Lập quy trình xử lý khi khách hàng muốn bổ sung tính năng mới, hoặc muốn thay đổi yêu cầu.",
+          "Quyết định sử dụng Jira để quản lý Product Backlog, Confluence làm kho tri thức và Figma cho sơ đồ Mockup.",
+          "Xác định BA là người thu thập yêu cầu, Tech Lead thẩm định tính khả thi, và Product Owner là người có quyền phán quyết cuối cùng."
+        ],
+        "correct": 1,
+        "explanation": "Khi khách hàng đề nghị thay đổi, nhóm cần biết ai tiếp nhận, cách đánh giá tác động và ai được phê duyệt."
+      },
+      {
+        "text": "Chiến lược công cụ & Hạ tầng (Tooling Strategy)",
+        "options": [
+          "Thiết lập bộ kiểm tra checklist để đảm bảo mọi User Story đạt chuẩn INVEST trước khi đưa vào Sprint Backlog.",
+          "Lập quy trình xử lý khi khách hàng muốn bổ sung tính năng mới, hoặc muốn thay đổi yêu cầu.",
+          "Quyết định sử dụng Jira để quản lý Product Backlog, Confluence làm kho tri thức và Figma cho sơ đồ Mockup.",
+          "Xác định BA là người thu thập yêu cầu, Tech Lead thẩm định tính khả thi, và Product Owner là người có quyền phán quyết cuối cùng."
+        ],
+        "correct": 2,
+        "explanation": "Chọn Jira, Confluence và Figma là quyết định về bộ công cụ cũng như nơi lưu các sản phẩm làm việc."
+      },
+      {
+        "text": "Phân công Vai trò & Trách nhiệm (Roles & Responsibilities)",
+        "options": [
+          "Thiết lập bộ kiểm tra checklist để đảm bảo mọi User Story đạt chuẩn INVEST trước khi đưa vào Sprint Backlog.",
+          "Lập quy trình xử lý khi khách hàng muốn bổ sung tính năng mới, hoặc muốn thay đổi yêu cầu.",
+          "Quyết định sử dụng Jira để quản lý Product Backlog, Confluence làm kho tri thức và Figma cho sơ đồ Mockup.",
+          "Xác định BA là người thu thập yêu cầu, Tech Lead thẩm định tính khả thi, và Product Owner là người có quyền phán quyết cuối cùng."
+        ],
+        "correct": 3,
+        "explanation": "Việc chỉ rõ ai thu thập, ai thẩm định và ai quyết định giúp nhóm tìm đúng người chịu trách nhiệm."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 6",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Ghép mỗi việc với quyết định quản lý tương ứng về chất lượng yêu cầu, kiểm soát thay đổi, công cụ hoặc trách nhiệm.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Cho trước tình huống: Bạn có một file CSV chứa 10.000 dòng event log từ hệ thống TMS cũ (các cột: CaseID, Activity, Timestamp, User). LLM phân tích các mốc thời gian (Timestamp) kết hợp với hành vi người dùng (User) và nhận diện ra mẫu chuỗi (Pattern): Gần 80% học viên không truy cập hệ thống trong 3 tuần đầu, nhưng lại thực hiện dồn dập chuỗi các thao tác: [Bắt đầu bài học => Làm bài kiểm tra => Nộp bài] liên tục trong vòng 6 tiếng trước thời hạn đóng bài học (Deadline).Để giải quyết triệt để hiện tượng học viên \"học nhồi nhét\" phút chót và rủi ro sập máy chủ do lượng truy cập tăng đột biến, hệ thống TMS mới cần bổ sung các Yêu cầu Phần mềm (Software Requirements) nào sau đây? (Chọn nhiều đáp án đúng) (Sinh viên chọn 3 đáp án đúng nhất)",
+    "options": [
+      "Điều phối Tiến độ Học tập và Nhắc nhở Thông minh (Pacing & Dynamic Reminders): Tự động phân bổ bài học theo từng chặng (Milestones) ngắn theo tuần; gửi thông báo nhắc nhở tự động qua App/Email dựa trên thói quen truy cập của từng học viên; đồng thời đặt khóa thời gian (Time-lock) không cho phép mở bài thi nếu chưa hoàn thành thời lượng học lý thuyết tối thiểu.",
+      "Đảm bảo Khả năng Mở rộng và Chịu tải Hệ thống (System Scalability & Elasticity): Hệ thống hạ tầng phải có khả năng tự động mở rộng tài nguyên (Auto-scaling) để chịu tải gấp 5–10 lần lưu lượng bình thường vào khoảng thời gian 24 giờ trước các mốc hạn chót (Deadline).",
+      "Thu thập và Cảnh báo Phản hồi Khóa học (Course Rating & Content Feedback): Tự động hiển thị cửa sổ khảo sát chất lượng bài giảng ngay khi học viên hoàn thành từng bài học.",
+      "Tự động Cảnh báo Rủi ro Không hoàn thành (Proactive At-risk Alerting): Hệ thống tự động phát hiện và gửi danh sách \"Học viên có nguy cơ trễ hạn\" cho Quản trị viên/Giảng viên khi họ không có bất kỳ tương tác nào sau 7 ngày kể từ khi bài học mở ra."
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 7",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Ba phương án được đánh dấu lần lượt xử lý tiến độ học, khả năng chịu tải khi truy cập tăng và phát hiện sớm học viên có nguy cơ trễ hạn. Khảo sát sau bài học phục vụ một mục đích khác.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 7."
+  },
+  {
+    "tier": "main",
+    "prompt": "Bạn phân tích tệp event_log.csv gồm 10.000 dòng từ hệ thống TMS cũ, với các cột CaseID, Activity, Timestamp, User. Giả sử Activity ghi đủ thao tác, kết quả và lý do thất bại; timestamps ghi đủ mốc bắt đầu/kết thúc, và các tỷ lệ trong từng phương án đã được đo, xác nhận. Những cặp phát hiện và yêu cầu phần mềm nào dưới đây có thể dùng làm đề xuất cải tiến? Chọn 3 đáp án đúng.",
+    "options": [
+      "Insight về Trải nghiệm Luồng chuyển tab (UX / Navigation Loop): Insight: Phát hiện 20% sinh viên thực hiện luồng thao tác: Mở màn hình Đăng ký môn => Thoát ra màn hình Thời khóa biểu => Quay lại màn hình Đăng ký. Yêu cầu hệ thống mới: Tích hợp trực tiếp màn hình Thời khóa biểu xem trước (Mini-Timetable Grid) ngay tại giao diện Đăng ký môn học để loại bỏ thao tác chuyển trang.",
+      "Insight về Hiệu năng và Độ tin cậy (Performance & Reliability): Insight: Phát hiện 5% giao dịch đăng ký bị gián đoạn (Timeout) do phản hồi quá 30 giây vào các khung giờ cao điểm. Yêu cầu hệ thống mới: Nâng giới hạn thời gian chờ (Timeout) lên 60 giây và tích hợp tính năng tự động lưu giỏ hàng (Auto-save Cart) theo định kỳ 10 giây.",
+      "Insight về Điểm nghẽn và Thao tác Thất bại (Bottleneck & Failure Rate): Insight: Trung bình sinh viên phải nhấn nút \"Đăng ký\" 2, 3 lần mới thành công (nguyên nhân chủ yếu do trùng lịch hoặc lớp hết chỗ ở bước xác nhận cuối cùng). Yêu cầu hệ thống mới: Hiển thị cảnh báo trực quan (Real-time Status) các môn bị trùng lịch hoặc hết chỗ ngay từ danh sách chọn môn, không đợi đến bước xác nhận thanh toán/nộp đơn.",
+      "Insight về Cảm xúc và Mức độ Hài lòng (Sentiment & User Emotions): Insight: Thuật toán Process Mining tự động phân tích tần số nhấp chuột (Click rate) trong file log để kết luận rằng 45% sinh viên cảm thấy \"bực bội và căng thẳng\" khi đăng ký môn học. Yêu cầu hệ thống mới: Bổ sung giao diện thay đổi màu sắc theo cảm xúc và tự động gửi tin nhắn an ủi cho sinh viên."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 8",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Các đáp án A, B và C được xét với giả thiết các số liệu, kết quả và nguyên nhân đã được xác nhận. Chỉ biết tên bốn cột và số dòng chưa đủ suy ra các tỷ lệ hay nguyên nhân. Tăng timeout và tự lưu có thể giảm gián đoạn, mất thao tác do ngưỡng chờ; vẫn cần đo độ trễ, kiểm tra tải và tối ưu hệ thống để xử lý nguyên nhân hiệu năng. Chuỗi thao tác chưa đủ chứng minh trạng thái cảm xúc như phương án D.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 8.",
+    "id": "a15aeb65-acf1-5cdf-8a34-77874e1cad5f"
+  },
+  {
+    "tier": "main",
+    "prompt": "Nội dung nào sau đây KHÔNG thuộc phạm vi xây dựng của một Kế hoạch Quản lý Yêu cầu (Requirements Management Plan - RMP) tiêu chuẩn?",
+    "options": [
+      "Quy trình xử lý và phê duyệt khi có yêu cầu thay đổi (Change Control Process).",
+      "Chiến lược và công cụ quản lý truy xuất nguồn gốc yêu cầu (Traceability Strategy).",
+      "Thuật toán và mô hình học máy chi tiết được dùng để tối ưu hóa cơ sở dữ liệu (Technical Implementation).",
+      "Danh sách các thuộc tính yêu cầu cần theo dõi như độ ưu tiên, trạng thái, người sở hữu (Requirements Attributes)."
+    ],
+    "correct": 2,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 9",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "RMP xác định cách quản lý, truy vết và kiểm soát thay đổi yêu cầu. Thuật toán cụ thể dùng để tối ưu cơ sở dữ liệu là một quyết định thiết kế kỹ thuật.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 9."
+  },
+  {
+    "tier": "main",
+    "prompt": "Chọn phát biểu đúng về việc ứng dụng Trí tuệ nhân tạo (AI/LLM) và Khai phá quy trình trong các giai đoạn của quy trình Kỹ nghệ yêu cầu? (Chọn 3 đáp án) (Sinh viên chọn 3 đáp án đúng nhất)",
+    "options": [
+      "Giai đoạn tiền dự án (Khám phá & Thu thập yêu cầu): Nếu dự án tiến hành nâng cấp hoặc thay thế hệ thống cũ, BA nên chạy Process Discovery để tái lập chính xác quy trình thực tế (As-Is) trước khi thiết kế hệ thống mới, tránh việc \"tự động hóa\" một quy trình vốn đã bị lỗi thời hoặc bất hợp lý.",
+      "Giai đoạn trong dự án (Phân tích & Thẩm định yêu cầu): BA có thể dùng LLM để khởi tạo nhanh bản thảo sơ đồ BPMN từ biên bản phỏng vấn nhằm tiết kiệm thời gian, sau đó áp dụng Conformance Checking để đối chiếu mô hình thiết kế (To-Be) với vết sự kiện thực tế khi hệ thống mới vận hành.",
+      "Giai đoạn sau dự án (Vận hành & Cải tiến liên tục): Định kỳ phân tích dữ liệu Event Logs bằng Process Mining giúp phát hiện các điểm nghẽn mới (bottlenecks) hoặc hành vi lệch quy chuẩn (deviations); mỗi phát hiện này là cơ sở định lượng cho một Yêu cầu Thay đổi (Change Request) tiềm năng.",
+      "Khả năng nhận thức và thấu hiểu cảm xúc (Self-awareness & Empathy): Các mô hình LLM hiện nay đã phát triển trí tuệ cảm xúc thực sự (EQ) và ý thức tự thân. Khi LLM phản hồi \"Tôi hiểu cảm giác của bạn\", nó đang thể hiện sự thấu hiểu tâm lý thực sự, vì vậy AI có thể thay thế hoàn toàn BA trong việc đồng cảm và thu thập yêu cầu từ Stakeholders."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 10",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Nhật ký giúp tái hiện quy trình hiện tại và so sánh việc thực thi với mô hình tham chiếu. BA có thể dùng LLM để dựng bản nháp, xác minh với nghiệp vụ rồi dùng các sai lệch quan sát được làm căn cứ đề xuất thay đổi.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Mức mô hình hóa BPMN nào được dùng phổ biến nhất trong giai đoạn thu thập và phân tích ban đầu?",
+    "options": [
+      "Executable (Thực thi)",
+      "Analytical (Phân tích)",
+      "Formal (Hình thức)",
+      "Descriptive (Mô tả)"
+    ],
+    "correct": 3,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 11",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Mức mô tả dùng tập ký hiệu cơ bản để các bên thống nhất về luồng công việc. Cách thể hiện này thích hợp khi nhóm đang khám phá nghiệp vụ ban đầu.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 11."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 12. Khác với SRS lưu trữ nội dung chi tiết của hệ thống, ___(1)___ là tài liệu định nghĩa ___ (2)___ xuyên suốt vòng đời dự án, giúp kiểm soát sự thay đổi và duy trì độ truy xuất nguồn gốc của yêu cầu.",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "Kế hoạch quản lý yêu cầu (RMP)",
+          "Quy trình và công cụ quản lý"
+        ],
+        "correct": 0,
+        "explanation": "RMP là kế hoạch quản lý yêu cầu, ghi lại cách nhóm sẽ tiến hành và kiểm soát các hoạt động này."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "Kế hoạch quản lý yêu cầu (RMP)",
+          "Quy trình và công cụ quản lý"
+        ],
+        "correct": 1,
+        "explanation": "Quy trình và công cụ quản lý giúp theo dõi nguồn gốc của yêu cầu và xử lý các thay đổi trong vòng đời dự án."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 12",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Hai vị trí trong câu lần lượt yêu cầu gọi tên tài liệu và nêu nội dung quản lý xuyên suốt dự án của tài liệu đó.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 12."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi đọc sơ đồ quy trình BPMN 2.0, một hoạt động (Activity) dạng hình chữ nhật bo góc có hình dấu cộng (+) nhỏ ở mép dưới đại diện cho đối tượng nào?",
+    "options": [
+      "Một Task lặp(Loop Activity) thực hiện nhiều lần theo điều kiện.",
+      "Một Sub-process thu gọn (Collapsed Sub-process) có thể phân rã thành quy trình con chi tiết hơn.",
+      "Một Call Activity gọi đến một quy trình toàn cục độc lập ngoài hệ thống.",
+      "Một Sub-process mở rộng (Expanded Sub-process) hiển thị toàn bộ luồng công việc bên trong."
+    ],
+    "correct": 1,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 13",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Dấu cộng ở cạnh dưới cho biết hoạt động chứa quy trình con đang được thu gọn. Khi mở rộng, người đọc có thể xem các bước xử lý bên trong.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 13."
+  },
+  {
+    "tier": "main",
+    "prompt": "BPMN là viết tắt của cụm từ nào?",
+    "options": [
+      "Business Process Management Notation",
+      "Business Process Model and Notation",
+      "Business Planning Model Network",
+      "Best Practice Modeling Norm"
+    ],
+    "correct": 1,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 14",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Tên đầy đủ Business Process Model and Notation đề cập đến mô hình quy trình nghiệp vụ và hệ ký hiệu dùng để biểu diễn mô hình đó.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 14."
+  },
+  {
+    "tier": "main",
+    "prompt": "RMP (Requirement Management Plan) là gì?",
+    "options": [
+      "Tài liệu mô tả các yêu cầu chức năng của hệ thống",
+      "Tài liệu mô tả cách thức tổ chức, thực hiện và kiểm soát các hoạt động RE",
+      "Danh sách các NEED đã được ưu tiên theo MoSCoW",
+      "Tài liệu đặc tả yêu cầu phi chức năng theo FURPS+"
+    ],
+    "correct": 1,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 15",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "RMP trả lời các câu hỏi về người phụ trách, cách thu thập và quản lý yêu cầu, quy trình phê duyệt thay đổi và cách theo dõi các liên kết truy vết.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 15."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi ứng dụng Mô hình ngôn ngữ lớn (LLM) để tự động khởi tạo sơ đồ BPMN từ tài liệu mô tả quy trình nghiệp vụ bằng văn bản, thách thức/hạn chế cốt lõi nào sau đây đòi hỏi Business Analyst (BA) bắt buộc phải thẩm định lại kết quả?",
+    "options": [
+      "LLM chỉ có khả năng sinh ra định nghĩa XML mức Executable mà không thể tạo cấu trúc sơ đồ hình ảnh trực quan (Graphical Layout).",
+      "Hiện tượng ảo giác (Hallucination) khiến LLM tự tạo thêm các bước/quy tắc nghiệp vụ nghe rất logic nhưng không hề có trong mô tả thực tế.",
+      "LLM yêu cầu phải có dữ liệu nhật ký sự kiện (Event Logs) từ hệ thống ERP/CRM mới có thể suy ra dòng chảy quy trình.",
+      "Mô hình ngôn ngữ chỉ hỗ trợ bóc tách quy trình tuyến tính, hoàn toàn không thể nhận diện các cổng phân nhánh (Gateways)."
+    ],
+    "correct": 1,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 16",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "LLM có thể lấp chỗ thiếu bằng những bước có vẻ hợp lý. BA cần đối chiếu từng bước và điều kiện rẽ nhánh với văn bản nguồn hoặc người thực hiện quy trình.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 16."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 17. Các phát biểu sau đúng hay sai? (Nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Một Task trong BPMN (đặc biệt là User Task hoặc Service Task) thường được phân rã thành một hoặc nhiều Use Case / User Story chi tiết để mô tả chức năng hệ thống.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Một tác vụ bao quát giúp BA tìm chức năng cần đặc tả và phân rã thành Use Case hoặc User Story đủ chi tiết."
+      },
+      {
+        "text": "Sự xuất hiện của Message Flow (đường nét đứt) giữa hai Pool độc lập phản ánh nhu cầu giao tiếp giữa các hệ thống, gợi ý trực tiếp về các Yêu cầu Tích hợp (Integration Requirements) hoặc giao diện API.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Đường thông điệp chỉ ra một điểm trao đổi giữa các bên. BA có thể dùng đó để làm rõ dữ liệu trao đổi và giao diện tích hợp."
+      },
+      {
+        "text": "Gateway và điều kiện trên nhánh dẫn đến Business Rules (luật nghiệp vụ).",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Điều kiện chọn nhánh cho thấy tiêu chí quyết định nghiệp vụ mà hệ thống cần thực hiện hoặc kiểm tra."
+      },
+      {
+        "text": "Data Object và Data Store trong BPMN chỉ dùng để trang trí cho sơ đồ trực quan, hoàn toàn không hỗ trợ việc xác định yêu cầu dữ liệu (Data Requirements) hay mô hình hóa CSDL (ERD).",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Đối tượng dữ liệu và kho dữ liệu cho biết thông tin nào được tạo, sử dụng hoặc lưu giữ. Chúng cung cấp manh mối để đặc tả yêu cầu dữ liệu."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 17",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Mỗi thành phần trong sơ đồ có thể gợi ra một nhóm yêu cầu cần xác minh về chức năng, tích hợp, quy tắc hoặc dữ liệu.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 17."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 18. Hãy kéo các Mức độ mô hình hóa BPMN 2.0 và thả vào đúng ô trống tương ứng với trong phát biểu sau: \"Quy trình mô hình hóa BPMN 2.0 nâng cao tư duy phân tích qua 3 cấp độ: Mức ___(1)___: Sử dụng tập ký hiệu cơ bản để truyền đạt dòng chảy công việc chung cho các bên liên quan (stakeholders) dễ hiểu. Mức ___(2)___: Sử dụng chi tiết các sự kiện (Events), cổng nối (Gateways) và dữ liệu để làm rõ yêu cầu nghiệp vụ và ngoại lệ (exception handling). Mức ___(3)___: Bổ sung cấu hình kỹ thuật (data mapping, kiểu dữ liệu, script, form) giúp Workflow Engine (như Camunda) có thể chạy tự động.\"",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(3)",
+        "options": [
+          "Executable (thực thi)",
+          "Analytical (phân tích)",
+          "Descriptive (mô tả)"
+        ],
+        "correct": 0,
+        "explanation": "Ở mức thực thi, mô hình bổ sung dữ liệu và cấu hình kỹ thuật để công cụ quy trình có thể chạy nó."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "Executable (thực thi)",
+          "Analytical (phân tích)",
+          "Descriptive (mô tả)"
+        ],
+        "correct": 1,
+        "explanation": "Ở mức phân tích, các sự kiện, cổng quyết định, dữ liệu và ngoại lệ được làm rõ chi tiết hơn."
+      },
+      {
+        "text": "(1)",
+        "options": [
+          "Executable (thực thi)",
+          "Analytical (phân tích)",
+          "Descriptive (mô tả)"
+        ],
+        "correct": 2,
+        "explanation": "Ở mức mô tả, nhóm dùng ký hiệu cơ bản để thống nhất đường đi chính của công việc với stakeholder."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 18",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Ba mức mô hình hóa phục vụ ba mục đích là trao đổi với các bên, phân tích chi tiết và cấu hình để thực thi.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 18."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong BPMN, phần tử nào đại diện cho điểm rẽ nhánh hoặc hội tụ trong quy trình?",
+    "options": [
+      "Event (hình tròn)",
+      "Activity (hình chữ nhật bo góc)",
+      "Gateway (hình thoi)",
+      "Data Object (biểu tượng tài liệu)"
+    ],
+    "correct": 2,
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 19",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Gateway có hình thoi và đánh dấu nơi luồng điều khiển tách ra hoặc hội tụ. Ký hiệu bên trong cho biết quy tắc xử lý các nhánh.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 19."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 20. Hãy kéo các Mô tả hoạt động thực tế ở danh sách bên dưới thả vào đúng Loại process mining (Khai phá quy trình) tương ứng:",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Process Enhancement (Nâng cao/Tối ưu quy trình)",
+        "options": [
+          "Dùng dữ liệu Event Logs để gắn thêm các chỉ số thời gian chờ, điểm nghẽn (bottleneck), chi phí và tần suất thực thi lên mô hình BPMN hiện có nhằm tối ưu hóa quy trình.",
+          "Đối sánh giữa dòng vết sự kiện thực tế trong Event Logs với mô hình BPMN chuẩn (To-Be) để chỉ ra các điểm vi phạm quy định, bỏ qua bước duyệt hoặc đi sai luồng.",
+          "Chỉ từ event logs có thể tự động sinh ra sơ đồ quy trình BPMN"
+        ],
+        "correct": 0,
+        "explanation": "Enhancement bổ sung thông tin thực tế như thời gian chờ và tần suất lên mô hình có sẵn để tìm nơi cần cải tiến."
+      },
+      {
+        "text": "Conformance Checking (Kiểm tra độ tuân thủ)",
+        "options": [
+          "Dùng dữ liệu Event Logs để gắn thêm các chỉ số thời gian chờ, điểm nghẽn (bottleneck), chi phí và tần suất thực thi lên mô hình BPMN hiện có nhằm tối ưu hóa quy trình.",
+          "Đối sánh giữa dòng vết sự kiện thực tế trong Event Logs với mô hình BPMN chuẩn (To-Be) để chỉ ra các điểm vi phạm quy định, bỏ qua bước duyệt hoặc đi sai luồng.",
+          "Chỉ từ event logs có thể tự động sinh ra sơ đồ quy trình BPMN"
+        ],
+        "correct": 1,
+        "explanation": "Conformance Checking so sánh các vết thực thi với mô hình tham chiếu để tìm bước bỏ sót hoặc sai lệch thứ tự."
+      },
+      {
+        "text": "Process Discovery (Khám phá quy trình)",
+        "options": [
+          "Dùng dữ liệu Event Logs để gắn thêm các chỉ số thời gian chờ, điểm nghẽn (bottleneck), chi phí và tần suất thực thi lên mô hình BPMN hiện có nhằm tối ưu hóa quy trình.",
+          "Đối sánh giữa dòng vết sự kiện thực tế trong Event Logs với mô hình BPMN chuẩn (To-Be) để chỉ ra các điểm vi phạm quy định, bỏ qua bước duyệt hoặc đi sai luồng.",
+          "Chỉ từ event logs có thể tự động sinh ra sơ đồ quy trình BPMN"
+        ],
+        "correct": 2,
+        "explanation": "Discovery dựng lại đường đi quan sát được của công việc từ chuỗi sự kiện trong nhật ký."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 20",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Xét loại đầu vào được sử dụng và kết quả muốn thu được để phân biệt khám phá quy trình, kiểm tra tuân thủ và cải tiến mô hình.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 20."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong Kỹ nghệ yêu cầu và Quản lý quy trình nghiệp vụ, đâu là các công cụ phần mềm chuyên dụng được áp dụng cho Khai phá quy trình? (Chọn 3 đáp án đúng)",
+    "options": [
+      "IBM Engineering Requirements Management DOORS / RequisitePro",
+      "Celonis (Commercial / Enterprise)",
+      "Fluxicon Disco (Commercial / Desktop Tool)",
+      "ProM (Academic / Open-source)"
+    ],
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Celonis, Fluxicon Disco và ProM là các công cụ khai phá quy trình. DOORS và RequisitePro phục vụ quản lý yêu cầu, nên không thuộc nhóm ba công cụ Process Mining mà câu hỏi muốn chọn.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 21.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 21"
+  },
+  {
+    "tier": "main",
+    "prompt": "Cho trước Prompt như sau:\n\nRole: Bạn là chuyên gia BPMN với 10 năm kinh nghiệm mô hình hóa quy trình nghiệp vụ. Context: Tôi có một quy trình nghiệp vụ được mô tả bằng lời. Tôi cần bạn phân tích và đề xuất cấu trúc BPMN. Instruction: Từ mô tả dưới đây, hãy:\n\nXác định số lượng Pool và Lane cần thiết.\n\nLiệt kê tất cả các Task (theo trình tự), đánh dấu task nào thuộc lane nào.\n\nXác định tất cả Gateway và điều kiện rẽ nhánh.\n\nXác định Message Flow giữa các Pool.\n\nXác định Data Object gắn với mỗi Task.\n\nChỉ ra ít nhất 3 exception flow có thể xảy ra mà mô tả chưa đề cập. Mô tả quy trình: [Dán mô tả quy trình của bạn vào đây --- ví dụ: quy trình đăng ký môn học, quy trình đặt hàng, quy trình duyệt đề xuất mở môn học mới...] Examples: (không cần — zero-shot).\n\nPrompt này có tác dụng gì?",
+    "options": [
+      "Yêu cầu LLM cải tiến quy trình để tối ưu lợi nhuận thu được.",
+      "Yêu cầu LLM sinh cấu trúc BPMN từ mô tả cho trước",
+      "Yêu cầu LLM phát hiện vi phạm tuân thủ quy trình nghiệp vụ cho trước"
+    ],
+    "correct": 1,
+    "explanation": "Prompt yêu cầu phân tích mô tả để đề xuất cấu trúc BPMN, gồm pool, lane, task, gateway, message flow và dữ liệu. Các luồng ngoại lệ chưa được mô tả chỉ nên trình bày là giả thuyết cần BA xác minh, tránh biến gợi ý của mô hình thành quy tắc nghiệp vụ đã được xác nhận.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 22.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 22"
+  },
+  {
+    "tier": "main",
+    "prompt": "Sequence Flow trong BPMN không được cắt qua ranh giới của thành phần nào? (Chọn tất cả đáp án đúng)",
+    "options": [
+      "Annotation",
+      "Lane",
+      "Sub-process",
+      "Pool"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "Chọn cả Sub-process và Pool. Sequence Flow không nối trực tiếp đối tượng bên trong Sub-process với đối tượng bên ngoài, cũng không vượt qua ranh giới Pool. Luồng có thể đi qua Lane trong cùng Process. Word chỉ đánh dấu Pool; trang đã bổ sung đáp án Sub-process và đổi câu thành chọn nhiều. Nguồn OMG: https://www.omg.org/bpmn/Samples/Elements/SequenceFlowRules.htm\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 23.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 23",
+    "id": "d5bc32ee-6505-5813-88a8-fa85486ef94d"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 24. Hãy kéo các mô tả đặc trưng ở cột bên phải thả vào đúng mô hình SDLC tương ứng:",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Mô hình DevOps",
+        "options": [
+          "Mở rộng phạm vi RMP sang các yêu cầu vận hành (operational requirements), giám sát tự động và thu thập phản hồi người dùng liên tục qua chu trình Build - Measure - Learn.",
+          "Tách biệt phạm vi cố định (fixed scope cho phần cốt lõi) và phạm vi linh hoạt (flexible scope cho tính năng mở rộng); cần vai trò Trưởng nhóm tích hợp (Integration Lead) để đồng bộ quy trình.",
+          "Quy trình tinh gọn, linh hoạt: Tối giản hóa tài liệu RMP; sử dụng Định nghĩa Sẵn sàng/Hoàn thành (DoR/DoD) và quản lý sự thay đổi trực tiếp thông qua việc tinh chỉnh danh mục sản phẩm (Product Backlog).",
+          "Quy trình chặt chẽ, cố định: Yêu cầu quy trình phê duyệt thay đổi (CCB) chính thức nhiều bước, bắt buộc ký duyệt (sign-off) và lưu vết lịch sử sửa đổi (audit trail) cẩn thận trước khi chuyển sang pha tiếp theo"
+        ],
+        "correct": 0,
+        "explanation": "Trong cách phân loại của bài, DevOps bổ sung vận hành và phản hồi liên tục; Hybrid phối hợp phạm vi cố định với linh hoạt; Agile/Scrum quản lý thích ứng qua backlog; Waterfall coi trọng phê duyệt và lưu vết trước khi sang pha. Đây là cách tổ chức RMP theo bối cảnh dự án, cần điều chỉnh tùy tổ chức."
+      },
+      {
+        "text": "Mô hình Hybrid (hỗn hợp)",
+        "options": [
+          "Mở rộng phạm vi RMP sang các yêu cầu vận hành (operational requirements), giám sát tự động và thu thập phản hồi người dùng liên tục qua chu trình Build - Measure - Learn.",
+          "Tách biệt phạm vi cố định (fixed scope cho phần cốt lõi) và phạm vi linh hoạt (flexible scope cho tính năng mở rộng); cần vai trò Trưởng nhóm tích hợp (Integration Lead) để đồng bộ quy trình.",
+          "Quy trình tinh gọn, linh hoạt: Tối giản hóa tài liệu RMP; sử dụng Định nghĩa Sẵn sàng/Hoàn thành (DoR/DoD) và quản lý sự thay đổi trực tiếp thông qua việc tinh chỉnh danh mục sản phẩm (Product Backlog).",
+          "Quy trình chặt chẽ, cố định: Yêu cầu quy trình phê duyệt thay đổi (CCB) chính thức nhiều bước, bắt buộc ký duyệt (sign-off) và lưu vết lịch sử sửa đổi (audit trail) cẩn thận trước khi chuyển sang pha tiếp theo"
+        ],
+        "correct": 1,
+        "explanation": "Trong cách phân loại của bài, DevOps bổ sung vận hành và phản hồi liên tục; Hybrid phối hợp phạm vi cố định với linh hoạt; Agile/Scrum quản lý thích ứng qua backlog; Waterfall coi trọng phê duyệt và lưu vết trước khi sang pha. Đây là cách tổ chức RMP theo bối cảnh dự án, cần điều chỉnh tùy tổ chức."
+      },
+      {
+        "text": "Mô hình Agile/Scrum",
+        "options": [
+          "Mở rộng phạm vi RMP sang các yêu cầu vận hành (operational requirements), giám sát tự động và thu thập phản hồi người dùng liên tục qua chu trình Build - Measure - Learn.",
+          "Tách biệt phạm vi cố định (fixed scope cho phần cốt lõi) và phạm vi linh hoạt (flexible scope cho tính năng mở rộng); cần vai trò Trưởng nhóm tích hợp (Integration Lead) để đồng bộ quy trình.",
+          "Quy trình tinh gọn, linh hoạt: Tối giản hóa tài liệu RMP; sử dụng Định nghĩa Sẵn sàng/Hoàn thành (DoR/DoD) và quản lý sự thay đổi trực tiếp thông qua việc tinh chỉnh danh mục sản phẩm (Product Backlog).",
+          "Quy trình chặt chẽ, cố định: Yêu cầu quy trình phê duyệt thay đổi (CCB) chính thức nhiều bước, bắt buộc ký duyệt (sign-off) và lưu vết lịch sử sửa đổi (audit trail) cẩn thận trước khi chuyển sang pha tiếp theo"
+        ],
+        "correct": 2,
+        "explanation": "Trong cách phân loại của bài, DevOps bổ sung vận hành và phản hồi liên tục; Hybrid phối hợp phạm vi cố định với linh hoạt; Agile/Scrum quản lý thích ứng qua backlog; Waterfall coi trọng phê duyệt và lưu vết trước khi sang pha. Đây là cách tổ chức RMP theo bối cảnh dự án, cần điều chỉnh tùy tổ chức."
+      },
+      {
+        "text": "Mô hình Waterfall (Thác nước)",
+        "options": [
+          "Mở rộng phạm vi RMP sang các yêu cầu vận hành (operational requirements), giám sát tự động và thu thập phản hồi người dùng liên tục qua chu trình Build - Measure - Learn.",
+          "Tách biệt phạm vi cố định (fixed scope cho phần cốt lõi) và phạm vi linh hoạt (flexible scope cho tính năng mở rộng); cần vai trò Trưởng nhóm tích hợp (Integration Lead) để đồng bộ quy trình.",
+          "Quy trình tinh gọn, linh hoạt: Tối giản hóa tài liệu RMP; sử dụng Định nghĩa Sẵn sàng/Hoàn thành (DoR/DoD) và quản lý sự thay đổi trực tiếp thông qua việc tinh chỉnh danh mục sản phẩm (Product Backlog).",
+          "Quy trình chặt chẽ, cố định: Yêu cầu quy trình phê duyệt thay đổi (CCB) chính thức nhiều bước, bắt buộc ký duyệt (sign-off) và lưu vết lịch sử sửa đổi (audit trail) cẩn thận trước khi chuyển sang pha tiếp theo"
+        ],
+        "correct": 3,
+        "explanation": "Trong cách phân loại của bài, DevOps bổ sung vận hành và phản hồi liên tục; Hybrid phối hợp phạm vi cố định với linh hoạt; Agile/Scrum quản lý thích ứng qua backlog; Waterfall coi trọng phê duyệt và lưu vết trước khi sang pha. Đây là cách tổ chức RMP theo bối cảnh dự án, cần điều chỉnh tùy tổ chức."
+      }
+    ],
+    "explanation": "Trong cách phân loại của bài, DevOps bổ sung vận hành và phản hồi liên tục; Hybrid phối hợp phạm vi cố định với linh hoạt; Agile/Scrum quản lý thích ứng qua backlog; Waterfall coi trọng phê duyệt và lưu vết trước khi sang pha. Đây là cách tổ chức RMP theo bối cảnh dự án, cần điều chỉnh tùy tổ chức.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 24.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 24"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 25. Kéo thả để điền thông tin thích hợp vào các chỗ trống trong phát biểu sau: Ba loại Process Mining là: ____ (1) ____ (khám phá quy trình thực tế), ____ (2) ____ (kiểm tra sai lệch so với mô hình thiết kế), và ____ (3) ____ (đánh giá / cải tiến dựa trên dữ liệu thực tế...).",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "Discovery",
+          "Conformance Checking",
+          "Enhancement"
+        ],
+        "correct": 0,
+        "explanation": "Discovery tạo mô hình từ event logs. Conformance Checking đối chiếu vết thực tế với mô hình. Enhancement dùng dữ liệu để bổ sung hoặc cải tiến mô hình. Ba kỹ thuật trả lời lần lượt quy trình diễn ra thế nào, có tuân thủ không và nên cải tiến ở đâu."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "Discovery",
+          "Conformance Checking",
+          "Enhancement"
+        ],
+        "correct": 1,
+        "explanation": "Discovery tạo mô hình từ event logs. Conformance Checking đối chiếu vết thực tế với mô hình. Enhancement dùng dữ liệu để bổ sung hoặc cải tiến mô hình. Ba kỹ thuật trả lời lần lượt quy trình diễn ra thế nào, có tuân thủ không và nên cải tiến ở đâu."
+      },
+      {
+        "text": "(3)",
+        "options": [
+          "Discovery",
+          "Conformance Checking",
+          "Enhancement"
+        ],
+        "correct": 2,
+        "explanation": "Discovery tạo mô hình từ event logs. Conformance Checking đối chiếu vết thực tế với mô hình. Enhancement dùng dữ liệu để bổ sung hoặc cải tiến mô hình. Ba kỹ thuật trả lời lần lượt quy trình diễn ra thế nào, có tuân thủ không và nên cải tiến ở đâu."
+      }
+    ],
+    "explanation": "Discovery tạo mô hình từ event logs. Conformance Checking đối chiếu vết thực tế với mô hình. Enhancement dùng dữ liệu để bổ sung hoặc cải tiến mô hình. Ba kỹ thuật trả lời lần lượt quy trình diễn ra thế nào, có tuân thủ không và nên cải tiến ở đâu.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 25.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 25"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 26. Kéo thả để điền thông tin thích hợp vào các chỗ trống trong phát biểu sau: Trong BPMN, 3 phần tử Flow Objects quan trọng nhất tạo nên \"xương sống\" của sơ đồ là ____ (1) ____ (hoạt động), ____ (2) ____ (điểm rẽ nhánh/quyết định...) và ____ (3) ____ (điểm bắt đầu/kết thúc...).",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1) Hoạt động",
+        "options": [
+          "Activity",
+          "Gateway",
+          "Event"
+        ],
+        "correct": 0,
+        "explanation": "Activity biểu diễn công việc hoặc hoạt động cần thực hiện."
+      },
+      {
+        "text": "(2) Điểm rẽ nhánh/quyết định",
+        "options": [
+          "Activity",
+          "Gateway",
+          "Event"
+        ],
+        "correct": 1,
+        "explanation": "Gateway điều khiển rẽ nhánh hoặc hội tụ luồng."
+      },
+      {
+        "text": "(3) Điểm bắt đầu/kết thúc",
+        "options": [
+          "Activity",
+          "Gateway",
+          "Event"
+        ],
+        "correct": 2,
+        "explanation": "Event biểu diễn sự kiện, bao gồm bắt đầu và kết thúc."
+      }
+    ],
+    "explanation": "Ba loại Flow Objects là Activity, Gateway và Event. Theo mô tả trong lời dẫn, thứ tự phải là (1) Activity, (2) Gateway, (3) Event. Phần đáp án tô đỏ trong bản Word bị đảo thành Event, Activity, Gateway; câu này đã được sửa theo ý nghĩa ký hiệu BPMN. Nguồn chuyên môn: OMG BPMN 2.0.2, mục Flow Objects, https://www.omg.org/spec/BPMN/2.0.2/PDF.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 26.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 26"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong Kỹ nghệ yêu cầu, việc ứng dụng Khai phá quy trình mang lại những giá trị cốt lõi nào cho BA? (Chọn 3 đáp án ĐÚNG)",
+    "options": [
+      "Thẩm định và xác thực mô hình quy trình (Requirements Validation): Sử dụng Conformance Checking để đối chiếu sơ đồ BPMN (được vẽ từ phỏng vấn) với nhật ký sự kiện (Event Log) thực tế, giúp phát hiện các điểm sai lệch để làm rõ lại với các bên liên quan (Stakeholders).",
+      "Phát hiện yêu cầu phi chức năng (Non-Functional Requirements): Khi Process Enhancement đo được thời gian chờ, thời gian phản hồi và tần suất xử lý tăng cao ở một bước vào giờ cao điểm, các số đo này là căn cứ đề xuất yêu cầu về hiệu năng hệ thống (Performance Requirement).",
+      "Phân tích tâm lý và ngôn ngữ cơ thể (Behavioral & Body Language Mining): Sử dụng AI kết hợp Process Mining trong các buổi phỏng vấn trực tiếp để tự động phân tích nét mặt, cử chỉ và ánh mắt nhằm phát hiện các yêu cầu mà Stakeholder có tính giấu giếm.",
+      "Khám phá yêu cầu chức năng ẩn (Implicit Functional Requirements): Khi kỹ thuật Conformance Checking phát hiện một tỷ lệ lớn người dùng thường xuyên thao tác \"thường vòng\" (workarounds), đó là dấu hiệu hệ thống hiện tại đang thiếu tính năng đáp ứng nhu cầu (Need) thực sự của họ."
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Chọn A, B và D. Đối chiếu mô hình với logs hỗ trợ thẩm định. Số đo thời gian và tần suất giúp đề xuất mục tiêu hiệu năng. Các thao tác vòng gợi ý nhu cầu cần kiểm chứng với stakeholder. Chỉ sự lặp lại một luật nghiệp vụ, khi chưa có số đo thời gian hay tải, chưa đủ để kết luận cần yêu cầu hiệu năng; lựa chọn B đã được bổ sung điều kiện này.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 27.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 27"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 28. Hãy kéo các Mô tả hoạt động thực tế ở danh sách bên dưới thả vào đúng Loại process mining (Khai phá quy trình) tương ứng:",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Conformance Checking (Kiểm tra độ tuân thủ)",
+        "options": [
+          "Dùng dữ liệu Event Logs để gắn thêm các chỉ số thời gian chờ, điểm nghẽn (bottleneck), chi phí và tần suất thực thi lên mô hình BPMN hiện có nhằm tối ưu hóa quy trình.",
+          "Đối sánh giữa dòng vết sự kiện thực tế trong Event Logs với mô hình BPMN chuẩn (To-Be) để chỉ ra các điểm vi phạm quy định, bỏ qua bước duyệt hoặc đi sai luồng.",
+          "Chỉ từ event logs có thể tự động sinh ra sơ đồ quy trình BPMN"
+        ],
+        "correct": 1,
+        "explanation": "Conformance Checking so sánh các vết thực thi với mô hình tham chiếu để tìm bước bỏ sót hoặc sai lệch thứ tự."
+      },
+      {
+        "text": "Process Discovery (Khám phá quy trình)",
+        "options": [
+          "Dùng dữ liệu Event Logs để gắn thêm các chỉ số thời gian chờ, điểm nghẽn (bottleneck), chi phí và tần suất thực thi lên mô hình BPMN hiện có nhằm tối ưu hóa quy trình.",
+          "Đối sánh giữa dòng vết sự kiện thực tế trong Event Logs với mô hình BPMN chuẩn (To-Be) để chỉ ra các điểm vi phạm quy định, bỏ qua bước duyệt hoặc đi sai luồng.",
+          "Chỉ từ event logs có thể tự động sinh ra sơ đồ quy trình BPMN"
+        ],
+        "correct": 2,
+        "explanation": "Discovery dựng lại đường đi quan sát được của công việc từ chuỗi sự kiện trong nhật ký."
+      },
+      {
+        "text": "Process Enhancement (Nâng cao/Tối ưu quy trình)",
+        "options": [
+          "Dùng dữ liệu Event Logs để gắn thêm các chỉ số thời gian chờ, điểm nghẽn (bottleneck), chi phí và tần suất thực thi lên mô hình BPMN hiện có nhằm tối ưu hóa quy trình.",
+          "Đối sánh giữa dòng vết sự kiện thực tế trong Event Logs với mô hình BPMN chuẩn (To-Be) để chỉ ra các điểm vi phạm quy định, bỏ qua bước duyệt hoặc đi sai luồng.",
+          "Chỉ từ event logs có thể tự động sinh ra sơ đồ quy trình BPMN"
+        ],
+        "correct": 0,
+        "explanation": "Enhancement bổ sung thông tin thực tế như thời gian chờ và tần suất lên mô hình có sẵn để tìm nơi cần cải tiến."
+      }
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 28",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "explanation": "Conformance Checking so mô hình với vết sự kiện để tìm sai lệch; Discovery suy ra mô hình từ logs; Enhancement bổ sung thông tin thời gian, chi phí hoặc tần suất cho mô hình nhằm cải tiến. Đây là cùng ba loại kỹ thuật ở câu 20, được trình bày theo thứ tự khác trong bản Word.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 28."
+  },
+  {
+    "tier": "main",
+    "prompt": "Hệ thống quản lý đào tạo (TMS) ghi nhận dữ liệu: Học viên liên tục chuyển đổi qua lại giữa tab Bài thi và tab Bài học trước khi nộp bài. Giả thuyết nào phù hợp nhất trong các lựa chọn để BA tiếp tục kiểm chứng?",
+    "options": [
+      "Thiết kế câu hỏi hoặc chế độ thi bắt buộc học viên phải tra cứu lại tài liệu nhưng hệ thống chưa hỗ trợ giao diện học tập tối ưu.",
+      "Hệ thống đang bị lỗi kết nối mạng khiến bài thi không tự động lưu.",
+      "Học viên đang cố tình tấn công từ chối dịch vụ (DDoS) vào máy chủ hệ thống.",
+      "Hệ thống tự động khóa tài khoản của học viên khi làm bài quá thời gian quy định."
+    ],
+    "correct": 0,
+    "explanation": "Thao tác đổi tab gợi ý học viên đang cần tra cứu tài liệu. Đó là giả thuyết phù hợp nhất để BA kiểm tra qua thiết kế bài thi, dữ liệu chi tiết và phỏng vấn. Hành vi này chưa tự chứng minh nguyên nhân; các lựa chọn lỗi mạng, DDoS và khóa tài khoản cũng chưa có bằng chứng từ mô tả.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 29.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 29",
+    "id": "6458b5c9-7140-5e3a-b802-92cbf9192bdd"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 30. Các phát biểu sau đúng hay sai? (Nhập đáp án Đúng hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Bottleneck Detection giúp phát hiện bước nào trong quy trình có thời gian chờ lớn nhất.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Bottleneck Detection giúp nhận diện bước có thời gian chờ hoặc xử lý lớn, làm cơ sở tìm điểm nghẽn."
+      },
+      {
+        "text": "Process Mining cần có cả event logs và mô hình BPMN trước đó để hoạt động.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Process Discovery có thể bắt đầu từ event logs để tạo mô hình, nên không bắt buộc có sẵn BPMN trong mọi loại Process Mining."
+      },
+      {
+        "text": "Conformance Checking đối chiếu event logs với BPMN thiết kế để tìm sai lệch.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Conformance Checking dùng mô hình tham chiếu và logs để kiểm tra mức độ tuân thủ và các vết sai lệch."
+      },
+      {
+        "text": "Một LLM chỉ sinh văn bản có thể trực tiếp xuất tệp ảnh PNG của sơ đồ BPMN mà không cần công cụ dựng, chuyển đổi hoặc lưu ảnh.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Sai. LLM có thể sinh mã SVG hoặc văn bản mô tả sơ đồ, nhưng để tạo và xuất tệp PNG cần công cụ hoặc bước xử lý ảnh tương ứng. Ý gốc gộp PNG/SVG và thiếu điều kiện công cụ nên được làm rõ; các hệ thống AI tích hợp công cụ có thể thực hiện thêm những bước này."
+      }
+    ],
+    "explanation": "Ba ý đầu xét bottleneck, discovery và conformance checking. Ý cuối đã giới hạn rõ công cụ và định dạng thay cho cách gộp PNG/SVG trong Word. Khóa vẫn là Đúng, Sai, Đúng, Sai.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 30.",
+    "sources": [
+      "lms-requirements-3-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 30"
+  }
+]

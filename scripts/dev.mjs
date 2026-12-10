@@ -33,6 +33,9 @@ const sqlite = new DatabaseSync(file);
 if (fresh) {
   const journal = JSON.parse(readFileSync('drizzle/meta/_journal.json', 'utf8'));
   for (const entry of journal.entries) sqlite.exec(readFileSync('drizzle/' + entry.tag + '.sql', 'utf8'));
+} else if (!sqlite.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='learning_cards'").get()) {
+  // Local previews created before guided learning have no migration ledger.
+  sqlite.exec(readFileSync('drizzle/0004_learning_cards.sql', 'utf8'));
 }
 const sleep = ms => ms ? new Promise(resolve => setTimeout(resolve, ms)) : null;
 let trips = 0;
@@ -58,7 +61,15 @@ const db = {
 };
 const files = new Map();
 const bucket = {
-  put: async (key, value) => { files.set(key, value instanceof ArrayBuffer ? new Uint8Array(value) : value); },
+  put: async (key, value, options={}) => {
+    const bytes=value instanceof ReadableStream ? await new Response(value).arrayBuffer() : value;
+    if(options.sha256){
+      const hash=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex');
+      if(hash!==options.sha256)throw new Error('R2 checksum mismatch');
+    }
+    files.set(key, bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes);
+  },
+  head: async key => files.has(key) ? {key} : null,
   get: async key => files.has(key) ? {body:files.get(key)} : null,
   delete: async key => { files.delete(key); }
 };

@@ -1,5 +1,436 @@
 [
   {
+    "tier": "main",
+    "prompt": "VTP hoạt động trên cơ sở dữ liệu nào để lưu thông tin VLAN?",
+    "options": [
+      "Flash memory",
+      "NVRAM",
+      "RAM",
+      "Hard drive"
+    ],
+    "correct": 0,
+    "explanation": "Trên các switch Catalyst trong ngữ cảnh bài học, cơ sở dữ liệu VLAN thường nằm trong tệp vlan.dat lưu ở bộ nhớ flash. Vì vậy dữ liệu có thể còn sau khi tắt nguồn.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 1.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 1"
+  },
+  {
+    "tier": "main",
+    "prompt": "ISL là giao thức gán nhãn của hãng nào?",
+    "options": [
+      "IEEE",
+      "Cisco",
+      "Apple",
+      "Microsoft"
+    ],
+    "correct": 1,
+    "explanation": "ISL là viết tắt của Inter-Switch Link. Cisco phát triển cơ chế đóng gói này để mang lưu lượng nhiều VLAN trên một liên kết.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 2.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 2"
+  },
+  {
+    "tier": "main",
+    "prompt": "Giao thức gán nhãn Frame độc quyền của Cisco là gì?",
+    "options": [
+      "802.1Q",
+      "ISL",
+      "VTP",
+      "CDP"
+    ],
+    "correct": 1,
+    "explanation": "ISL là cơ chế đóng gói riêng của Cisco. Chuẩn IEEE 802.1Q cũng mang thông tin VLAN nhưng dùng một định dạng thẻ khác.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 3.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 3"
+  },
+  {
+    "tier": "main",
+    "prompt": "Đường trunk nối giữa Switch1 và Switch2 sẽ cho phép?",
+    "options": [
+      "Chuyển Frame từ VLAN 10 của Switch1 sang VLAN 10 của Switch2",
+      "Chuyển Frame từ VLAN 10 của Switch1 sang VLAN 1 của Switch2",
+      "Chuyển Frame từ VLAN 1 của Switch1 sang VLAN 10 của Switch2",
+      "Không cho phép chuyển Frame từ VLAN 10 của Switch1 sang VLAN 10 của Switch2"
+    ],
+    "correct": 0,
+    "explanation": "Khi VLAN 10 được phép đi qua trunk và đang hoạt động ở hai đầu, khung thuộc VLAN 10 tại switch gửi vẫn thuộc VLAN 10 ở switch nhận.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 4.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 4"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào dùng để thay đổi phiên bản VTP trên Switch?",
+    "options": [
+      "vtp domain",
+      "vtp mode",
+      "vtp version",
+      "vtp config"
+    ],
+    "correct": 2,
+    "explanation": "Trong chế độ cấu hình toàn cục, vtp version kèm số phiên bản sẽ chọn phiên bản giao thức mà thiết bị hỗ trợ.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 5.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 5"
+  },
+  {
+    "tier": "main",
+    "prompt": "Giả sử bạn thêm một Switch mới vào một mạng có sẵn, nhưng khi kiểm tra chỉ số thay đổi cấu hình VTP trên Switch mới, bạn phát hiện nó có giá trị lớn hơn của các Switch hiện có trong miền VTP. Điều gì sẽ xảy ra?",
+    "options": [
+      "Switch mới sẽ không thể kết nối vào mạng",
+      "Switch mới sẽ có quyền xóa tất cả thông tin VLAN hiện tại trong miền",
+      "Switch mới sẽ tự động học thông tin VLAN từ Switch khác",
+      "Chỉ có Switch mới sẽ nhận thông tin VLAN từ các Switch khác"
+    ],
+    "correct": 1,
+    "explanation": "Trong VTP v1/v2, switch cùng miền có thể tiếp nhận cơ sở dữ liệu có revision cao hơn nếu bản cập nhật hợp lệ. Nếu cơ sở dữ liệu đó thiếu VLAN, các VLAN tương ứng có thể bị mất. Việc xóa toàn bộ VLAN không tự động xảy ra chỉ vì số revision lớn hơn.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 6.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 6"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trunking giúp giảm số lượng kết nối cần thiết giữa các Switch như thế nào?",
+    "options": [
+      "Bằng cách kết nối mỗi VLAN qua một kết nối riêng biệt",
+      "Bằng cách cho phép lưu lượng của nhiều VLAN đi trên một đường duy nhất",
+      "Bằng cách chia băng thông mỗi VLAN đều nhau",
+      "Bằng cách loại bỏ hoàn toàn các kết nối VLAN"
+    ],
+    "correct": 1,
+    "explanation": "Các khung của nhiều VLAN dùng chung liên kết trunk. Thông tin VLAN cho phép switch nhận phân loại lưu lượng khi cần chuyển tiếp.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 7.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 7"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào dùng để thay đổi chế độ VTP trên Switch?",
+    "options": [
+      "Switch(config)#vtp domain",
+      "Switch(config)#vtp mode",
+      "Switch(config)#vtp version",
+      "Switch(config)#vtp config"
+    ],
+    "correct": 1,
+    "explanation": "Trong chế độ cấu hình toàn cục, vtp mode kèm tên chế độ sẽ đặt vai trò của switch, chẳng hạn server, client hoặc transparent.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 8.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 8"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi có sự thay đổi trong cấu hình VLAN, thông điệp quảng cáo VTP sẽ được gửi đi sau bao lâu?",
+    "options": [
+      "1 phút",
+      "5 phút",
+      "10 phút",
+      "30 phút"
+    ],
+    "correct": 1,
+    "explanation": "Tệp Word đánh dấu “5 phút”. Đây là chu kỳ mặc định của bản tin tóm tắt VTP. Khi cấu hình VLAN thay đổi, VTP server cũng phát bản cập nhật ngay theo sự kiện. Cần phân biệt hai thời điểm gửi này.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 9. Cisco, Understand VLAN Trunk Protocol (tài liệu 10558).",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 9"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khái niệm về Trunk xuất phát từ đâu?",
+    "options": [
+      "Công nghệ radio và mạng LAN",
+      "Công nghệ radio và điện thoại",
+      "Công nghệ truyền hình và điện thoại",
+      "Mạng máy tính và điện thoại"
+    ],
+    "correct": 1,
+    "explanation": "Trong hệ thống điện thoại và vô tuyến, trunk là tài nguyên truyền dẫn được nhiều bên dùng chung. Tên gọi này được dùng cho liên kết Ethernet mang lưu lượng của nhiều VLAN.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 10.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 10"
+  },
+  {
+    "tier": "main",
+    "prompt": "VTP sử dụng thông điệp quảng cáo để truyền tải thông tin gì?",
+    "options": [
+      "Tên và mật khẩu của các Switch",
+      "Cấu hình VLAN và thông tin thay đổi cấu hình",
+      "Địa chỉ MAC của các thiết bị mạng",
+      "Địa chỉ IP của các cổng Switch"
+    ],
+    "correct": 1,
+    "explanation": "Bản tin VTP cung cấp thông tin về cơ sở dữ liệu VLAN, như số revision và thông tin VLAN được cập nhật, giúp các switch tham gia trong miền đồng bộ cấu hình.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 11.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 11"
+  },
+  {
+    "tier": "main",
+    "prompt": "Điều gì xảy ra khi Switch nhận được Frame từ đường trunk?",
+    "options": [
+      "Switch bỏ qua Frame đó",
+      "Switch chuyển Frame đó đến tất cả các VLAN",
+      "Switch dò nhãn Frame để xác định VLAN",
+      "Switch chuyển Frame đến Switch tiếp theo mà không xử lý"
+    ],
+    "correct": 2,
+    "explanation": "Với khung 802.1Q có thẻ, switch đọc VLAN ID trong thẻ để nhận biết VLAN của khung. Với khung không gắn thẻ trên trunk, switch thường xếp vào native VLAN.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 12.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 12"
+  },
+  {
+    "tier": "main",
+    "prompt": "VTP có bao nhiêu chế độ hoạt động?",
+    "options": [
+      "2 chế độ",
+      "3 chế độ",
+      "4 chế độ",
+      "5 chế độ"
+    ],
+    "correct": 1,
+    "explanation": "Trong phạm vi VTP v1/v2 của bài, ba vai trò được xét là server, client và transparent. Một số phiên bản và nền tảng còn hỗ trợ chế độ off.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 13.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 13"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tính năng của đường Trunk là gì trong mạng LAN?",
+    "options": [
+      "Kết nối giữa hai mạng khác nhau",
+      "Đường truyền giữa Router và thiết bị đầu cuối",
+      "Đường truyền giữa Switch và thiết bị đầu cuối",
+      "Kết nối giữa 2 Switch cho phép các VLAN đi qua"
+    ],
+    "correct": 3,
+    "explanation": "Trunk là liên kết lớp 2 có thể chuyển khung thuộc nhiều VLAN trên cùng đường vật lý. Trong ví dụ này, hai đầu trunk đều là switch.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 14.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 14"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi nào Switch thực hiện gỡ nhãn Frame trong quá trình truyền dữ liệu trên trunk?",
+    "options": [
+      "Khi Frame được truyền đến Router",
+      "Khi Frame được truyền đến một Switch khác",
+      "Khi Frame được truyền xuống thiết bị đầu cuối",
+      "Khi Frame được truyền qua VLAN khác"
+    ],
+    "correct": 2,
+    "explanation": "Khi gửi khung ra cổng access thông thường tới thiết bị đầu cuối, switch chuyển khung Ethernet của VLAN tương ứng ở dạng không có thẻ VLAN.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 15.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 15"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai Switch kết nối với nhau thì cần tối thiểu bao nhiêu đường Trunk nếu trên mỗi Switch có 10 VLAN?",
+    "options": [
+      "1",
+      "2",
+      "10",
+      "0"
+    ],
+    "correct": 0,
+    "explanation": "Một đường trunk có thể mang đồng thời lưu lượng của cả 10 VLAN nếu chúng được cấu hình và cho phép trên liên kết giữa hai switch.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 16.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 16"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi Switch nhận được gói quảng cáo VTP có chỉ số thay đổi cấu hình mới hơn, điều gì sẽ xảy ra?",
+    "options": [
+      "Switch sẽ bỏ qua gói quảng cáo đó",
+      "Switch sẽ yêu cầu gói quảng cáo chi tiết từ Server",
+      "Switch sẽ tự động xóa mọi VLAN đang có",
+      "Switch sẽ không thực hiện bất kỳ hành động nào"
+    ],
+    "correct": 1,
+    "explanation": "Trong VTP v1/v2, khi nhận bản tin tóm tắt hợp lệ của cùng miền với revision cao hơn, switch có thể gửi yêu cầu để lấy thông tin VLAN chi tiết.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 17.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 17"
+  },
+  {
+    "tier": "main",
+    "prompt": "Kết nối Trunk cho phép bao nhiêu VLAN đi qua giữa hai Switch?",
+    "options": [
+      "Một VLAN",
+      "Tất cả các VLAN",
+      "Hai VLAN",
+      "Chỉ VLAN mặc định"
+    ],
+    "correct": 1,
+    "explanation": "Khóa trong Word mô tả khả năng mang nhiều VLAN của trunk theo cấu hình mặc định. Danh sách VLAN được phép có thể bị giới hạn, và VLAN còn phải hoạt động để truyền lưu lượng.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 18.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 18"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong kết nối Trunk, Frame sẽ gán nhãn ở đâu?",
+    "options": [
+      "Ngoài Frame",
+      "Cuối Frame",
+      "Header của Frame",
+      "Phần dữ liệu của Frame"
+    ],
+    "correct": 2,
+    "explanation": "Bốn phương án trong Word đều không được đánh dấu. Theo định dạng 802.1Q, thẻ VLAN nằm trong phần đầu khung Ethernet, sau địa chỉ MAC nguồn và trước trường Type/Length. Do đó lựa chọn phù hợp là “Header của Frame”.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 19. Cisco, Inter-Switch Link and IEEE 802.1Q Frame Format (tài liệu 17056).",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 19"
+  },
+  {
+    "tier": "main",
+    "prompt": "IEEE 802.1Q là chuẩn gán nhãn Frame dành cho?",
+    "options": [
+      "Ethernet",
+      "Wi-Fi",
+      "Bluetooth",
+      "Token Ring"
+    ],
+    "correct": 0,
+    "explanation": "IEEE 802.1Q quy định cách chèn thẻ VLAN vào khung Ethernet để thiết bị nhận xác định khung thuộc VLAN nào.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 20.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 20"
+  },
+  {
+    "tier": "main",
+    "prompt": "Ở chế độ nào của VTP chỉ nhận thông tin từ các Switch Server?",
+    "options": [
+      "Client",
+      "Transparent",
+      "Server",
+      "Default"
+    ],
+    "correct": 0,
+    "explanation": "VTP client học cấu hình VLAN qua các quảng cáo trong miền. Trong mô hình v1/v2 của bài, việc tạo, sửa và xóa VLAN của miền được thực hiện trên server.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 21.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 21"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi Switch hoạt động ở chế độ VTP Transparent, điều gì sẽ xảy ra?",
+    "options": [
+      "Switch sẽ cập nhật cấu hình VLAN của mình từ các Switch khác",
+      "Switch sẽ không gửi hoặc nhận thông điệp VTP",
+      "Switch chỉ chuyển tiếp các thông điệp VTP mà không cập nhật cơ sở dữ liệu VLAN",
+      "Switch sẽ tự động xóa và tạo các VLAN mới"
+    ],
+    "correct": 2,
+    "explanation": "Switch transparent quản lý cơ sở dữ liệu VLAN cục bộ. Trong VTP v2, nó có thể chuyển tiếp quảng cáo nhận được sang trunk khác mà không đồng bộ danh sách VLAN cục bộ theo quảng cáo.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 22.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 22"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi một Frame được chuyển qua đường trunk, Switch sẽ làm gì với Frame đó nếu nó cần được gửi đến thiết bị đầu cuối?",
+    "options": [
+      "Gửi thẳng đến thiết bị đầu cuối",
+      "Chuyển Frame với nhãn VLAN qua đường kết nối",
+      "Loại bỏ nhãn và trả lại định dạng Frame ban đầu",
+      "Chuyển đến Router để xác định VLAN"
+    ],
+    "correct": 2,
+    "explanation": "Khi khung từ trunk được chuyển ra cổng access thông thường, switch gửi khung về thiết bị đích mà không kèm thẻ 802.1Q của đường trunk.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 23.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 23"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong mạng LAN, đường Trunk thường kết nối giữa các thiết bị nào?",
+    "options": [
+      "Giữa hai máy chủ",
+      "Giữa hai máy tính cá nhân",
+      "Giữa hai Switch hoặc giữa Switch và Router",
+      "Giữa thiết bị đầu cuối và máy in"
+    ],
+    "correct": 2,
+    "explanation": "Hai switch có thể dùng trunk để trao đổi lưu lượng nhiều VLAN. Switch cũng có thể nối trunk tới router có các cổng con hỗ trợ xử lý lưu lượng theo VLAN.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 24.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 24"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong VTP, chỉ số thay đổi cấu hình (configuration revision number) tăng lên bao nhiêu khi có sự thay đổi cấu hình VLAN?",
+    "options": [
+      "1",
+      "N+1",
+      "100"
+    ],
+    "correct": 0,
+    "explanation": "Sau một lần thay đổi cấu hình VLAN trong miền VTP v1/v2, số revision tăng thêm 1. Nếu giá trị cũ là N thì giá trị mới là N+1. Word lặp phương án “1” hai lần nên trang hiển thị một lần.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 25.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 25"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tại sao Trunking lại quan trọng trong mạng VLAN?",
+    "options": [
+      "Cho phép mỗi VLAN sử dụng một kết nối vật lý khác nhau",
+      "Giúp phân phối VLAN ID giữa các Switch mà không làm ảnh hưởng đến lưu lượng",
+      "Giảm độ bảo mật của các Switch",
+      "Làm tăng số lượng kết nối trong mạng"
+    ],
+    "correct": 1,
+    "explanation": "Word đánh dấu phương án về VLAN ID. Hiểu chính xác là thẻ trên từng khung cho biết khung thuộc VLAN nào, nhờ đó nhiều VLAN dùng chung đường truyền và vẫn tách biệt về mặt logic. Việc đồng bộ danh sách VLAN là chức năng của VTP.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 26.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 26"
+  },
+  {
+    "tier": "main",
+    "prompt": "Chế độ VTP nào cho phép Switch tạo, chỉnh sửa và xóa VLAN trên toàn miền?",
+    "options": [
+      "Client",
+      "Transparent",
+      "Server",
+      "Manager"
+    ],
+    "correct": 2,
+    "explanation": "VTP server là vai trò dùng để thay đổi cơ sở dữ liệu VLAN và phát thay đổi trong miền. Trong VTP v3, quyền cập nhật thuộc về primary server.\n\nNguồn đối chiếu: Công-nghệ-mạng-lan-bài-5.docx, câu 27.",
+    "sources": [
+      "lms-lan-5-20261207"
+    ],
+    "from": "Công-nghệ-mạng-lan-bài-5.docx, câu 27"
+  },
+  {
     "tier": "extra",
     "prompt": "Trunk đang cho phép VLAN 10,20,99. Kỹ thuật viên muốn thêm VLAN 30 nhưng nhập switchport trunk allowed vlan 30. Theo cú pháp trong bài, kết quả cấu hình nào có thể xảy ra?",
     "options": [

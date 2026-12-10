@@ -1,5 +1,257 @@
 [
   {
+    "tier": "main",
+    "prompt": "Mutation trong GraphQL dùng để làm gì?",
+    "options": [
+      "Chỉ định các trường cần đọc trong phản hồi",
+      "Thực hiện các thao tác làm thay đổi dữ liệu",
+      "Định nghĩa cơ chế kết nối lại của máy khách",
+      "Mô tả các kiểu dữ liệu bất biến trong schema"
+    ],
+    "correct": 1,
+    "explanation": "Mutation biểu diễn một thao tác ghi, chẳng hạn cập nhật tên. Máy khách vẫn có thể chọn các trường muốn nhận lại sau khi thay đổi thành công.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 1.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 1"
+  },
+  {
+    "tier": "main",
+    "prompt": "Bước nào nên diễn ra trước khi resolver được thực thi cho một truy vấn GraphQL?",
+    "options": [
+      "Kiểm tra truy vấn có phù hợp với schema hay không",
+      "Tạo một điểm cuối REST mới cho truy vấn đó",
+      "Lưu toàn bộ truy vấn vào cache phía máy khách",
+      "Chuyển truy vấn sang mô hình publish--subscribe"
+    ],
+    "correct": 0,
+    "explanation": "Trước khi gọi resolver, máy chủ kiểm tra tên trường, kiểu dữ liệu và đối số của truy vấn dựa trên schema. Truy vấn không hợp lệ sẽ dừng ở bước này.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 2.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 2"
+  },
+  {
+    "tier": "main",
+    "prompt": "Vai trò của resolver trong GraphQL là gì?",
+    "options": [
+      "Xác định phiên bản URI cho từng tài nguyên",
+      "Gửi yêu cầu thăm dò định kỳ đến máy khách",
+      "Lấy dữ liệu cho trường tương ứng trong lược đồ",
+      "Thay thế hoàn toàn cơ chế kiểm tra truy vấn"
+    ],
+    "correct": 2,
+    "explanation": "Khi một trường được yêu cầu, resolver cung cấp giá trị cho trường đó, chẳng hạn đọc tên sinh viên từ bản ghi đã lưu.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 3.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 3"
+  },
+  {
+    "tier": "main",
+    "prompt": "Vì sao dữ liệu trả về từ GraphQL thường khó ánh xạ vào một DTO cố định duy nhất phía máy khách?",
+    "options": [
+      "Vì GraphQL không trả dữ liệu JSON",
+      "Vì hình dạng phản hồi phụ thuộc vào tập trường máy khách chọn trong truy vấn",
+      "Vì mọi trường trong GraphQL đều có kiểu động",
+      "Vì máy chủ không sử dụng schema"
+    ],
+    "correct": 1,
+    "explanation": "Hai màn hình có thể truy vấn cùng một kiểu nhưng chọn hai tập trường khác nhau. Mỗi tập trường tạo ra một cấu trúc phản hồi tương ứng.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 4.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 4"
+  },
+  {
+    "tier": "main",
+    "prompt": "Under-fetching thường dẫn đến hệ quả nào đối với máy khách?",
+    "options": [
+      "Nhận nhiều trường không sử dụng trong cùng một phản hồi",
+      "Phải gọi nhiều điểm cuối để thu thập đủ dữ liệu cho một màn hình",
+      "Không thể dùng HTTP để trao đổi với máy chủ",
+      "Luôn phải tải toàn bộ lược đồ trước mỗi yêu cầu"
+    ],
+    "correct": 1,
+    "explanation": "Nếu phản hồi đầu tiên thiếu dữ liệu cho màn hình, máy khách phải gửi thêm yêu cầu để lấy phần còn thiếu. Đó là chi phí của under-fetching.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 5.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 5"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tiêu chí phù hợp nhất để lựa chọn giữa REST và GraphQL là gì?",
+    "options": [
+      "Công nghệ nào đang phổ biến hơn tại thời điểm phát triển",
+      "Công nghệ nào có ít cú pháp hơn để học ban đầu",
+      "Nhu cầu dữ liệu, kiểu máy khách, tần suất thay đổi giao diện và yêu cầu vận hành của hệ thống",
+      "Công nghệ nào luôn dùng ít tài nguyên máy chủ hơn"
+    ],
+    "correct": 2,
+    "explanation": "Hãy xét các màn hình cần dữ liệu gì, các nhu cầu đó thay đổi thế nào và đội vận hành có thể hỗ trợ cách truy vấn nào. Các yếu tố này ảnh hưởng trực tiếp đến chi phí triển khai và sử dụng.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 6.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 6"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tập hợp nào phản ánh đầy đủ nhất các kỹ thuật cốt lõi khi lập trình GraphQL?",
+    "options": [
+      "Schema, resolver, field selection, điểm cuối truy vấn và xử lý lỗi phía máy khách",
+      "Nhiều URI tài nguyên, cache URL, polling và WebSocket",
+      "Queue, worker, retry, idempotency và publish--subscribe",
+      "Hub, group, reconnect, broadcast và streaming"
+    ],
+    "correct": 0,
+    "explanation": "Schema định nghĩa dữ liệu có thể hỏi, máy khách chọn trường và gửi truy vấn tới điểm cuối, resolver lấy giá trị. Máy khách còn phải đọc kết quả và xử lý lỗi.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 7.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 7"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai phát biểu nào đúng về argument và variable trong GraphQL? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Argument có thể truyền giá trị cho một trường ngay trong truy vấn",
+      "Variable giúp tách giá trị đầu vào khỏi văn bản truy vấn để truy vấn dễ tái sử dụng",
+      "Variable buộc máy chủ phải tạo một điểm cuối mới cho mỗi giá trị",
+      "Argument chỉ được sử dụng cho phản hồi lỗi"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Argument truyền đầu vào cho trường, ví dụ mã sinh viên. Variable cho phép dùng lại cùng một truy vấn với những mã sinh viên khác nhau.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 8.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 8"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai trách nhiệm nào thuộc về resolver trong quá trình thực thi GraphQL? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Cung cấp dữ liệu cho trường được yêu cầu",
+      "Định hình kết quả theo các trường máy khách chọn",
+      "Tạo tuyến HTTP mới cho mỗi truy vấn",
+      "Quyết định phiên bản URI của API"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Resolver trả giá trị cho trường mà bộ thực thi đang xử lý. Tập trường do máy khách chọn quyết định những giá trị nào được tập hợp vào kết quả.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 9.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 9"
+  },
+  {
+    "tier": "main",
+    "prompt": "Vấn đề N+1 trong GraphQL mô tả tình huống nào?",
+    "options": [
+      "Một truy vấn cha trả về N đối tượng và mỗi đối tượng lại gây thêm một truy vấn con riêng",
+      "Máy khách nhận N trường nhưng chỉ sử dụng một trường trong phản hồi",
+      "Máy chủ cần N điểm cuối để xử lý một kiểu tài nguyên",
+      "Một truy vấn chỉ được phép chứa tối đa N mức lồng nhau"
+    ],
+    "correct": 0,
+    "explanation": "Nếu lấy danh sách N lớp bằng một lần đọc, rồi đọc sinh viên từng lớp riêng, hệ thống sẽ cần tổng cộng 1 + N lần đọc. Gom các lần đọc con có thể giảm số lượt truy xuất.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 10.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 10"
+  },
+  {
+    "tier": "main",
+    "prompt": "Phía máy khách .NET có thể dùng thành phần nào để gửi yêu cầu GraphQL qua HTTP?",
+    "options": [
+      "`HttpClient`",
+      "`HubConnection`",
+      "`BackgroundService`",
+      "`IHostedService`"
+    ],
+    "correct": 0,
+    "explanation": "Trong .NET, HttpClient gửi yêu cầu HTTP đến điểm cuối GraphQL và nhận nội dung phản hồi để ứng dụng đọc dữ liệu hoặc lỗi.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 11.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 11"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong SDL, dấu `!` sau một kiểu dữ liệu biểu thị điều gì?",
+    "options": [
+      "Trường được phép nhận mọi kiểu giá trị",
+      "Trường không được phép nhận giá trị rỗng",
+      "Trường chỉ được dùng trong mutation",
+      "Trường phải được truyền dưới dạng biến"
+    ],
+    "correct": 1,
+    "explanation": "Dấu chấm than đánh dấu kiểu non-null. Ví dụ String! không chấp nhận null, dù chuỗi rỗng vẫn là một giá trị chuỗi hợp lệ.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 12.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 12"
+  },
+  {
+    "tier": "main",
+    "prompt": "Field selection cho phép máy khách làm gì?",
+    "options": [
+      "Chọn chính xác các trường cần nhận trong phản hồi",
+      "Chọn tiến trình máy chủ sẽ xử lý yêu cầu",
+      "Chọn cơ chế cache HTTP của từng resolver",
+      "Chọn một URL riêng cho từng trường dữ liệu"
+    ],
+    "correct": 0,
+    "explanation": "Máy khách liệt kê các trường muốn nhận. Ví dụ chọn tên và mã sinh viên thì phần dữ liệu của đối tượng chỉ gồm các trường được yêu cầu.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 13.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 13"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai phát biểu nào đúng về cách GraphQL xử lý một truy vấn? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Máy chủ kiểm tra truy vấn dựa trên lược đồ trước khi thực thi resolver",
+      "Máy khách bắt buộc phải gọi nhiều URL nếu cần dữ liệu lồng nhau",
+      "Máy chủ gom kết quả từ các resolver thành dữ liệu JSON trả về",
+      "Máy chủ luôn trả toàn bộ trường của kiểu dữ liệu bất kể truy vấn yêu cầu gì"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "Máy chủ xác thực truy vấn theo schema, sau đó phân giải các trường được chọn và tập hợp giá trị thành cấu trúc trả về cho máy khách.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 14.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 14"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi xây dựng máy khách GraphQL, hai việc nào cần thực hiện để xử lý phản hồi đúng cách? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Gửi văn bản truy vấn tới điểm cuối GraphQL",
+      "Kiểm tra lỗi và đọc phần dữ liệu trả về phù hợp",
+      "Giả định mọi yêu cầu đều thành công nếu HTTP kết nối được",
+      "Gọi một URL riêng cho từng trường muốn lấy"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Máy khách gửi truy vấn đến điểm cuối và đọc cả dữ liệu lẫn lỗi trong phản hồi. Một yêu cầu HTTP thành công vẫn có thể chứa lỗi khi phân giải trường.\n\nNguồn đối chiếu: Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 15.",
+    "sources": [
+      "lms-distributed-4-20261207"
+    ],
+    "from": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx, câu 15"
+  },
+  {
     "tier": "extra",
     "prompt": "Ứng dụng di động chỉ cần mã và tiêu đề bài tập, trong khi API hiện trả thêm mô tả dài và nhiều trường không dùng. Truy vấn GraphQL nào thể hiện đúng mục tiêu giảm dữ liệu thừa?",
     "options": [

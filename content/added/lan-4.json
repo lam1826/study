@@ -1,5 +1,437 @@
 [
   {
+    "tier": "main",
+    "prompt": "Khi nào Switch sẽ tự động thêm địa chỉ MAC vào bảng CAM?",
+    "options": [
+      "Khi nhận được khung tin từ thiết bị mới",
+      "Khi quản trị viên nhập địa chỉ MAC thủ công",
+      "Khi mạng không có lưu lượng",
+      "Khi thiết bị di chuyển"
+    ],
+    "correct": 0,
+    "explanation": "Khi nhận một khung, switch đọc địa chỉ MAC nguồn và ghi nhận cổng vào trong VLAN tương ứng. Nếu địa chỉ đã có, switch có thể cập nhật bản ghi.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 1.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 1"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tính năng Port Security trên Switch là gì?",
+    "options": [
+      "Giới hạn số lượng địa chỉ IP",
+      "Giới hạn số lượng địa chỉ MAC cắm vào cổng trên Switch",
+      "Tăng tốc độ truyền tải",
+      "Bảo vệ dữ liệu"
+    ],
+    "correct": 1,
+    "explanation": "Port Security cho phép giới hạn số địa chỉ MAC nguồn hợp lệ trên một cổng. Khi lưu lượng vi phạm giới hạn, switch áp dụng chế độ xử lý đã cấu hình.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 2.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 2"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi bật chế độ Port Security, địa chỉ MAC đầu tiên mà Switch học được sẽ trở thành địa chỉ gì?",
+    "options": [
+      "Địa chỉ IP",
+      "Địa chỉ cần bảo vệ",
+      "Địa chỉ phụ",
+      "Địa chỉ động"
+    ],
+    "correct": 1,
+    "explanation": "Trên cổng bật Port Security còn chỗ học địa chỉ, MAC nguồn được học sẽ là một secure MAC. Nếu bật sticky thì nó là sticky secure MAC; nếu học động thông thường thì nó là dynamic secure MAC.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 3.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 3"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh \"switchport port-security mac-address sticky\" có tác dụng gì?",
+    "options": [
+      "Địa chỉ MAC được học tự động nhưng không lưu lại sau khi khởi động lại",
+      "Địa chỉ MAC học được lưu cố định vào bảng địa chỉ",
+      "Địa chỉ MAC sẽ bị xóa sau 10 phút",
+      "Địa chỉ MAC chỉ lưu lại khi có lệnh đặc biệt"
+    ],
+    "correct": 1,
+    "explanation": "Sticky làm cho MAC bảo mật học được xuất hiện trong cấu hình đang chạy. Muốn giữ nó sau khi khởi động lại, cần lưu cấu hình sau khi địa chỉ đã được học.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 4.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 4"
+  },
+  {
+    "tier": "main",
+    "prompt": "Để cấu hình thời gian lão hóa (Aging) cho tất cả địa chỉ MAC, lệnh nào được sử dụng?",
+    "options": [
+      "switch(config)# mac-address aging-time",
+      "switch(config)# configure aging-time",
+      "switch(config)# mac-address-table aging-time",
+      "switch(config)# set mac-timer"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án trong đề là lệnh cấu hình thời gian aging của bảng MAC. Khi cấu hình thực tế cần có giá trị thời gian; cách viết trên các phiên bản IOS có thể là mac address-table aging-time kèm số giây. Aging thông thường áp dụng cho mục học động.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 5.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 5"
+  },
+  {
+    "tier": "main",
+    "prompt": "Cách mà bộ chuyển mạch Switch học địa chỉ MAC theo cách tự động là thông qua?",
+    "options": [
+      "Giao thức DHCP",
+      "Giao thức ARP",
+      "Giao thức RIP",
+      "Cơ chế học địa chỉ"
+    ],
+    "correct": 3,
+    "explanation": "Switch tự học ở lớp 2 bằng cách đọc MAC nguồn của những khung mà nó nhận được và liên kết MAC với cổng vào, VLAN. Thiết bị có thể học từ khung mang nhiều loại lưu lượng khác nhau.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 6.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 6"
+  },
+  {
+    "tier": "main",
+    "prompt": "Đâu là mô tả đúng về Switch xử lý khung tin khi nhận được một Frame từ PC-A gửi đến PC-B?",
+    "options": [
+      "Chỉ kiểm tra địa chỉ IP nguồn",
+      "Đọc địa chỉ MAC và quyết định gửi đến tất cả các cổng",
+      "Đối chiếu địa chỉ MAC đích và chuyển tiếp nếu tìm thấy",
+      "Tự động xóa các mục cũ khỏi bảng"
+    ],
+    "correct": 2,
+    "explanation": "Switch học MAC nguồn rồi tra MAC đích trong VLAN của khung. Khi đã biết đích nằm trên một cổng khác, nó chuyển khung đến cổng đó.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 7.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 7"
+  },
+  {
+    "tier": "main",
+    "prompt": "Nếu Switch thấy không có địa chỉ MAC nguồn trong bảng CAM, nó sẽ?",
+    "options": [
+      "Bỏ khung tin",
+      "Thêm địa chỉ MAC vào bảng",
+      "Chuyển tiếp khung tin đến cổng mặc định",
+      "Gửi thông báo lỗi"
+    ],
+    "correct": 1,
+    "explanation": "Nếu chưa biết MAC nguồn, switch ghi ánh xạ giữa MAC nguồn, VLAN và cổng vừa nhận khung. Đây là bước học địa chỉ độc lập với bước tra cứu MAC đích.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 8.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 8"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi nào địa chỉ MAC Dynamic sẽ bị xóa khỏi bảng địa chỉ của Switch?",
+    "options": [
+      "Khi khởi động lại Switch",
+      "Khi có địa chỉ mới ghi đè",
+      "Khi không nhận được gói dữ liệu trong khoảng thời gian nhất định",
+      "Khi xóa bằng lệnh thủ công"
+    ],
+    "correct": 2,
+    "explanation": "Mục MAC động hết hạn nếu switch không thấy khung có MAC nguồn ấy trong khoảng aging time. Việc khởi động lại cũng có thể làm mất mục động; đáp án được đánh dấu trong đề hỏi về cơ chế hết hạn khi switch đang hoạt động.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 9.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 9"
+  },
+  {
+    "tier": "main",
+    "prompt": "Để cấu hình Switch tắt Port ngay lập tức khi có vi phạm bảo mật, lệnh nào được sử dụng?",
+    "options": [
+      "switchport port-security violation restrict",
+      "switchport port-security violation shutdown",
+      "switchport port-security violation protect",
+      "no port-security violation"
+    ],
+    "correct": 1,
+    "explanation": "Chế độ shutdown xử lý vi phạm Port Security bằng cách đưa cổng vào trạng thái err-disabled. Vì vậy lưu lượng qua cổng bị ngừng.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 10.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 10"
+  },
+  {
+    "tier": "main",
+    "prompt": "Để kiểm tra trạng thái Port bảo vệ sau khi cấu hình, ta sử dụng lệnh nào?",
+    "options": [
+      "Switch#show port-security",
+      "Switch#show mac-address",
+      "Switch#show ip interface",
+      "Switch#show status"
+    ],
+    "correct": 0,
+    "explanation": "Lệnh show port-security ở chế độ EXEC đặc quyền hiển thị thông tin Port Security. Để xem chi tiết một cổng, có thể dùng show port-security interface kèm tên cổng.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 11.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 11"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi nào nên sử dụng lệnh \"no switchport port-security\"?",
+    "options": [
+      "Khi muốn bật Port bảo vệ",
+      "Khi muốn tắt chế độ Port bảo vệ",
+      "Khi cấu hình số lượng địa chỉ MAC",
+      "Khi đặt địa chỉ MAC cố định"
+    ],
+    "correct": 1,
+    "explanation": "Lệnh no switchport port-security trong cấu hình giao diện gỡ cơ chế Port Security trên cổng được chọn. Dùng khi chính sách quản trị yêu cầu ngừng bảo vệ cổng theo cách này.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 12.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 12"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi chuyển một host từ Port A ở trạng thái Port bảo vệ sang Port B trên cùng một Switch. Để đảm bảo không vi phạm bảo mật, nên làm gì trước khi chuyển host?",
+    "options": [
+      "Xóa cấu hình Port bảo vệ ở Port A",
+      "Tắt chế độ Port bảo vệ trên Port B",
+      "Khởi động lại Switch",
+      "Cập nhật địa chỉ IP của host"
+    ],
+    "correct": 0,
+    "explanation": "Đáp án của đề yêu cầu xử lý ràng buộc bảo mật ở cổng A trước khi chuyển máy. Khi vận hành, kiểm tra và gỡ đúng ràng buộc secure MAC cũ theo chính sách, đồng thời bảo đảm cổng B cho phép thiết bị.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 13.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 13"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào sẽ giúp xóa một địa chỉ MAC từ bảng địa chỉ trên Switch?",
+    "options": [
+      "show mac-address",
+      "no switchport port-security mac-address mac_address",
+      "shutdown port-security",
+      "delete mac-address"
+    ],
+    "correct": 1,
+    "explanation": "Lệnh trong đáp án gỡ một secure MAC được cấu hình trên cổng. Muốn xóa mục MAC động thông thường trong bảng chuyển tiếp cần dùng nhóm lệnh clear mac address-table dynamic phù hợp.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 14.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 14"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tính năng lão hóa (Aging) trong bảng địa chỉ MAC có tác dụng gì?",
+    "options": [
+      "Giúp tăng cường bảo mật",
+      "Loại bỏ các mục không hoạt động sau một thời gian",
+      "Cải thiện tốc độ truyền tải",
+      "Giảm băng thông"
+    ],
+    "correct": 1,
+    "explanation": "Bản ghi MAC học động được loại bỏ khi quá thời gian không có khung mới từ địa chỉ nguồn đó. Cơ chế này dọn những ánh xạ có thể đã lỗi thời.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 15.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 15"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hãy mô tả vai trò của trường Aging trong bảng CAM của Switch?",
+    "options": [
+      "Giúp xác định vị trí thiết bị trong mạng",
+      "Quản lý thời gian giữ lại địa chỉ MAC trong bảng",
+      "Ghi nhận các khung tin đã được gửi",
+      "Lưu trữ thông tin về thiết bị kết nối"
+    ],
+    "correct": 1,
+    "explanation": "Aging quản lý thời gian giữ mục MAC động trong bảng CAM. Khung đến từ MAC nguồn tương ứng sẽ làm mới thời gian của bản ghi.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 16.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 16"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi cấu hình địa chỉ MAC ở chế độ Sticky, điều gì xảy ra với địa chỉ này khi Switch bị khởi động lại?",
+    "options": [
+      "Địa chỉ bị xóa",
+      "Địa chỉ được lưu lại trong bảng cấu hình",
+      "Địa chỉ bị tạm ngưng",
+      "Địa chỉ tự động xóa sau một thời gian"
+    ],
+    "correct": 1,
+    "explanation": "Địa chỉ sticky đã học được ghi vào running-config. Đáp án của đề đúng với điều kiện quản trị viên đã lưu cấu hình này vào startup-config sau khi học; nếu chưa lưu, khởi động lại có thể làm mất địa chỉ.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 17.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 17"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tại sao nên giới hạn số lượng địa chỉ MAC trên một Port bảo vệ?",
+    "options": [
+      "Để giảm băng thông",
+      "Để tăng tốc độ truyền tải",
+      "Để tăng băng thông",
+      "Để khi có vi phạm cổng sẽ được bảo vệ"
+    ],
+    "correct": 3,
+    "explanation": "Đặt số MAC tối đa giúp switch nhận diện một nguồn mới vượt phạm vi cho phép trên cổng. Phản ứng cụ thể phụ thuộc vào chế độ vi phạm đã chọn.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 18.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 18"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào được sử dụng để xem thông tin bảng MAC trên Switch?",
+    "options": [
+      "switch#show interfaces",
+      "switch#show mac-address-table",
+      "switch#display mac-table",
+      "switch#view mac-address"
+    ],
+    "correct": 1,
+    "explanation": "Lệnh hiển thị bảng MAC cho biết VLAN, địa chỉ MAC, loại bản ghi và cổng liên quan. Cách viết có thể là show mac address-table hoặc show mac-address-table tùy dòng thiết bị.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 19.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 19"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào được sử dụng để xóa mục nhập địa chỉ MAC tĩnh khỏi bảng địa chỉ MAC?",
+    "options": [
+      "delete mac-address",
+      "clear mac-address",
+      "no mac-address-table static",
+      "remove mac-entry"
+    ],
+    "correct": 2,
+    "explanation": "Mục MAC tĩnh được thêm bằng cấu hình, nên phải gỡ cấu hình tương ứng để xóa. Khi thực hiện lệnh no cần chỉ rõ địa chỉ và các tham số phù hợp với mục tĩnh cần gỡ.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 20.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 20"
+  },
+  {
+    "tier": "main",
+    "prompt": "Chế độ nào trên Port bảo vệ sẽ giúp Port tự động tắt cổng khi có vi phạm bảo mật?",
+    "options": [
+      "Static",
+      "Shutdown",
+      "Dynamic",
+      "Restrict"
+    ],
+    "correct": 1,
+    "explanation": "Ở chế độ shutdown, vi phạm Port Security có thể làm cổng chuyển sang err-disabled. Tên chế độ phân biệt nó với restrict, chế độ vẫn duy trì cổng hoạt động.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 21.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 21"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào giúp cấu hình Switch tự động học địa chỉ MAC đầu tiên trên một Port?",
+    "options": [
+      "Switch(config-if)#switchport port-security mac-address sticky",
+      "Switch(config-if)#switchport port-security mac-address static",
+      "Switch(config-if)#switchport mode access",
+      "Switch(config-if)#shutdown"
+    ],
+    "correct": 0,
+    "explanation": "Khi Port Security đã bật, lệnh sticky cho phép cổng học secure MAC và ghi địa chỉ học được vào cấu hình đang chạy. Số địa chỉ tối đa được phép là một thiết lập riêng.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 22.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 22"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tại sao việc sử dụng địa chỉ MAC tĩnh có thể không hiệu quả trong một mạng lớn và động?",
+    "options": [
+      "Vì địa chỉ MAC tĩnh không thể bị thay đổi",
+      "Vì quản trị viên sẽ phải nhập lại địa chỉ khi thiết bị di chuyển",
+      "Vì nó đòi hỏi quá nhiều băng thông",
+      "Vì nó làm chậm quá trình chuyển tiếp"
+    ],
+    "correct": 1,
+    "explanation": "Ánh xạ MAC tĩnh gắn thiết bị với vị trí do quản trị viên chỉ định. Trong mạng có nhiều thiết bị thay đổi cổng, phải cập nhật những ánh xạ này để tiếp tục chuyển tiếp đúng.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 23.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 23"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi cấu hình Port bảo vệ, ta có thể giới hạn loại địa chỉ MAC nào sau đây?",
+    "options": [
+      "Chỉ Static",
+      "Static, Dynamic và Sticky",
+      "Dynamic và Sticky",
+      "Static và Dynamic"
+    ],
+    "correct": 1,
+    "explanation": "Port Security có thể sử dụng secure MAC khai báo tĩnh, học động hoặc học sticky. Số lượng secure MAC được phép trên cổng chịu giới hạn maximum.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 24.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 24"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào dùng để kiểm tra trạng thái của Port bảo vệ trên Switch?",
+    "options": [
+      "switch#show IP address",
+      "switch#show Port security",
+      "switch#show interface",
+      "switch#show MAC address"
+    ],
+    "correct": 1,
+    "explanation": "Đề đánh dấu lựa chọn “switch#show Port security”. Cú pháp có dấu gạch nối để kiểm tra trên Cisco IOS là show port-security. Lệnh này hiển thị các cổng đã cấu hình bảo mật và trạng thái liên quan.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 25.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 25"
+  },
+  {
+    "tier": "main",
+    "prompt": "Địa chỉ MAC nào có thể được thêm vào bảng CAM mà không cần gửi Frame để học địa chỉ?",
+    "options": [
+      "Địa chỉ MAC động",
+      "Địa chỉ MAC tĩnh",
+      "Địa chỉ IP",
+      "Địa chỉ multicast"
+    ],
+    "correct": 1,
+    "explanation": "Quản trị viên có thể khai báo mục MAC tĩnh, gắn địa chỉ với VLAN và cổng ra. Switch không cần chờ khung từ thiết bị để tạo ánh xạ tĩnh đó.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 26.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 26"
+  },
+  {
+    "tier": "main",
+    "prompt": "Địa chỉ MAC trong bảng CAM không được chia sẻ giữa các Switch khác nhau. Điều này có nghĩa là?",
+    "options": [
+      "Mỗi Switch có bảng CAM riêng",
+      "Bảng CAM có thể chia sẻ qua mạng",
+      "Bảng CAM không cần thiết cho việc chuyển tiếp",
+      "Bảng CAM chỉ lưu trữ địa chỉ IP"
+    ],
+    "correct": 0,
+    "explanation": "Mỗi switch tự xây dựng bảng chuyển tiếp dựa trên khung nhận được ở các cổng của chính nó. Vì góc nhìn cổng vào khác nhau nên cùng một MAC có thể được học qua các cổng khác nhau trên hai switch.\n\nNguồn đối chiếu: Công-nghệ-mang-lan-bài-4.docx, câu 27.",
+    "sources": [
+      "lms-lan-4-20261202"
+    ],
+    "from": "Công-nghệ-mang-lan-bài-4.docx, câu 27"
+  },
+  {
     "tier": "extra",
     "prompt": "Bảng MAC có hai dòng cùng địa chỉ 00aa.bbcc.0001: một dòng thuộc VLAN 10 ở Gi1/0/1, dòng còn lại thuộc VLAN 20 ở Gi1/0/2. Chỉ từ dữ liệu này, kết luận nào hợp lý nhất?",
     "options": [

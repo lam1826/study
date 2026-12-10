@@ -24,15 +24,22 @@ const seed = [
   ['lan','Công nghệ mạng LAN',Array.from({length:9},(_,i)=>'Chương '+(i+1))],
   ['distributed','Phát triển ứng dụng phân tán',['Chương 1. Tổng quan hệ thống và các mô hình trao đổi thông điệp (MEP)']]
 ];
+// Binary questions use their fixed labels as options, including in saved quizzes.
+function truthPair(options) {
+  return options.length === 2 && ['Đúng','Sai'].every(label => options.some(option => option.text === label));
+}
+function attemptOptions(options) {
+  if (!truthPair(options)) return shuffle(options);
+  return options[0].text === 'Đúng' ? options : options.reverse();
+}
 const fileKinds = {pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain; charset=utf-8',md:'text/plain; charset=utf-8',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
-const graded = attempt => {
-  const items = parse(attempt.items), answers = parse(attempt.answers);
+const graded = (attempt,items,answers) => {
   const correct = items.filter(q => matchesAnswer(answers[q.id],q.correct)).length;
   const unanswered = items.filter(q => !selectedIds(answers[q.id]).length).length;
   return {correct, unanswered, wrong:items.length-correct-unanswered, total:items.length, seconds:Math.max(0, Math.round((Math.min(attempt.deadline || attempt.finished, attempt.finished)-attempt.created)/1000)), score:Math.round(correct/items.length*100)/10};
 };
 const publicAttempt = result => {
-  const config=parse(result.config);
+  const {studyOutcomes:internalOutcomes,...config}=parse(result.config);
   // Practice can grade locally as soon as an option is selected. Exam keys
   // remain server-only until submission (including PATCH responses).
   const reveal=!!result.finished || config.mode!=='exam';
@@ -40,65 +47,92 @@ const publicAttempt = result => {
     ...result, config,
     flags:parse(result.flags), answers:parse(result.answers),
     result:result.result ? parse(result.result) : null,
-    items:parse(result.items).map(({correct,explanation,...q})=>reveal
-      ? {...q,correct:decodedCorrect(correct),explanation:explanation?.startsWith('Đáp án theo phần được đánh dấu') && courseExplanations[q.id] ? courseExplanations[q.id] : explanation,selectionCount:selectedIds(correct).length}
-      : {...q,selectionCount:selectedIds(correct).length})
+    items:parse(result.items).map(({correct,explanation,...q})=>{
+      const selectionCount=selectedIds(correct).length;
+      if (reveal && (!q.parts || result.finished || config.checked?.[q.id])) {
+        return {...q,correct:decodedCorrect(correct),explanation:explanation?.startsWith('Đáp án theo phần được đánh dấu') && courseExplanations[q.id] ? courseExplanations[q.id] : explanation,selectionCount};
+      }
+      if (q.parts) q.parts=q.parts.map(({text,optionIds})=>({text,optionIds}));
+      return {...q,selectionCount};
+    })
   };
 };
+
+function requestUser(request,env) {
+  const email = request.headers.get('oai-authenticated-user-email') || '';
+  const isAdmin = !!env.QUIZ_OWNER_EMAIL && email.toLowerCase() === env.QUIZ_OWNER_EMAIL.toLowerCase();
+  return {email,isAdmin};
+}
+
+async function learnerState(request,env,owner,compact) {
+  const db=env.DB, sql=(query,...args)=>db.prepare(query).bind(...args);
+  const {email,isAdmin}=requestUser(request,env);
+  await ensureCourseContent(env);
+  // One D1 batch = one round trip for the whole catalog and learner state.
+  const readState = async () => (await db.batch([
+    sql('SELECT * FROM subjects ORDER BY rowid'),sql('SELECT * FROM chapters ORDER BY position,rowid'),
+    sql(`SELECT id,chapter,kind,tier,prompt,code,
+      CASE WHEN json_extract(options,'$.format')='trueFalseGroup' THEN 1 WHEN json_array_length(options)=2
+        AND json_extract(options,'$[0].text') IN ('Đúng','Sai')
+        AND json_extract(options,'$[1].text') IN ('Đúng','Sai')
+        AND json_extract(options,'$[0].text') <> json_extract(options,'$[1].text')
+      THEN 1 ELSE 0 END AS isTrueFalse FROM questions ORDER BY rowid`),
+    sql('SELECT id,chapter,title,filename,mime FROM documents ORDER BY rowid'),
+    // mode/total/answered/deadline let the home page name the attempt to resume.
+    sql(`SELECT id,chapter,created,finished,result,deadline,json_extract(config,'$.mode') AS mode,json_extract(config,'$.currentNumber') AS currentNumber,COALESCE(json_extract(result,'$.total'),json_array_length(items)) AS total,
+      CASE WHEN finished IS NULL THEN (SELECT count(*) FROM json_each(attempts.answers) AS a
+        WHERE (a.type='text' AND a.value<>'') OR (a.type='array' AND json_array_length(a.value)>=
+          coalesce(json_extract(config,'$.partCounts."' || a.key || '"'),1))) END AS answered,
+      ${progressColumns(compact)} FROM attempts WHERE owner=? ORDER BY created DESC,rowid DESC`,owner),
+    sql('SELECT question,learned,status,viewed_at,answered_at,updated_at FROM essays WHERE owner=?',owner),sql('SELECT name FROM profiles WHERE id=?',owner)
+  ])).map(result => result.results || []);
+  let rows = await readState();
+  if (!rows[0].some(subject => subject.id === 'lan')) {
+    await db.batch(seed.flatMap(([id,title,chapters]) => [
+      sql('INSERT OR IGNORE INTO subjects (id,title) VALUES (?,?)',id,title),
+      ...chapters.map((name,i) => sql('INSERT OR IGNORE INTO chapters (id,subject,title) VALUES (?,?,?)',id+'-'+(i+1),id,name))
+    ]));
+    rows = await readState();
+  }
+  const [subjects,chapters,questions,documents,history,essays,[profile]] = rows;
+  let name = request.headers.get('oai-authenticated-user-full-name') || '';
+  if (request.headers.get('oai-authenticated-user-full-name-encoding') === 'percent-encoded-utf-8') {
+    try {name=decodeURIComponent(name);} catch {name='';}
+  }
+  const progress=studyProgress(history.filter(entry=>entry.finished).reverse());
+  progress.learned.push(...essays.filter(essay=>essay.learned).map(essay=>essay.question));
+  const summaries = history.map(({items, answers, outcomes, result, ...entry}) => {
+    return {...entry, result:result && parse(result), ...(compact ? {} : {answers:answers && parse(answers), items:items && parse(items)})};
+  });
+  const catalog=visibleQuestions(questions);
+  if (compact) for (const q of catalog) {
+    // Quiz titles are used on the learner's mistake list. Essays also
+    // need titles and codes in their chapter lists and home shortcuts.
+    if (q.kind==='quiz' && !Object.hasOwn(progress.mistakes,q.id)) delete q.prompt;
+    if (!q.code) delete q.code;
+    if (!q.isTrueFalse) delete q.isTrueFalse;
+  }
+  return {subjects, chapters, questions:catalog, documents, history:summaries, essays,
+    progress, user:{name:profile?.name || name || 'bạn', email, isAdmin, storageId:owner}};
+}
 
 async function api(request, env, path, owner) {
   const db = env.DB;
   const sql = (query,...args) => db.prepare(query).bind(...args);
   const method = request.method;
-  const email = request.headers.get('oai-authenticated-user-email') || '';
-  const isAdmin = !!env.QUIZ_OWNER_EMAIL && email.toLowerCase() === env.QUIZ_OWNER_EMAIL.toLowerCase();
+  const {isAdmin} = requestUser(request,env);
   const group = path.split('/')[0];
   const managesContent = group === 'bank' || (['subjects', 'chapters', 'documents'].includes(group) && method !== 'GET');
   if (managesContent) needed(isAdmin, 'Chỉ chủ website có quyền quản lý nội dung.', 403);
   if (method !== 'GET') needed(request.headers.get('Origin') === new URL(request.url).origin,'Yêu cầu phải đến từ trang ôn tập.',403);
+  if(group==='learning') return learningApi(request,env,path,owner);
   const extended=await studyApi(request,env,path,owner,isAdmin);
   if(extended) return extended;
   const body = () => request.json();
   const chaptersExist = async chapter => needed(await sql('SELECT id FROM chapters WHERE id=?',chapter).first(),'Chương không tồn tại.',404);
   if (path === 'state' && method === 'GET') {
-    await ensureCourseContent(env);
-    // One D1 batch = one round trip for the whole catalog and learner state.
-    const readState = async () => (await db.batch([
-      sql('SELECT * FROM subjects ORDER BY rowid'),sql('SELECT * FROM chapters ORDER BY position,rowid'),
-      sql('SELECT id,chapter,kind,tier,prompt,code FROM questions ORDER BY rowid'),
-      sql('SELECT id,chapter,title,filename,mime FROM documents ORDER BY rowid'),
-      // mode/total/answered/deadline let the home page name the attempt to resume.
-      sql("SELECT id,chapter,created,finished,result,deadline,json_extract(config,'$.mode') AS mode,json_array_length(attempts.items) AS total, CASE WHEN finished IS NULL THEN (SELECT count(*) FROM json_each(attempts.answers) AS a WHERE (a.type='text' AND a.value<>'') OR (a.type='array' AND json_array_length(a.value)>0)) END AS answered, CASE WHEN finished IS NOT NULL THEN (SELECT json_group_array(json_object('id',json_extract(value,'$.id'),'correct',json_extract(value,'$.correct'))) FROM json_each(attempts.items)) END AS items, CASE WHEN finished IS NOT NULL THEN answers END AS answers FROM attempts WHERE owner=? ORDER BY created DESC,rowid DESC",owner),
-      sql('SELECT question,learned,status,viewed_at,answered_at,updated_at FROM essays WHERE owner=?',owner),sql('SELECT name FROM profiles WHERE id=?',owner)
-    ])).map(result => result.results || []);
-    let rows = await readState();
-    if (!rows[0].some(subject => subject.id === 'lan')) {
-      await db.batch(seed.flatMap(([id,title,chapters]) => [
-        sql('INSERT OR IGNORE INTO subjects (id,title) VALUES (?,?)',id,title),
-        ...chapters.map((name,i) => sql('INSERT OR IGNORE INTO chapters (id,subject,title) VALUES (?,?,?)',id+'-'+(i+1),id,name))
-      ]));
-      rows = await readState();
-    }
-    const [subjects,chapters,questions,documents,history,essays,[profile]] = rows;
-    let name = request.headers.get('oai-authenticated-user-full-name') || '';
-    if (request.headers.get('oai-authenticated-user-full-name-encoding') === 'percent-encoded-utf-8') {
-      try {name=decodeURIComponent(name);} catch {name='';}
-    }
-    const compact = new URL(request.url).searchParams.get('compact') === '1';
-    const learned = new Set(essays.filter(essay => essay.learned).map(essay => essay.question));
-    const mistakes = {}, latestSeen=new Set(), unresolved=new Set();
-    const summaries = history.map(({items, answers, result, ...entry}) => {
-      const options = answers ? parse(answers) : {};
-      const questions = items ? parse(items).map(question => ({id:question.id, correct:question.correct})) : [];
-      for (const question of questions) {
-        if(selectedIds(options[question.id]).length && !latestSeen.has(question.id)){latestSeen.add(question.id);if(!matchesAnswer(options[question.id],question.correct))unresolved.add(question.id);}
-        if (matchesAnswer(options[question.id],question.correct)) learned.add(question.id);
-        else if (selectedIds(options[question.id]).length) mistakes[question.id] = (mistakes[question.id] || 0) + 1;
-      }
-      return {...entry, result:result && parse(result), ...(compact ? {} : {answers:answers && options, items:items && questions})};
-    });
-    return json({subjects, chapters, questions, documents, history:summaries, essays,
-      progress:{learned:[...learned], mistakes,unresolved:[...unresolved]}, user:{name:profile?.name || name || 'bạn', email, isAdmin}});
+    const compact=new URL(request.url).searchParams.get('compact')==='1';
+    return json(await learnerState(request,env,owner,compact));
   }
   if (path === 'profile' && method === 'POST') {
     const name = str((await body()).name,80);
@@ -116,43 +150,11 @@ async function api(request, env, path, owner) {
     }
     return json({ok:true});
   }
+  if (group==='bank' && method==='GET' && path!=='bank') return readBankView(request,db,path);
   if (path === 'bank' && method === 'GET') {
-    return json((await list(sql('SELECT * FROM questions ORDER BY rowid'))).map(q=>({...q,correct:decodedCorrect(q.correct),options:parse(q.options),sources:parse(q.sources),key_points:parse(q.key_points)})));
+    return json(visibleQuestions(await list(sql('SELECT * FROM questions ORDER BY rowid'))).map(q=>({...showChoices(q),correct:decodedCorrect(q.correct),sources:parse(q.sources),key_points:parse(q.key_points)})));
   }
-  if (path === 'bank' && method === 'POST') {
-    const data = await body(), records = Array.isArray(data) ? data : [data];
-    needed(records.length > 0 && records.length <= 100,'Mỗi lần nhập từ 1 đến 100 câu.');
-    const chapters = new Set((await list(sql('SELECT id FROM chapters'))).map(c=>c.id));
-    const docs = new Map((await list(sql('SELECT id,chapter FROM documents'))).map(d=>[d.id,d.chapter]));
-    const prior = !Array.isArray(data) && data?.id
-      ? await sql('SELECT * FROM questions WHERE id=?',data.id).first() : null;
-    if (!Array.isArray(data) && data?.id) needed(prior,'Không tìm thấy câu hỏi.',404);
-    const previousOptions = prior ? parse(prior.options) : [];
-    const statements = records.map((q,i)=>{
-      needed(q && typeof q==='object','Câu hỏi phải là một đối tượng JSON.');
-      const prompt = str(q.prompt), kind = q.kind, tier = q.tier;
-      needed(prompt && chapters.has(q.chapter) && ['quiz','essay'].includes(kind) && ['main','extra'].includes(tier),'Kiểm tra nội dung, môn/chương và phân loại của câu '+(i+1)+'.');
-      const options = kind === 'quiz' && Array.isArray(q.options) ? q.options.map(option => {
-        const text=str(typeof option==='string'?option:option?.text,3000);
-        return {id:previousOptions.find(o=>o.text===text)?.id || uid(), text};
-      }) : [];
-      const correctIndices = Array.isArray(q.correctIndices) ? q.correctIndices : Number.isInteger(q.correctIndex) ? [q.correctIndex] : selectedIds(q.correct).map(id=>q.options?.findIndex?.(option=>option?.id===id));
-      if (kind === 'quiz') needed(options.length>=2 && options.length<=6 && options.every(o=>o.text) && new Set(options.map(o=>norm(o.text))).size===options.length && correctIndices.length>0 && new Set(correctIndices).size===correctIndices.length && correctIndices.every(i=>Number.isInteger(i)&&options[i]),'Câu '+(i+1)+' cần 2–6 phương án khác nhau và ít nhất một đáp án đúng.');
-      const correctIds = correctIndices.map(i=>options[i]?.id).filter(Boolean);
-      const sources = Array.isArray(q.sources) ? [...new Set(q.sources)] : [];
-      needed(sources.every(id=>docs.get(id)===q.chapter),'Tài liệu nguồn phải thuộc cùng chương.');
-      const explanation = longText(q.explanation||'');
-      const code=str(q.code??prior?.code??'',100)||(kind==='essay'?'TL-'+uid().slice(0,8):'');
-      const points=q.key_points??parse(prior?.key_points||'[]');
-      needed(Array.isArray(points)&&points.length<=100&&points.every(v=>typeof v==='string'&&v.trim()&&v.length<=10000),'Các ý chính phải là danh sách văn bản.');
-      if (kind === 'essay') needed(explanation,'Câu tự luận cần nội dung trả lời tham khảo.');
-      const fields = [q.chapter,kind,tier,prompt,norm(prompt),explanation,JSON.stringify(options),correctIds.length>1?JSON.stringify(correctIds):correctIds[0] ?? null,JSON.stringify(sources),code,JSON.stringify(points)];
-      if (!Array.isArray(data) && q.id) return sql('UPDATE questions SET chapter=?,kind=?,tier=?,prompt=?,normalized=?,explanation=?,options=?,correct=?,sources=?,code=?,key_points=? WHERE id=?',...fields,q.id);
-      return sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources,code,key_points) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'+(Array.isArray(data)?' ON CONFLICT(chapter,kind,normalized) DO NOTHING':''),uid(),...fields);
-    });
-    const result=await db.batch(statements);
-    return json({saved:result.reduce((n,row)=>n+(row.meta.changes||0),0)});
-  }
+  if ((path==='bank'||path==='bank/preview')&&method==='POST') return importBankRecords(request,db,path==='bank/preview');
   const [,id] = path.split('/');
   if (group === 'bank' && id && method === 'DELETE') {
     await sql('DELETE FROM questions WHERE id=?',id).run();
@@ -174,12 +176,12 @@ async function api(request, env, path, owner) {
     ])).map(result=>result.results || []);
     needed(chapterRows.length,'Chương không tồn tại.',404);
     const previous=previousRows[0];
-    let qs=questionRows;
+    let qs=visibleQuestions(questionRows);
     if(data.mode==='review'){const wrong=new Set(await unresolvedQuestions(db,owner,data.chapter));qs=qs.filter(q=>wrong.has(q.id)&&(data.tier==='all'||q.tier===data.tier));}
     else if (Array.isArray(data.ids)) {
       needed(previous && previous.chapter===data.chapter && previous.finished!==null,'Không tìm thấy bài đã chấm.',404);
       const answers=parse(previous.answers);
-      const misses=new Set(parse(previous.items).filter(q=>!matchesAnswer(answers[q.id],q.correct)).map(q=>q.id));
+      const misses=new Set(parse(previous.items).filter(q=>!matchesAnswer(answers[q.id],q.correct)).map(q=>canonicalId(q.id)));
       qs=qs.filter(q=>misses.has(q.id));
     } else if (Array.isArray(data.questionIds)) {
       const wanted=new Set(data.questionIds);
@@ -189,17 +191,19 @@ async function api(request, env, path, owner) {
     needed(qs.length,'Chương này chưa có câu hỏi phù hợp.');
     const pick=data.tier==='all'&&!data.ids ? [...shuffle(qs.filter(q=>q.tier==='main')),...shuffle(qs.filter(q=>q.tier==='extra'))] : shuffle(qs);
     // Options are shuffled as whole {id,text} objects: the key stays on the option ID.
-    const items=shuffle(pick.slice(0,data.count)).map(q=>({...q,sources:parse(q.sources),options:shuffle(parse(q.options))}));
+    const items=shuffle(pick.slice(0,data.count)).map(q=>({...showChoices(q,true),sources:parse(q.sources)}));
     if (previous) {
       const prior=parse(previous.items);
       if(items.length>1 && items.every((q,i)=>q.id===prior[i]?.id)) items.push(items.shift());
       for(const q of items) {
         const old=prior.find(x=>x.id===q.id);
-        if(old && q.options.every((o,i)=>o.id===old.options[i]?.id)) q.options.push(q.options.shift());
+        if(old && !q.parts && !truthPair(q.options) && q.options.every((o,i)=>o.id===old.options[i]?.id)) q.options.push(q.options.shift());
       }
     }
     const attempt=uid(), now=Date.now(), deadline=data.mode==='exam'?now+data.minutes*60000:null;
-    const config=JSON.stringify({chapter:data.chapter,tier:data.tier,mode:data.mode,count:data.count,minutes:data.minutes});
+    const grouped=items.filter(q=>q.parts);
+    const config=JSON.stringify({chapter:data.chapter,tier:data.tier,mode:data.mode,count:data.count,minutes:data.minutes,
+      ...(grouped.length ? {partCounts:Object.fromEntries(grouped.map(q=>[q.id,q.parts.length]))} : {})});
     await sql('INSERT INTO attempts (id,owner,chapter,created,deadline,config,items) VALUES (?,?,?,?,?,?,?)',attempt,owner,data.chapter,now,deadline,config,JSON.stringify(items)).run();
     // Return the new attempt so the browser can open it without a second request.
     return json({id:attempt, attempt:publicAttempt({id:attempt,owner,chapter:data.chapter,created:now,deadline,config,items:JSON.stringify(items),answers:'{}',flags:'[]',finished:null,result:null})});
@@ -207,19 +211,37 @@ async function api(request, env, path, owner) {
   if (group==='attempt' && id) {
     let entry=await sql('SELECT * FROM attempts WHERE id=? AND owner=?',id,owner).first();
     needed(entry,'Không tìm thấy bài làm.',404);
-    let reread=false, saved=false;
+    let reread=false, saved=false, fullResponse=false;
     if (method==='PATCH' && !entry.finished && (!entry.deadline || Date.now()<entry.deadline)) {
       const payload=await body();
+      if (payload.sync===1) {
+        const response=await syncAttemptChanges(db,entry,owner,payload);
+        if (response) return response;
+        // The deadline or a submission raced this patch. GET returns the
+        // authoritative finished result and grades any newly expired exam.
+        return api(new Request(request.url,{headers:request.headers}),env,path,owner);
+      }
       const changes=Array.isArray(payload.changes)?payload.changes:[payload];
       needed(changes.length>0 && changes.length<=100,'Mỗi lượt lưu tối đa 100 câu.');
       const items=parse(entry.items), updates=[];
-      for(const {question,option,flag} of changes) {
+      for(const {question,option,flag,checked} of changes) {
         const q=items.find(q=>q.id===question);
         needed(q,'Câu hỏi không thuộc bài làm.');
+        if (checked) needed(q.parts && option!==undefined && parse(entry.config).mode!=='exam','Chỉ kiểm tra được câu nhóm khi luyện tập.');
         if (option!==undefined) {
           const selected=selectedIds(option);
           needed((typeof option==='string'||Array.isArray(option)) && new Set(selected).size===selected.length && selected.every(id=>q.options.some(o=>o.id===id)) && (selectedIds(q.correct).length>1 || selected.length<=1),'Phương án không hợp lệ.');
-          updates.push(sql('UPDATE attempts SET answers=json_set(answers,?,json(?)) WHERE id=? AND owner=? AND finished IS NULL AND (deadline IS NULL OR deadline>?)','$."'+question+'"',JSON.stringify(option),id,owner,Date.now()));
+          if (q.parts) {
+            needed(Array.isArray(option) && q.parts.every(part=>part.optionIds.filter(key=>selected.includes(key)).length<=1),'Mỗi ý chỉ được chọn một phương án.');
+            if (checked) needed(selected.length===q.parts.length,'Hãy trả lời đủ các ý trước khi kiểm tra.');
+            const checkPath='$.checked."'+question+'"';
+            const lock=checked ? ',config=json_set(config,?,1)' : '';
+            updates.push(sql('UPDATE attempts SET answers=json_set(answers,?,json(?))'+lock+' WHERE id=? AND owner=? AND finished IS NULL AND (deadline IS NULL OR deadline>?) AND json_extract(config,?) IS NULL',
+              '$."'+question+'"',JSON.stringify(selected),...(checked?[checkPath]:[]),id,owner,Date.now(),checkPath));
+            if (checked || parse(entry.config).checked?.[question]) fullResponse=true;
+          } else {
+            updates.push(sql('UPDATE attempts SET answers=json_set(answers,?,json(?)) WHERE id=? AND owner=? AND finished IS NULL AND (deadline IS NULL OR deadline>?)','$."'+question+'"',JSON.stringify(option),id,owner,Date.now()));
+          }
         }
         if (typeof flag==='boolean') {
           updates.push(sql('UPDATE attempts SET flags=(SELECT json_group_array(value) FROM (SELECT value FROM json_each(flags) WHERE value<>? UNION ALL SELECT ? WHERE ?=1)) WHERE id=? AND owner=? AND finished IS NULL AND (deadline IS NULL OR deadline>?)',question,question,flag?1:0,id,owner,Date.now()));
@@ -230,22 +252,31 @@ async function api(request, env, path, owner) {
         // zero means it was submitted elsewhere, so read the final state.
         saved=(await db.batch(updates)).every(result=>result.meta?.changes>0);
         reread=true;
+        if (!saved) fullResponse=true;
       }
     }
     if (!entry.finished && (method==='POST' || (entry.deadline && Date.now()>=entry.deadline))) {
       for (let retry=0; retry<5; retry++) {
-        entry=await sql('SELECT * FROM attempts WHERE id=? AND owner=?',id,owner).first();
         if (entry.finished) break;
         const finished=Date.now();
-        const result=await sql('UPDATE attempts SET finished=?,result=? WHERE id=? AND owner=? AND finished IS NULL AND answers=?',finished,JSON.stringify(graded({...entry,finished})),id,owner,entry.answers).run();
-        if (result.meta.changes) break;
+        const items=parse(entry.items), answers=parse(entry.answers);
+        const summary=graded({...entry,finished},items,answers);
+        const outcomes=studyOutcomes(items,answers);
+        // Compare all user-editable fields so the finished response can use
+        // this snapshot directly. A save from another tab triggers a reread.
+        const result=await sql("UPDATE attempts SET finished=?,result=?,config=json_set(config,'$.studyOutcomes',json(?)) WHERE id=? AND owner=? AND finished IS NULL AND answers=? AND flags=? AND config=?",finished,JSON.stringify(summary),JSON.stringify(outcomes),id,owner,entry.answers,entry.flags,entry.config).run();
+        if (result.meta.changes) {
+          entry={...entry,finished,result:JSON.stringify(summary)};
+          break;
+        }
         needed(retry<4,'Bài làm vừa thay đổi. Hãy nộp lại.',409);
+        entry=await sql('SELECT * FROM attempts WHERE id=? AND owner=?',id,owner).first();
       }
-      reread=true; saved=false;
+      reread=false; saved=false;
     }
-    if(method==='PATCH' && saved && new URL(request.url).searchParams.get('compact')==='1') return json({ok:true,id:entry.id,finished:null});
+    if(method==='PATCH' && !fullResponse && saved && new URL(request.url).searchParams.get('compact')==='1') return json({ok:true,id:entry.id,finished:null});
     if(reread) entry=await sql('SELECT * FROM attempts WHERE id=? AND owner=?',id,owner).first();
-    if(method==='PATCH' && !entry.finished && new URL(request.url).searchParams.get('compact')==='1') return json({ok:true,id:entry.id,finished:null});
+    if(method==='PATCH' && !fullResponse && !entry.finished && new URL(request.url).searchParams.get('compact')==='1') return json({ok:true,id:entry.id,finished:null});
     return json(publicAttempt(entry));
   }
   if (path==='documents' && method==='POST') {
@@ -308,7 +339,7 @@ export default {async fetch(request,env,ctx) {
           write(head);
           let boot;
           try {
-            boot=owner ? await (await api(new Request(new URL('/api/state?compact=1',request.url),{headers:request.headers}),env,'state',owner)).json() : {signedOut:true};
+            boot=owner ? await learnerState(request,env,owner,true) : {signedOut:true};
           } catch(error) {
             console.error(error);
             boot={error:error.status ? error.message : 'Không thể tải dữ liệu học tập. Hãy thử lại.'};
@@ -322,7 +353,7 @@ export default {async fetch(request,env,ctx) {
     }
     if(Object.hasOwn(assets,path)) {
       const type=path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html';
-      const versionedAsset = /^\/(style|app)\.[a-f0-9]{12}\.(css|js)$/.test(path);
+      const versionedAsset = /^\/(style|app|admin)\.[a-f0-9]{12}\.(css|js)$/.test(path);
       return new Response(assets[path],{headers:{'Content-Type':type+'; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':versionedAsset ? 'public, max-age=31536000, immutable' : 'no-cache'}});
     }
     return new Response('Không tìm thấy trang.',{status:404});

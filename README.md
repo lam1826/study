@@ -1,5 +1,13 @@
 # Ôn Tập Việt Quiz
 
+## Học tiếp trên điện thoại và laptop
+
+Với cùng tài khoản, khi bài báo **Đã đồng bộ**, mục **Làm tiếp** mở lại câu và các lựa chọn đã lưu trên máy chủ. Khi mạng gián đoạn, đáp án và bản nháp mới được giữ trên thiết bị đang dùng. Nếu máy không cho trình duyệt lưu, trang sẽ yêu cầu giữ tab mở. Kết nối lại để mở trang sau khi đã đóng trình duyệt và để gửi phần còn chờ. Khi có hai phiên bản của cùng một ý hoặc bài tự luận, chọn bản muốn giữ.
+
+Câu nhiều ý được tính một câu gốc. Kết quả hiển thị riêng số ý đúng và điểm của câu. Nút **Đánh dấu cần kiểm tra** gắn ghi chú với câu hoặc ý cụ thể. Trong phần quản trị, có thể xem lại ghi chú, lịch sử sửa và bản xem trước của bộ câu sắp nhập.
+
+Trong **Cài đặt**, chủ trang tạo bản sao rồi chọn **Tải gói đầy đủ** để lưu dữ liệu cùng nội dung tệp lên thiết bị. **Nhập gói từ thiết bị** kiểm tra SHA-256 của danh mục và tệp, sau đó thêm một bản sao để chủ trang chủ động khôi phục. Khi khôi phục, hệ thống tạo điểm sao lưu trước và gộp bản ghi theo khóa.
+
 Website ôn tập cá nhân bằng tiếng Việt với ngân hàng câu hỏi, bài thi, tự luận và thư viện tài liệu. Bản hosted dùng Cloudflare Worker, D1 và R2 do ChatGPT Sites quản lý. Quyền quản trị được kiểm tra phía máy chủ bằng email đăng nhập ChatGPT của chủ website, đối chiếu với biến môi trường bí mật `QUIZ_OWNER_EMAIL`. Người học đăng nhập có dữ liệu bài làm riêng.
 
 ## Phát triển

@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+
+export async function checkStudyEdits(call,bank){
+  const essay=bank.find(q=>q.kind==='essay'),group=bank.find(q=>q.format==='trueFalseGroup');
+  const path='api/essay/'+essay.id,account='other';
+  const first=await call(path,'GET',undefined,account);
+  const a=await call(path,'POST',{account,baseRevision:first.updated_at,draft:' Bài trên điện thoại\n'},account);
+  const b=await call(path,'POST',{account,baseRevision:a.updated_at,draft:'Bài từ laptop'},account);
+  await call(path,'POST',{account,baseRevision:a.updated_at,draft:'Khác trên điện thoại'},account,409);
+  assert.equal((await call(path,'GET',undefined,account)).draft,'Bài từ laptop');
+  await call(path,'POST',{account:'u',baseRevision:b.updated_at,draft:'Chéo tài khoản'},account,403);
+  const repeat=await call(path,'POST',{account,baseRevision:a.updated_at,draft:'Bài từ laptop'},account);
+  assert.equal(repeat.updated_at,b.updated_at);
+  const save=await call(path,'POST',{account,baseRevision:b.updated_at,draft:' Giữ cả dấu cách và xuống dòng.\n'},account);
+  assert.ok(save.updated_at>b.updated_at);
+  assert.equal((await call(path,'GET',undefined,account)).draft,' Giữ cả dấu cách và xuống dòng.\n');
+  const flag={id:crypto.randomUUID(),question:group.id,part:1,note:'Đối chiếu ý thứ hai'};
+  await call('api/editorial','POST',flag,account);
+  await call('api/editorial','POST',flag,account);
+  await call('api/editorial','GET',undefined,account,403);
+  const open=(await call('api/editorial')).items.filter(r=>r.id===flag.id);
+  assert.equal(open.length,1);assert.equal(open[0].part_text,group.parts[1].text);
+  await call('api/editorial/'+flag.id,'PATCH',{resolution:'Đã đối chiếu'},account,403);
+  await call('api/editorial/'+flag.id,'PATCH',{resolution:'Đã đối chiếu'});
+  assert.ok((await call('api/editorial?status=closed')).items.some(r=>r.id===flag.id));
+  await call('api/editorial','POST',{...flag,id:crypto.randomUUID(),part:99},account,400);
+  const next={...group,prompt:'Câu thử xem trước '+crypto.randomUUID()};
+  const malformed={...next,parts:next.parts.map((part,i)=>i===1?{...part,text:''}:part)};
+  await call('api/bank/preview','POST',[next],account,403);
+  const preview=(await call('api/bank/preview','POST',[group,next,next,malformed])).rows;
+  assert.deepEqual(preview.map(r=>r.status),['duplicate','ready','duplicate','invalid']);
+  assert.match(preview[3].error,/Ý 2/);
+  assert.equal((await call('api/bank/preview','POST',[next])).rows[0].status,'ready');
+  assert.equal((await call('api/bank','POST',[next])).saved,1);
+  assert.equal((await call('api/bank/preview','POST',[next])).rows[0].status,'duplicate');
+  const editReason='Kiểm tra đáp án theo tài liệu';
+  const editing=await call('api/bank/item/'+group.id+'?edit=1');
+  await call('api/bank','POST',{...editing,explanation:'Bản sửa được đối chiếu',editReason});
+  await call('api/bank','POST',{...editing,explanation:'Bản cũ đến muộn'},'u',409);
+  const history=await call('api/question-edits/'+group.id);
+  assert.equal(history[0].reason,editReason);
+  const diff=await call('api/question-edits/'+group.id+'/'+history[0].id);
+  assert.equal(diff.before.explanation,editing.explanation);
+  assert.equal(diff.after.explanation,'Bản sửa được đối chiếu');
+  await call('api/question-edits/'+group.id,'GET',undefined,account,403);
+  console.log('PASS: durable essay revision/idempotence/conflict, account isolation, per-part editorial notes with explicit closure and edit history, import preview and duplicate detection.');
+}

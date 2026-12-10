@@ -2,10 +2,20 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#f4f7fc">
-  <meta name="description" content="Ôn tập trắc nghiệm, luyện tự luận và đọc tài liệu theo từng môn học.">
+  <meta name="description" content="Học từng chương qua tóm tắt và thẻ tự kiểm tra, ôn lại ý chưa nhớ, luyện trắc nghiệm và tự luận theo môn.">
   <title>Ôn Tập Việt Quiz</title>
+  <script>
+    // An attempt link names the private GET the app will need after startup.
+    // Read it while the server is still streaming the account's catalog.
+    (() => {
+      const match = /^#attempt\/([a-f0-9-]{36})$/i.exec(location.hash);
+      if (!match) return;
+      const path = 'attempt/' + match[1];
+      window.quizResume = {path, response:fetch('/api/' + path, {signal:AbortSignal.timeout(30000)}).catch(() => null)};
+    })();
+  </script>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -31,6 +41,7 @@
     <header class="topbar">
       <div class="row">
         <button class="icon mobile" id="menu" aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <button class="icon" type="button" id="desktop-menu" aria-label="Thu gọn thanh điều hướng" title="Thu gọn thanh điều hướng" aria-controls="sidebar" aria-expanded="true">☰</button>
         <span id="crumb">Tổng quan</span>
       </div>
       <div class="tools">

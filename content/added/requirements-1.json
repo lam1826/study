@@ -1,0 +1,805 @@
+[
+  {
+    "tier": "main",
+    "prompt": "Kỹ nghệ yêu cầu (Requirements Engineering) KHÔNG bao gồm hoạt động nào sau đây?",
+    "options": [
+      "Quản lý thay đổi yêu cầu (Requirement Change Management)",
+      "Đặc tả yêu cầu (Requirements Specification)",
+      "Thu thập yêu cầu (Elicitation)",
+      "Lập trình giao diện người dùng (UI Programming)"
+    ],
+    "correct": 3,
+    "explanation": "Lập trình giao diện thuộc giai đoạn hiện thực hóa sản phẩm. Thu thập, đặc tả và quản lý thay đổi đều làm việc trực tiếp với yêu cầu.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 1.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 1"
+  },
+  {
+    "tier": "main",
+    "prompt": "Phát biểu nào mô tả ĐÚNG NHẤT mối quan hệ giữa ba mức yêu cầu: Mức yêu cầu nghiệp vụ (Business), mức yêu cầu người dùng (User), và mức yêu cầu hệ thống (System)?",
+    "options": [
+      "Ba mức độc lập, không liên quan đến nhau",
+      "Mức Business chi tiết nhất, mức System khái quát nhất",
+      "Mức User bắt buộc, hai mức còn lại tùy chọn",
+      "Mức Business khái quát nhất, và yêu cầu được cụ thể hóa dần qua mức User đến mức System"
+    ],
+    "correct": 3,
+    "explanation": "Mục tiêu nghiệp vụ giải thích lý do đầu tư. Từ mục tiêu đó, nhóm xác định tác vụ người dùng cần thực hiện rồi đặc tả hành vi cụ thể của hệ thống.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 2.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 2"
+  },
+  {
+    "tier": "main",
+    "prompt": "Quy tắc 1:10:100 trong RE nói về điều gì?",
+    "options": [
+      "Số lượng yêu cầu tối đa cho dự án: nhỏ : vừa : lớn",
+      "Tỉ lệ chi phí sửa lỗi yêu cầu tăng dần qua các giai đoạn: phân tích : phát triển : triển khai",
+      "Tỉ lệ phân bổ thời gian cho ba pha: elicitation : analysis : specification",
+      "Tỉ lệ số lượng yêu cầu cần thu thập từ mỗi stakeholder tăng qua các giai đoạn: phân tích : thiết kế : lập trình"
+    ],
+    "correct": 1,
+    "explanation": "Quy tắc minh họa chi phí sửa cùng một sai sót khi phát hiện ở các giai đoạn khác nhau. Phát hiện càng muộn thì càng nhiều sản phẩm công việc phải sửa lại. Đây là tỉ lệ minh họa trong bài học.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 3.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 3"
+  },
+  {
+    "tier": "main",
+    "prompt": "Xét yêu cầu: \"Hệ thống phải phản hồi trong vòng dưới 2 giây với 5.000 người dùng đồng thời\". Cho biết yêu cầu này thuộc loại nào trong FURPS+?",
+    "options": [
+      "Usability",
+      "Reliability",
+      "Performance",
+      "Functionality"
+    ],
+    "correct": 2,
+    "explanation": "Thời gian phản hồi và số người dùng đồng thời là hai đại lượng dùng để đo hiệu năng dưới tải.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 4.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 4"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong mô hình Agile/Scrum, yêu cầu được quản lý chủ yếu dưới dạng ______?",
+    "options": [
+      "Fully-dressed Use Case",
+      "Software Requirements Specification (SRS)",
+      "User story trong Product Backlog",
+      "Business Requirements Document (BRD)"
+    ],
+    "correct": 2,
+    "explanation": "Nhóm có thể ghi nhu cầu của người dùng dưới dạng user story trong Product Backlog rồi làm rõ khi chuẩn bị thực hiện. Scrum không bắt buộc một mẫu viết duy nhất.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 5.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 5"
+  },
+  {
+    "tier": "main",
+    "prompt": "Yêu cầu phi chức năng (Non-functional Requirement) mô tả điều gì?",
+    "options": [
+      "Hệ thống do ai xây dựng, và khi nào xây dựng",
+      "Hệ thống tốn bao nhiêu tiền xây dựng",
+      "Hệ thống phải như thế nào",
+      "Hệ thống phải làm gì"
+    ],
+    "correct": 2,
+    "explanation": "Yêu cầu phi chức năng nêu thuộc tính chất lượng hoặc ràng buộc, chẳng hạn mức độ sẵn sàng hay thời gian phản hồi của hệ thống.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 6.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 6"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 7. Hãy điền đáp án Đúng, hoặc Sai cho mỗi phát biểu về Ba nguyên tắc cốt lõi của RE?",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "\"Làm đúng ngay từ đầu\" có nghĩa là cố gắng dự đoán mọi thứ trong tương lai.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Làm rõ và kiểm chứng yêu cầu sớm giúp giảm việc sửa lại. Yêu cầu vẫn có thể thay đổi khi xuất hiện thông tin mới."
+      },
+      {
+        "text": "Mỗi yêu cầu viết ra phải trả lời được câu hỏi: \"Làm thế nào để biết yêu cầu này đã được thực hiện đúng?\".",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Có cách xác nhận kết quả là điều kiện để kiểm thử hoặc nghiệm thu một yêu cầu."
+      },
+      {
+        "text": "Giao tiếp là trung tâm của RE – BA/RE là cầu nối giữa thế giới nghiệp vụ và kỹ thuật.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Người phân tích làm rõ mục tiêu của bên nghiệp vụ và chuyển chúng thành yêu cầu mà nhóm kỹ thuật hiểu được."
+      },
+      {
+        "text": "RE chỉ quan trọng trong mô hình Waterfall, không cần thiết trong Agile.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Trong Agile, nhóm tiếp tục khám phá và làm rõ yêu cầu khi sắp xếp backlog và chuẩn bị cho từng sprint."
+      }
+    ],
+    "explanation": "Ba nguyên tắc trong nhóm này liên quan đến làm rõ yêu cầu từ sớm, khả năng kiểm chứng và giao tiếp giữa các bên.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 7.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 7"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 8. Hãy kéo / thả để ghép \"Loại yêu cầu\" với \"Câu hỏi mà nó trả lời\"?",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Business Requirements",
+        "options": [
+          "Hệ thống sẽ xử lý tình huống này ra sao?",
+          "Hệ thống phải tốt đến mức nào?",
+          "Tại sao chúng ta xây dựng hệ thống này?",
+          "Người dùng cần làm gì với hệ thống?"
+        ],
+        "correct": 2,
+        "explanation": "Yêu cầu nghiệp vụ diễn tả mục tiêu hoặc giá trị khiến tổ chức quyết định đầu tư xây dựng hệ thống."
+      },
+      {
+        "text": "User Requirements",
+        "options": [
+          "Hệ thống sẽ xử lý tình huống này ra sao?",
+          "Hệ thống phải tốt đến mức nào?",
+          "Tại sao chúng ta xây dựng hệ thống này?",
+          "Người dùng cần làm gì với hệ thống?"
+        ],
+        "correct": 3,
+        "explanation": "Yêu cầu người dùng mô tả công việc hoặc mục tiêu mà một người cần hoàn thành nhờ hệ thống."
+      }
+    ],
+    "explanation": "Mục tiêu nghiệp vụ thể hiện lý do xây dựng hệ thống. Yêu cầu người dùng mô tả công việc mà người dùng muốn thực hiện.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 8.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 8"
+  },
+  {
+    "tier": "main",
+    "prompt": "Kỹ thuật Prompt Engineering mà \"Cung cấp 2–3 ví dụ về định dạng đầu ra mong muốn trong prompt\" được gọi là: ______?",
+    "options": [
+      "Few-shot prompting",
+      "Constraint-based prompting",
+      "Role-based prompting",
+      "Chain-of-thought prompting"
+    ],
+    "correct": 0,
+    "explanation": "Few-shot prompting dùng một số ví dụ mẫu để mô hình nhận biết khuôn dạng hoặc cách thực hiện nhiệm vụ.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 9.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 9"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 10. Các phát biểu sau đây đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "AI có thể hỗ trợ phân tích tự động phản hồi người dùng từ nhiều kênh (app reviews, support tickets, mạng xã hội, khảo sát) để trích xuất các nhu cầu ẩn (latent needs) mà người dùng không phát biểu trực tiếp.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Nhóm có thể dùng AI để gom các phản hồi cùng chủ đề, từ đó đặt giả thuyết về nhu cầu và kiểm chứng lại với người dùng."
+      },
+      {
+        "text": "AI không thể hỗ trợ phân tích tính khả thi và ước lượng độ phức tạp dựa trên dữ liệu lịch sử.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Dữ liệu từ các dự án trước có thể hỗ trợ ước lượng sơ bộ. Nhóm kỹ thuật vẫn cần xem xét các giả định và điều kiện của dự án hiện tại."
+      },
+      {
+        "text": "LLM có khả năng phân loại tự động yêu cầu theo FURPS+, phát hiện xung đột và trùng lặp giữa các yêu cầu, đề xuất phân rã yêu cầu từ mức NEED xuống FEAT và UC theo Tháp yêu cầu.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "LLM có thể gợi ý nhóm yêu cầu, chỉ ra các điểm có khả năng xung đột và đề xuất phân rã để người phân tích rà soát."
+      },
+      {
+        "text": "LLM không thể đóng vai trò \"người phỏng vấn ảo\", không thể đặt câu hỏi thăm dò để làm rõ yêu cầu mơ hồ. Chỉ con người mới có thể làm điều này.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Một mô hình hội thoại có thể đề xuất câu hỏi tiếp nối, chẳng hạn hỏi mức thời gian cụ thể khi người dùng nói hệ thống phải nhanh."
+      }
+    ],
+    "explanation": "AI có thể giúp tìm chủ đề trong phản hồi, phân loại và làm rõ yêu cầu. Người phân tích vẫn cần kiểm chứng các kết luận đó với dữ liệu và các bên liên quan.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 10.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 10"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 11. Các phát biểu sau đây đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "LLM có thể sinh bản nháp SRS từ danh sách UC, viết user story theo chuẩn INVEST, tự động tạo acceptance criteria, và kiểm tra tính nhất quán giữa các phần của tài liệu đặc tả.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Từ thông tin đầu vào, mô hình có thể soạn bản nháp đặc tả và tiêu chí nghiệm thu để nhóm dự án xem xét."
+      },
+      {
+        "text": "LLM có thể mô phỏng \"góc nhìn stakeholder\" để kiểm tra xem một tập yêu cầu có bỏ sót nhu cầu của nhóm người dùng nào không.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Mô phỏng các góc nhìn khác nhau giúp phát hiện điểm cần hỏi thêm trước khi xác nhận với bên liên quan thực tế."
+      },
+      {
+        "text": "AI không thay thế được việc ra quyết định và phán đoán nghiệp vụ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Việc lựa chọn giữa các mục tiêu xung đột đòi hỏi hiểu bối cảnh, thẩm quyền và trách nhiệm của người ra quyết định."
+      },
+      {
+        "text": "AI không thể hỗ trợ kiểm tra tự động các tiêu chuẩn chất lượng (SMART, INVEST), phát hiện yêu cầu mơ hồ hoặc không kiểm chứng được.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Đối chiếu câu chữ với một bộ tiêu chí giúp phát hiện điểm còn mơ hồ, chẳng hạn yêu cầu thiếu thước đo để nghiệm thu."
+      }
+    ],
+    "explanation": "Mô hình ngôn ngữ có thể soạn thảo và rà soát đặc tả. Người phụ trách nghiệp vụ chịu trách nhiệm xác nhận yêu cầu và quyết định những đánh đổi của dự án.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 11.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 11"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 12. Các phát biểu sau đây đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "AI có thể dự đoán tác động của thay đổi yêu cầu (impact analysis), tự động phân loại và ưu tiên change request, phát hiện requirement bị \"mồ côi\" trong pipeline CI/CD.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Liên kết giữa yêu cầu, mã nguồn và kiểm thử cung cấp dữ liệu để gợi ý phạm vi ảnh hưởng và phát hiện liên kết còn thiếu."
+      },
+      {
+        "text": "Jira chưa có tính năng nào tích hợp AI để sinh mô tả issue và gợi ý người được gán.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Theo đáp án của bài học, Jira có tích hợp AI hỗ trợ xử lý thông tin của issue. Phát biểu phủ nhận toàn bộ khả năng này nên được đánh dấu Sai."
+      },
+      {
+        "text": "Vai trò của người làm RE không biến mất – nó chuyển dịch: từ việc tự tay làm mọi thứ sang việc định hướng, kiểm chứng và ra quyết định dựa trên đầu ra do AI hỗ trợ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Khi dùng AI để tạo bản nháp, người làm yêu cầu vẫn xác định mục tiêu, kiểm chứng đầu ra và chịu trách nhiệm về quyết định nghiệp vụ."
+      },
+      {
+        "text": "AI áp dụng trong RE có thể hỗ trợ con người và tự động hóa một số tác vụ; người phụ trách vẫn cần kiểm chứng kết quả và chịu trách nhiệm về quyết định nghiệp vụ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Tự động phân loại hoặc tổng hợp dữ liệu có thể diễn ra trong quy trình do con người giám sát. Cần phân biệt tự động hóa tác vụ với thay thế toàn bộ vai trò BA/RE."
+      }
+    ],
+    "explanation": "Nhóm phát biểu xét việc dùng AI để tìm tác động của thay đổi, hỗ trợ quản lý công việc và kiểm tra các đề xuất trước khi ra quyết định.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 12.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 12"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 13. Các phát biểu sau đây đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "AI có thể hỗ trợ giao tiếp nhưng không tự thay thế trách nhiệm cam kết của BA/RE trong quan hệ với khách hàng.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Theo ngữ cảnh của bài học, lòng tin trong quan hệ khách hàng gắn với sự thấu hiểu, cam kết và trách nhiệm của những người tham gia."
+      },
+      {
+        "text": "Chỉ từ ngôn ngữ cơ thể trong một buổi phỏng vấn, AI có thể kết luận chắc chắn ý định của Stakeholder.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Mô hình đa phương thức có thể nhận diện một số tín hiệu cử chỉ hoặc nét mặt. Các tín hiệu đó chưa đủ để khẳng định chắc chắn suy nghĩ hay ý định của người tham gia."
+      },
+      {
+        "text": "Non-deterministic behavior nghĩa là cùng đầu vào LLM có thể cho đầu ra khác nhau.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Quá trình sinh văn bản có thể lấy mẫu từ nhiều khả năng tiếp theo, nên những lần chạy khác nhau có thể tạo ra kết quả khác nhau."
+      },
+      {
+        "text": "AI có thể thay thế hoàn toàn người BA chịu trách nhiệm lắng nghe, làm rõ yêu cầu và giải quyết bất đồng với một stakeholder đang tức giận.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Giải quyết bất đồng với bên liên quan cần người lắng nghe, nắm được bối cảnh và có trách nhiệm thực hiện cam kết sau cuộc gặp."
+      }
+    ],
+    "explanation": "Các ý đã được làm rõ về trách nhiệm của BA và độ chắc chắn khi diễn giải tín hiệu phi ngôn ngữ. Khả năng hỗ trợ giao tiếp hay nhận diện nét mặt không tự chứng minh AI hiểu đúng ý định của khách hàng. Thứ tự chấm là Đúng, Sai, Đúng, Sai.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 13.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 13"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 14. Các phát biểu sau đây đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "\"Hệ thống phải chạy nhanh\" là một yêu cầu được phát biểu tốt, rõ ràng, có thể nghiệm thu.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Từ “nhanh” thiếu ngưỡng đo và điều kiện tải. Cần nêu các đại lượng cụ thể trước khi nghiệm thu."
+      },
+      {
+        "text": "Mỗi yêu cầu nghiệp vụ thường được cụ thể hóa bởi một hoặc nhiều yêu cầu người dùng.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Một mục tiêu kinh doanh có thể cần nhiều tác vụ người dùng. Liên kết giữa các mức giúp truy vết tác vụ nào phục vụ mục tiêu đó."
+      },
+      {
+        "text": "Yêu cầu \"Giao diện phải thân thiện\" là một yêu cầu chức năng phát biểu tốt, không chứa từ ngữ gây mơ hồ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Sự thân thiện mô tả tính dễ sử dụng. Cần nêu tiêu chí quan sát hoặc đo lường để xác định khi nào giao diện đáp ứng yêu cầu."
+      },
+      {
+        "text": "Một yêu cầu phát biểu tốt cần đạt được các tiêu chí: cần thiết, rõ ràng, kiểm chứng được và khả thi.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Nhóm cần biết yêu cầu phục vụ mục tiêu nào, hiểu thống nhất nội dung, có cách kiểm chứng và có khả năng thực hiện."
+      }
+    ],
+    "explanation": "Yêu cầu cần rõ ràng, khả thi và có thể kiểm chứng. Người viết nên thay những từ chủ quan bằng tiêu chí có thể quan sát hoặc đo lường.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 14.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 14"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 15. Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau Prompt engineering là kỹ năng thiết kế câu lệnh đầu vào cho LLM để đạt được đầu ra mong muốn. Mô hình RICE bao gồm: R - Role, I - Instruction, C - (1), E - (2).",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "Content",
+          "Exercise",
+          "Context",
+          "Examples"
+        ],
+        "correct": 2,
+        "explanation": "Trong mô hình RICE của bài học, Context cung cấp bối cảnh để mô hình diễn giải chỉ dẫn phù hợp với tình huống."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "Content",
+          "Exercise",
+          "Context",
+          "Examples"
+        ],
+        "correct": 3,
+        "explanation": "Trong mô hình RICE của bài học, Examples cung cấp ví dụ để minh họa dạng kết quả cần tạo."
+      }
+    ],
+    "explanation": "Trong mô hình RICE của bài học, Context cung cấp bối cảnh và Examples cung cấp ví dụ cho đầu ra mong muốn.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 15.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 15"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai mảng chính của Kỹ nghệ yêu cầu là gì?",
+    "options": [
+      "Phân tích nghiệp vụ và Thiết kế hệ thống",
+      "Thu thập yêu cầu và Kiểm thử yêu cầu",
+      "Đặc tả yêu cầu và Lập trình",
+      "Phát triển yêu cầu và Quản lý yêu cầu"
+    ],
+    "correct": 3,
+    "explanation": "Phát triển yêu cầu bao gồm khám phá, phân tích, đặc tả và xác nhận. Quản lý yêu cầu theo dõi phiên bản, thay đổi và khả năng truy vết.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 16.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 16"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 17. Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau: Chi phí để sửa một lỗi yêu cầu tăng theo cấp số nhân khi nó được phát hiện càng muộn. Quy tắc ___(1)___ minh họa cho điều này, cụ thể ___(2)___.",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "5 (phân tích) : 10 (đặc tả) : 15 (tư liệu hóa)",
+          "5:10:15",
+          "1:10:100",
+          "1 (phân tích) : 10 (phát triển) : 100 (triển khai)"
+        ],
+        "correct": 2,
+        "explanation": "Tên quy tắc trong bài học dùng ba con số minh họa mức tăng tương đối của chi phí sửa lỗi yêu cầu khi phát hiện muộn."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "5 (phân tích) : 10 (đặc tả) : 15 (tư liệu hóa)",
+          "5:10:15",
+          "1:10:100",
+          "1 (phân tích) : 10 (phát triển) : 100 (triển khai)"
+        ],
+        "correct": 3,
+        "explanation": "Bài học gắn ba mức chi phí minh họa lần lượt với phân tích, phát triển và triển khai. Tỉ lệ thực tế phụ thuộc vào dự án."
+      }
+    ],
+    "explanation": "Quy tắc 1:10:100 minh họa mức tăng chi phí sửa lỗi từ phân tích đến phát triển và triển khai khi lỗi được phát hiện muộn.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 17.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 17"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 18. Hãy điền đáp án Đúng hoặc Sai cho mỗi phát biểu dưới đây?",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Trong DevOps, yêu cầu được kiểm chứng liên tục trong CI/CD pipeline.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Trong cách làm DevOps, các kiểm thử tự động trong pipeline có thể kiểm tra liên tục những tiêu chí nghiệm thu đã mã hóa."
+      },
+      {
+        "text": "Trong RUP, RE tập trung chủ yếu ở pha Construction.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Trong RUP, yêu cầu được khám phá ngay từ Inception và làm rõ đáng kể ở Elaboration, trước khi bước vào Construction."
+      },
+      {
+        "text": "Trong Agile, yêu cầu được khám phá tăng dần qua từng sprint.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Phản hồi sau các vòng lặp giúp nhóm bổ sung, điều chỉnh và làm rõ yêu cầu theo thời gian."
+      },
+      {
+        "text": "Trong Waterfall, toàn bộ RE được thực hiện ở giai đoạn đầu dự án.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Trong Waterfall, việc thu thập và đặc tả yêu cầu được tập trung sớm. Tuy nhiên RE còn gồm quản lý yêu cầu và kiểm soát thay đổi trong suốt vòng đời. Vì có từ “toàn bộ”, phát biểu này là Sai. Khóa Đúng trong Word đã được sửa. Đối chiếu IREB: https://re-magazine.ireb.org/articles/are-requirements-still-needed"
+      }
+    ],
+    "explanation": "Thời điểm xác định và kiểm chứng yêu cầu phụ thuộc mô hình phát triển. Các cách tiếp cận lặp cho phép điều chỉnh yêu cầu qua từng chu kỳ.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 18.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 18"
+  },
+  {
+    "tier": "main",
+    "prompt": "Mối quan hệ giữa AI và RE được mô tả là: ______?",
+    "options": [
+      "Không có mối quan hệ nào",
+      "Hai chiều: AI cho RE và RE cho AI systems",
+      "Một chiều: AI phục vụ RE",
+      "Một chiều: RE phục vụ AI"
+    ],
+    "correct": 1,
+    "explanation": "AI có thể hỗ trợ phân tích hoặc đặc tả yêu cầu. Ở chiều ngược lại, việc xây dựng hệ thống AI cũng đòi hỏi xác định mục tiêu, ràng buộc và tiêu chí chấp nhận.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 19.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 19"
+  },
+  {
+    "tier": "main",
+    "prompt": "Mô hình FURPS+ nhóm các yêu cầu phi chức năng thành bao nhiêu loại chính (không tính dấu \"+\")?",
+    "explanation": "Câu hỏi yêu cầu đếm các nhóm phi chức năng và bỏ phần “+”. Đáp án là bốn nhóm URPS: Usability, Reliability, Performance và Supportability. Functionality là nhóm chức năng. Bản Word tô “5 loại” và thiếu “4 loại”; trang đã bổ sung phương án đúng và sửa khóa chấm. Nguồn chuyên môn: phần FURPS+ trong Software Requirements Specification của TACHOnet, European Commission.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 20.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 20",
+    "options": [
+      "5 loại",
+      "6 loại",
+      "3 loại",
+      "7 loại",
+      "4 loại"
+    ],
+    "correct": 4
+  },
+  {
+    "tier": "main",
+    "prompt": "Phát biểu nào là SAI về vai trò của trí tuệ nhân tạo (AI) trong kỹ nghệ yêu cầu (RE)?",
+    "explanation": "AI có thể hỗ trợ phân tích phản hồi, tìm trùng lặp và soạn nháp. Việc xác nhận yêu cầu, xử lý mâu thuẫn và ra quyết định nghiệp vụ vẫn cần con người.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 21.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 21",
+    "options": [
+      "AI có thể phân tích sentiment từ phản hồi người dùng",
+      "AI có thể hỗ trợ phát hiện yêu cầu trùng lặp và xung đột",
+      "AI có thể thay thế hoàn toàn BA/RE trong mọi dự án lớn, kể cả các dự án cần độ bảo mật cao",
+      "AI có thể trợ sinh bản nháp SRS từ danh sách use case"
+    ],
+    "correct": 2
+  },
+  {
+    "tier": "main",
+    "prompt": "Theo báo cáo CHAOS năm 1994 của Standish Group, yếu tố nào dưới đây đứng đầu danh sách nguyên nhân dự án gặp khó khăn?",
+    "explanation": "Báo cáo CHAOS 1994 liệt kê yêu cầu không đầy đủ ở vị trí đầu trong nhóm Project Impaired Factors. Lời dẫn đã được giới hạn theo ấn bản này để tránh khẳng định thứ hạng giống nhau trong mọi năm. Báo cáo gốc: https://www.classes.cs.uchicago.edu/archive/2014/fall/51210-1/required.reading/Standish.Group.ChaosReport.pdf\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 22.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 22",
+    "options": [
+      "Lỗi lập trình",
+      "Phần cứng không đáp ứng",
+      "Yêu cầu không đầy đủ",
+      "Thiếu ngân sách"
+    ],
+    "correct": 2,
+    "id": "30159f4d-d119-561d-8b0f-2d4f6ae757c0"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 23. Kéo thả để ghép nối 2 mô hình SDLC với cách tổ chức hoạt động RE tương ứng.",
+    "explanation": "RUP và Agile/Scrum tổ chức hoạt động kỹ nghệ yêu cầu khác nhau theo các pha hoặc vòng lặp.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 23.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 23",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "RUP",
+        "options": [
+          "RE tập trung ở pha Elaboration, dùng Use Case làm trung tâm",
+          "RE khám phá dần các yêu cầu qua sprint, user story lưu trong backlog"
+        ],
+        "correct": 0,
+        "explanation": "Elaboration làm rõ các use case quan trọng và các rủi ro kiến trúc."
+      },
+      {
+        "text": "Agile/Scrum",
+        "options": [
+          "RE tập trung ở pha Elaboration, dùng Use Case làm trung tâm",
+          "RE khám phá dần các yêu cầu qua sprint, user story lưu trong backlog"
+        ],
+        "correct": 1,
+        "explanation": "Backlog tập hợp user story để nhóm làm rõ và triển khai dần qua các sprint."
+      }
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Xét yêu cầu: \"Hệ thống phải sử dụng cơ sở dữ liệu PostgreSQL\". Hãy cho biết yêu cầu này thuộc loại nào?",
+    "explanation": "Chỉ định PostgreSQL giới hạn công nghệ được phép sử dụng khi thiết kế. Yêu cầu này không mô tả hành vi mà người dùng thực hiện.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 24.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 24",
+    "options": [
+      "Yêu cầu nghiệp vụ (Business Requirement)",
+      "Yêu cầu về khả dụng (Usability Requirement)",
+      "Ràng buộc thiết kế (Design Constraint)",
+      "Yêu cầu chức năng"
+    ],
+    "correct": 2
+  },
+  {
+    "tier": "main",
+    "prompt": "Mô hình RICE trong Prompt Engineering bao gồm những thành phần nào?",
+    "explanation": "Trong mô hình dùng ở bài này, Role xác định vai trò, Instruction nêu việc cần làm, Context bổ sung bối cảnh và Examples minh họa đầu ra.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 25.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 25",
+    "options": [
+      "Request, Input, Control, Execute",
+      "Requirement, Implementation, Code, Environment",
+      "Role, Instruction, Context, Examples",
+      "Review, Inspect, Check, Evaluate"
+    ],
+    "correct": 2
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 26. Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau: \"Yêu cầu nghiệp vụ (Business Requirements) trả lời câu hỏi: ___(1)___ và thường được thể hiện trong tài liệu ___(2)___.\"",
+    "explanation": "Câu hỏi ghép mục đích của yêu cầu nghiệp vụ với loại tài liệu thường dùng để ghi lại yêu cầu này.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 26.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 26",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Ô (1)",
+        "options": [
+          "\"Tại sao chúng ta xây dựng hệ thống này?\"",
+          "BRD (Business Requirements Document)"
+        ],
+        "correct": 0,
+        "explanation": "Yêu cầu nghiệp vụ nói rõ mục tiêu hoặc lý do đầu tư xây dựng hệ thống."
+      },
+      {
+        "text": "Ô (2)",
+        "options": [
+          "\"Tại sao chúng ta xây dựng hệ thống này?\"",
+          "BRD (Business Requirements Document)"
+        ],
+        "correct": 1,
+        "explanation": "BRD là tài liệu ghi nhận nhu cầu và mục tiêu ở cấp nghiệp vụ."
+      }
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 27. Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau: \"Mô hình FURPS+ phân loại yêu cầu thành: F - Functionality, U - Usability, R - ___(1)___, P - Performance, S - Supportability, và dấu \"+\" bao gồm các ___(2)___.\"",
+    "explanation": "FURPS gồm Functionality là chức năng và bốn nhóm URPS là phi chức năng. Chữ R là Reliability, còn dấu cộng bao quát các ràng buộc bổ sung. Lời dẫn được sửa bằng cách bỏ cụm “phi chức năng” đang áp dụng sai cho toàn bộ FURPS. Nguồn chuyên môn IBM: https://public.dhe.ibm.com/software/it/pdf/TestingAndQuality.pdf\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 27.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 27",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Ô (1)",
+        "options": [
+          "Reliability",
+          "Ràng buộc bổ sung (Design constraints, Implementation requirements, Interface requirements, Physical requirements)"
+        ],
+        "correct": 0,
+        "explanation": "Reliability là độ tin cậy, chẳng hạn khả năng duy trì dịch vụ và phục hồi sau lỗi."
+      },
+      {
+        "text": "Ô (2)",
+        "options": [
+          "Reliability",
+          "Ràng buộc bổ sung (Design constraints, Implementation requirements, Interface requirements, Physical requirements)"
+        ],
+        "correct": 1,
+        "explanation": "Dấu cộng mở rộng mô hình để ghi nhận các ràng buộc về thiết kế, triển khai, giao diện và phần cứng."
+      }
+    ],
+    "id": "0a30157a-1a12-589d-95f3-106732d75e7e"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 28. Xác phát biểu sau đây đúng hay sai?",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Chi phí để sửa yêu cầu giảm dần theo số vòng lặp thời gian - Do đó, đầu tư vào RE là khoản đầu tư không hiệu quả nhất trong dự án phần mềm.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Chi phí sửa một sai sót yêu cầu thường tăng khi phát hiện muộn vì nhiều sản phẩm công việc đã phụ thuộc vào yêu cầu đó. Làm rõ yêu cầu sớm giúp hạn chế công việc phải làm lại."
+      },
+      {
+        "text": "Yêu cầu phần mềm được tổ chức thành ba mức (nghiệp vụ, người dùng, hệ thống) và hai loại chính (chức năng, phi chức năng - FURPS+). Mỗi yêu cầu cần đi kèm các thông tin về stakeholder, nguồn gốc, mức ưu tiên, phụ thuộc, tiêu chí chấp nhận và trạng thái.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Thông tin về nguồn, stakeholder, mức ưu tiên, phụ thuộc, tiêu chí chấp nhận và trạng thái hỗ trợ quản lý và truy vết yêu cầu ở các mức khác nhau. Lưu ý FURPS gồm Functionality là chức năng và bốn nhóm URPS là phi chức năng."
+      },
+      {
+        "text": "Kỹ nghệ yêu cầu là biên giới nền tảng của công nghệ phần mềm, bao gồm phát triển yêu cầu (khai thác, phân tích, đặc tả, thẩm định) và quản lý yêu cầu (theo dõi, kiểm soát thay đổi, traceability).",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Phát triển yêu cầu gồm khai thác, phân tích, đặc tả và thẩm định. Quản lý yêu cầu theo dõi các thay đổi cùng quan hệ truy vết trong suốt vòng đời dự án."
+      },
+      {
+        "text": "AI hỗ trợ tự động hóa việc management yêu cầu, prompt engineering trở thành kỹ năng RE mới với BA. Vai trò của người làm RE trong kỷ nguyên AI là tư duy phát triển, giao tiếp với con người, và làm chủ prompt engineering.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "AI có thể trợ giúp phân loại, tổng hợp và quản lý yêu cầu. Người làm RE cần giao tiếp với stakeholder, kiểm chứng đầu ra và ra quyết định nghiệp vụ dựa trên bối cảnh thực tế."
+      }
+    ],
+    "explanation": "Bốn phát biểu tổng hợp vai trò đầu tư cho RE, cách tổ chức và quản lý yêu cầu, hai mảng hoạt động chính cùng vai trò của AI. Hãy đánh giá từng ý theo nội dung và khóa đánh dấu trong bản đầy đủ.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 28.",
+    "sources": [
+      "lms-requirements-1-20261210"
+    ],
+    "from": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 28"
+  }
+]

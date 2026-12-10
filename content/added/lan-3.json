@@ -330,5 +330,383 @@
       "473c417f-ad2e-57d4-9a28-e424846a7bc1"
     ],
     "from": "Biên soạn nâng cao từ giáo trình Bài 3"
+  },
+  {
+    "tier": "main",
+    "prompt": "VLAN cố định (static VLAN) được cấu hình như thế nào?",
+    "options": [
+      "Theo địa chỉ IP",
+      "Theo port trên Switch",
+      "Tự động theo MAC Address",
+      "Theo giao thức mạng"
+    ],
+    "correct": 1,
+    "explanation": "Quản trị viên gán từng cổng access của switch vào một VLAN. Thiết bị cắm vào cổng đó dùng VLAN đã cấu hình trên cổng.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 1.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 1"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi cấu hình VLAN trên Switch Cisco, điều gì xảy ra nếu không có port nào được phân cho VLAN mới tạo?",
+    "options": [
+      "VLAN sẽ tự động được xóa",
+      "VLAN không thể được sử dụng",
+      "VLAN sẽ vẫn tồn tại nhưng không hoạt động",
+      "VLAN sẽ hoạt động nhưng không hiệu quả"
+    ],
+    "correct": 2,
+    "explanation": "VLAN mới vẫn được lưu trong cơ sở dữ liệu của switch. Khi chưa có cổng access thành viên, chưa có máy trạm nào tham gia VLAN qua các cổng đó. Lưu ý: VLAN vẫn có thể có trạng thái active và có lưu lượng qua trunk nếu trunk cho phép VLAN này.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 2.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 2"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi một gói dữ liệu muốn được di chuyển qua Switch, điều gì sẽ xảy ra?",
+    "options": [
+      "Gói sẽ bị từ chối",
+      "Gói chỉ được chuyển nếu Switch biết địa chỉ đích",
+      "Gói sẽ được chuyển đến tất cả các port",
+      "Gói sẽ bị xóa"
+    ],
+    "correct": 1,
+    "explanation": "Tra bảng MAC theo VLAN cho phép switch chọn đúng cổng ra khi đã biết địa chỉ MAC đích. Lưu ý: đề chấm đáp án thứ hai, nhưng từ “chỉ” chưa chính xác. Khi chưa biết MAC đích, switch thông thường vẫn chuyển bản sao qua các cổng đang chuyển tiếp trong cùng VLAN, trừ cổng nhận.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 3. Cisco, Unicast Flooding in Switched Campus Networks (Document ID 23563).",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 3"
+  },
+  {
+    "tier": "main",
+    "prompt": "Điều kiện nào cần thiết để một VLAN được sử dụng?",
+    "options": [
+      "VLAN phải có địa chỉ MAC",
+      "Phải có port được gán cho VLAN đó",
+      "VLAN phải nằm trong miền quảng bá",
+      "Các port không được gán cho VLAN đó"
+    ],
+    "correct": 1,
+    "explanation": "Trong tình huống nối một máy trạm vào VLAN qua cổng access, cổng nối máy trạm phải được gán vào VLAN. Địa chỉ IP hoặc MAC không thay cho việc gán cổng trong mô hình này.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 4.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 4"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hãy giải thích lợi ích của việc di chuyển vị trí máy trạm trong LAN dễ dàng nhờ VLAN?",
+    "options": [
+      "Giúp tăng tốc độ mạng",
+      "Cho phép quản trị viên không cần thay đổi cấu hình vật lý",
+      "Giảm thiểu chi phí",
+      "Tăng số lượng thiết bị kết nối"
+    ],
+    "correct": 1,
+    "explanation": "Nhóm làm việc được xác định bằng cấu hình VLAN. Khi chuyển bàn làm việc, quản trị viên có thể gán cổng ở vị trí mới vào VLAN phù hợp mà không phải tổ chức lại toàn bộ dây mạng.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 5.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 5"
+  },
+  {
+    "tier": "main",
+    "prompt": "Điều gì sẽ xảy ra nếu hai máy trạm trong hai VLAN khác nhau muốn giao tiếp với nhau?",
+    "options": [
+      "Giao tiếp trực tiếp mà không cần Router",
+      "Giao tiếp qua Router",
+      "Giao tiếp qua một Switch khác",
+      "Giao tiếp qua Bridge"
+    ],
+    "correct": 1,
+    "explanation": "Hai VLAN là hai miền lớp 2 riêng. Muốn chuyển gói IP giữa chúng cần định tuyến qua router hoặc qua chức năng định tuyến của switch lớp 3.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 6.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 6"
+  },
+  {
+    "tier": "main",
+    "prompt": "Thành viên của VLAN cố định được xác định như thế nào?",
+    "options": [
+      "Theo địa chỉ IP",
+      "Theo địa chỉ MAC",
+      "Theo port",
+      "Theo loại thiết bị"
+    ],
+    "correct": 2,
+    "explanation": "Trong VLAN tĩnh theo cổng, cấu hình của cổng xác định VLAN của thiết bị. Khi đổi máy cắm vào cùng cổng, VLAN access vẫn giữ nguyên.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 7.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 7"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tại sao VLAN End-to-End thường khó thực hiện trong môi trường tập trung tài nguyên mạng?",
+    "options": [
+      "Vì tất cả user đều phải trong cùng một VLAN",
+      "Vì user cần nhiều nguồn tài nguyên khác nhau không nằm trong cùng một VLAN",
+      "Vì các thiết bị không thể di chuyển trong mạng",
+      "Vì cấu hình VLAN quá phức tạp"
+    ],
+    "correct": 1,
+    "explanation": "Một VLAN trải rộng theo nhóm người dùng có lợi khi phần lớn tài nguyên của nhóm ở cùng VLAN. Nếu ứng dụng chủ yếu nằm ở các VLAN khác, nhiều luồng phải đi qua định tuyến dù máy trạm được cùng nhóm logic.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 8.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 8"
+  },
+  {
+    "tier": "main",
+    "prompt": "Mạng LAN có sử dụng VLAN cho phép quản lý mạng tốt hơn bằng cách nào?",
+    "options": [
+      "Tăng băng thông cho tất cả thiết bị",
+      "Giảm số lượng Switch cần thiết",
+      "Tổ chức mạng theo lôgic thay vì vật lý",
+      "Tăng tốc độ truyền dữ liệu"
+    ],
+    "correct": 2,
+    "explanation": "VLAN cho phép ghép các cổng vào cùng một nhóm logic dù chúng ở các vị trí khác nhau. Vì thế có thể phân nhóm mạng theo phòng ban hoặc chức năng.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 9.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 9"
+  },
+  {
+    "tier": "main",
+    "prompt": "Lợi ích của việc sử dụng VLAN cố định (static VLAN) là gì?",
+    "options": [
+      "Tăng cường bảo mật cho tất cả thiết bị",
+      "Quản lý sự di chuyển trong mạng dễ dàng hơn",
+      "Cải thiện hiệu suất mạng trong tất cả các VLAN",
+      "Giảm chi phí cấu hình mạng"
+    ],
+    "correct": 0,
+    "explanation": "Gán VLAN cố định theo cổng giúp quản trị viên chủ động phân đoạn lưu lượng. Lưu ý: đáp án trong đề nói về lợi ích bảo mật của việc phân đoạn. Hiệu quả còn phụ thuộc cấu hình cổng và chính sách kiểm soát lưu lượng giữa các VLAN.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 10.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 10"
+  },
+  {
+    "tier": "main",
+    "prompt": "Phương pháp nào được sử dụng để gán nhãn Frame trong VLAN?",
+    "options": [
+      "ISL và 802.1Q",
+      "VLAN ID và MAC Address",
+      "TCP và UDP",
+      "IP và Subnet"
+    ],
+    "correct": 0,
+    "explanation": "ISL và IEEE 802.1Q đều cho phép nhận biết VLAN của frame trên liên kết trunk. ISL đóng gói frame, còn 802.1Q chèn thẻ VLAN vào frame Ethernet.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 11.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 11"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong quá trình chuyển mạch, Switch sẽ làm gì với gói dữ liệu từ một port nằm trong VLAN?",
+    "options": [
+      "Chuyển tiếp đến tất cả các port",
+      "Tìm địa chỉ MAC đích trong bảng chuyển mạch tương ứng với VLAN",
+      "Gửi gói dữ liệu đến Router ngay lập tức",
+      "Ghi lại tất cả các gói dữ liệu"
+    ],
+    "correct": 1,
+    "explanation": "Switch tra bảng chuyển tiếp bằng VLAN và địa chỉ MAC đích. Cùng một địa chỉ MAC có thể được học trong các VLAN khác nhau, nên phải tra đúng VLAN của frame.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 12.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 12"
+  },
+  {
+    "tier": "main",
+    "prompt": "VLAN mặc định của Catalyst 29xx là VLAN nào?",
+    "options": [
+      "VLAN 2",
+      "VLAN 10",
+      "VLAN 1",
+      "VLAN 20"
+    ],
+    "correct": 2,
+    "explanation": "Trên Catalyst trong cấu hình mặc định nêu trong bài, các cổng access ban đầu thuộc VLAN 1. Quản trị viên có thể gán chúng sang VLAN khác.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 13.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 13"
+  },
+  {
+    "tier": "main",
+    "prompt": "Virtual LAN (VLAN) là gì?",
+    "options": [
+      "Một nhóm thiết bị mạng theo vị trí vật lý",
+      "Một nhóm thiết bị mạng không bị giới hạn theo vị trí vật lý",
+      "Một thiết bị mạng",
+      "Một giao thức truyền thông"
+    ],
+    "correct": 1,
+    "explanation": "VLAN gom thiết bị thành một miền quảng bá lớp 2 theo cấu hình logic. Các thiết bị cùng VLAN có thể nằm trên những switch khác nhau nếu liên kết giữa chúng mang VLAN đó.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 14.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 14"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tỉ lệ User trao đổi thông tin trong hệ thống VLAN End-to-End có cùng VLAN là?",
+    "options": [
+      "50/50",
+      "80/20",
+      "70/30",
+      "60/40"
+    ],
+    "correct": 1,
+    "explanation": "Quy tắc thiết kế 80/20 trong bài giả định khoảng 80% lưu lượng ở trong nhóm và 20% đi ra ngoài. Đây là giả định để minh họa end-to-end VLAN, không phải tỉ lệ do giao thức bắt buộc.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 15.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 15"
+  },
+  {
+    "tier": "main",
+    "prompt": "Mỗi VLAN tạo ra một miền quảng bá riêng biệt. Điều này có nghĩa là?",
+    "options": [
+      "Gói dữ liệu chỉ được chuyển mạch trong cùng một VLAN",
+      "Tất cả gói dữ liệu đều được chuyển mạch qua Router",
+      "Tất cả máy trạm đều có thể giao tiếp với nhau",
+      "VLAN không có khả năng mở rộng"
+    ],
+    "correct": 0,
+    "explanation": "Broadcast ở lớp 2 chỉ được phát trong phạm vi VLAN của frame. Lưu lượng IP có thể đi sang VLAN khác khi có thiết bị lớp 3 định tuyến.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 16.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 16"
+  },
+  {
+    "tier": "main",
+    "prompt": "VLAN động xác đinh thành viên dựa trên điều gì?",
+    "options": [
+      "Địa chỉ IP",
+      "Địa chỉ MAC",
+      "Vị trí vật lý",
+      "Tên thiết bị"
+    ],
+    "correct": 1,
+    "explanation": "Trong kiểu VLAN động theo địa chỉ MAC được nêu trong bài, hệ thống đối chiếu MAC của thiết bị với chính sách thành viên để chọn VLAN thích hợp.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 17.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 17"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi một thiết bị kết nối vào một port của Switch, nó sẽ thuộc VLAN nào?",
+    "options": [
+      "VLAN quản lý",
+      "VLAN ngẫu nhiên",
+      "VLAN theo port",
+      "VLAN theo giao thức"
+    ],
+    "correct": 2,
+    "explanation": "Với cổng access gán VLAN tĩnh, frame không gắn thẻ từ thiết bị đầu cuối được đưa vào access VLAN của cổng. Vì vậy kết quả phụ thuộc cổng mà thiết bị cắm vào.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 18.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 18"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hãy giải thích lý do tại sao mỗi Switch trong hệ thống VLAN End-to-End phải gán nhãn Frame?",
+    "options": [
+      "Để tối ưu hóa việc chuyển mạch giữa các Switch",
+      "Quản lý sự di chuyển trong mạng dễ dàng hơn",
+      "Cải thiện hiệu suất mạng trong tất cả các VLAN",
+      "Giảm chi phí cấu hình mạng"
+    ],
+    "correct": 0,
+    "explanation": "Trên liên kết trunk mang nhiều VLAN, thông tin VLAN giúp switch nhận biết frame thuộc miền lớp 2 nào để chuyển tiếp đúng phạm vi. Lưu ý: cổng access nối máy trạm thường gửi frame không gắn thẻ.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 19.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 19"
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi cấu hình VLAN, mỗi port trên Switch sẽ giữ nguyên cấu hình thuộc VLAN cho đến khi?",
+    "options": [
+      "Có người sử dụng",
+      "Có lệnh thay đổi",
+      "Có gói quảng bá",
+      "Địa chỉ IP thay đổi"
+    ],
+    "correct": 1,
+    "explanation": "Thành viên VLAN tĩnh là một phần cấu hình cổng. Việc nhận gói tin, nhận broadcast hoặc thay đổi địa chỉ IP máy trạm không tự đổi cấu hình này.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 20.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 20"
+  },
+  {
+    "tier": "main",
+    "prompt": "Để tạo Database cho VLAN, cần sử dụng nào sau đây?",
+    "options": [
+      "Switch(vlan)#vlan database",
+      "Switch#vlan database",
+      "Switch(config)#vlan database",
+      "Switch#vlan interface"
+    ],
+    "correct": 1,
+    "explanation": "Trong cú pháp Cisco IOS đời cũ được hỏi, lệnh vlan database được nhập ở chế độ privileged EXEC, nhận ra ở dấu nhắc Switch#. Trên các nền tảng khác, cú pháp quản trị VLAN có thể khác.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 21.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 21"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tỷ lệ lưu lượng trong VLAN theo địa lý thường là?",
+    "options": [
+      "80/20",
+      "50/50",
+      "20/80",
+      "30/70"
+    ],
+    "correct": 2,
+    "explanation": "Trong mô hình VLAN theo địa lý của bài học, tỉ lệ 20/80 tương ứng với giả định khoảng 20% lưu lượng nội bộ và 80% đi ra ngoài nhóm, chẳng hạn tới máy chủ tập trung.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 22.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 22"
+  },
+  {
+    "tier": "main",
+    "prompt": "Cách quản lý VLAN theo Port đơn giản hơn vì sử dụng?",
+    "options": [
+      "Theo địa chỉ IP",
+      "Theo giao thức",
+      "Theo địa chỉ MAC",
+      "Theo loại Switch"
+    ],
+    "correct": 2,
+    "explanation": "Đề đánh dấu phương án “Theo địa chỉ MAC”. Lưu ý: với VLAN tĩnh theo cổng, VLAN được xác định bằng cấu hình của chính cổng đó. Gán thành viên theo MAC là một cơ chế khác. Các phương án của câu này thiếu đáp án “Theo cổng”.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 23.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 23"
+  },
+  {
+    "tier": "main",
+    "prompt": "Để “gửi dữ liệu” giữa các VLAN khác nhau, cần phải có thiết bị nào?",
+    "options": [
+      "Switch",
+      "Hub",
+      "Router",
+      "Bridge"
+    ],
+    "correct": 2,
+    "explanation": "Chuyển tiếp lớp 2 chỉ hoạt động bên trong từng VLAN. Router có thể chuyển gói IP giữa các mạng của hai VLAN khi các giao diện và tuyến được cấu hình phù hợp.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 24.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 24"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tại sao VLAN lại giúp cải thiện bảo mật mạng?",
+    "options": [
+      "Vì VLAN giới hạn giao tiếp giữa các thiết bị không cùng VLAN",
+      "Vì VLAN cho phép tất cả thiết bị giao tiếp với nhau",
+      "Vì VLAN không cần cấu hình",
+      "Vì sử dụng Router cho tất cả các giao thức"
+    ],
+    "correct": 0,
+    "explanation": "Phân đoạn VLAN giới hạn miền lớp 2 và lưu lượng quảng bá. Khi các VLAN được nối bằng định tuyến, chính sách trên thiết bị lớp 3 quyết định lưu lượng nào được phép đi qua.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 25.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 25"
+  },
+  {
+    "tier": "main",
+    "prompt": "VLAN nào là VLAN quản lý mặc định trên Switch?",
+    "options": [
+      "VLAN 10",
+      "VLAN 100",
+      "VLAN 1",
+      "VLAN 1000"
+    ],
+    "correct": 2,
+    "explanation": "Trong cấu hình mặc định được đề cập, VLAN 1 là VLAN quản lý mặc định. Có thể cấu hình một VLAN quản lý riêng cho thiết bị.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 26.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 26"
+  },
+  {
+    "tier": "main",
+    "prompt": "Giao thức nào giúp chuyển mạch (Switch) thu thập thông tin các thiết bị láng giềng?",
+    "options": [
+      "Spanning Tree Protocol (STP)",
+      "Cisco Discovery Protocol (CDP)",
+      "Link Aggregation Control Protocol (LACP)",
+      "Network Time Protocol (NTP)"
+    ],
+    "correct": 1,
+    "explanation": "Cisco Discovery Protocol trao đổi thông tin nhận dạng trên liên kết cục bộ với thiết bị láng giềng hỗ trợ CDP. Những giao thức khác trong đáp án phục vụ cây chống lặp, gộp liên kết hoặc đồng bộ thời gian.\n\nNguồn đối chiếu: Mạng-lan-bài-3.docx, câu 27.",
+    "sources": [],
+    "from": "Mạng-lan-bài-3.docx, câu 27"
   }
 ]

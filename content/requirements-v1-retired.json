@@ -1,0 +1,206 @@
+[
+  {
+    "id": "0005af6a-aed1-58ea-8e35-8ce04d5ab68e",
+    "normalized": "\"làm đúng ngay từ đầu\" có nghĩa là cố gắng dự đoán mọi thứ trong tương lai.",
+    "groupId": "4e38fc2e-1ebb-56e7-9b60-b5a2ba541b16",
+    "partIndex": 0
+  },
+  {
+    "id": "66bbe36d-a65e-5840-90bb-10554bd691ad",
+    "normalized": "mỗi yêu cầu viết ra phải trả lời được câu hỏi: \"làm thế nào để biết yêu cầu này đã được thực hiện đúng?\".",
+    "groupId": "4e38fc2e-1ebb-56e7-9b60-b5a2ba541b16",
+    "partIndex": 1
+  },
+  {
+    "id": "fe6e71c5-b995-592e-969b-acc009cbca68",
+    "normalized": "giao tiếp là trung tâm của re – ba/re là cầu nối giữa thế giới nghiệp vụ và kỹ thuật.",
+    "groupId": "4e38fc2e-1ebb-56e7-9b60-b5a2ba541b16",
+    "partIndex": 2
+  },
+  {
+    "id": "6fb21776-40a4-5f1c-9ab1-4cdc5d3b34a6",
+    "normalized": "re chỉ quan trọng trong mô hình waterfall, không cần thiết trong agile.",
+    "groupId": "4e38fc2e-1ebb-56e7-9b60-b5a2ba541b16",
+    "partIndex": 3
+  },
+  {
+    "id": "28d29594-be84-5bc5-9426-23f076797b99",
+    "normalized": "chọn câu hỏi tương ứng với business requirements (yêu cầu nghiệp vụ).",
+    "groupId": "95a672f1-89d4-5c26-b10c-2c3ee7d37849",
+    "partIndex": 0
+  },
+  {
+    "id": "22df91f7-9d28-5fa7-b116-2cbe967a4bb8",
+    "normalized": "chọn câu hỏi tương ứng với user requirements (yêu cầu người dùng).",
+    "groupId": "95a672f1-89d4-5c26-b10c-2c3ee7d37849",
+    "partIndex": 1
+  },
+  {
+    "id": "da73d354-e544-581f-8310-73ff123940e0",
+    "normalized": "ai có thể hỗ trợ phân tích tự động phản hồi người dùng từ nhiều kênh (app reviews, support tickets, mạng xã hội, khảo sát) để trích xuất các nhu cầu ẩn (latent needs) mà người dùng không phát biểu trực tiếp.",
+    "groupId": "edacdad0-9704-5cb0-930d-14283ebaeef1",
+    "partIndex": 0
+  },
+  {
+    "id": "d034f72b-3a2e-5ed7-9282-c8462e814788",
+    "normalized": "ai không thể hỗ trợ phân tích tính khả thi và ước lượng độ phức tạp dựa trên dữ liệu lịch sử.",
+    "groupId": "edacdad0-9704-5cb0-930d-14283ebaeef1",
+    "partIndex": 1
+  },
+  {
+    "id": "0daa3f24-1cf4-59bf-9162-1b96d8ebc3a0",
+    "normalized": "llm có khả năng phân loại tự động yêu cầu theo furps+, phát hiện xung đột và trùng lặp giữa các yêu cầu, đề xuất phân rã yêu cầu từ mức need xuống feat và uc theo tháp yêu cầu.",
+    "groupId": "edacdad0-9704-5cb0-930d-14283ebaeef1",
+    "partIndex": 2
+  },
+  {
+    "id": "344b9fbb-cb38-57dc-947d-463c052cebac",
+    "normalized": "llm không thể đóng vai trò \"người phỏng vấn ảo\", không thể đặt câu hỏi thăm dò để làm rõ yêu cầu mơ hồ. chỉ con người mới có thể làm điều này.",
+    "groupId": "edacdad0-9704-5cb0-930d-14283ebaeef1",
+    "partIndex": 3
+  },
+  {
+    "id": "69f97630-124a-528f-a96c-19f9e56d2369",
+    "normalized": "llm có thể sinh bản nháp srs từ danh sách uc, viết user story theo chuẩn invest, tự động tạo acceptance criteria, và kiểm tra tính nhất quán giữa các phần của tài liệu đặc tả.",
+    "groupId": "f5a046f9-9e6d-592d-8ca4-2fd858788450",
+    "partIndex": 0
+  },
+  {
+    "id": "c392f2a5-51d1-595e-89a6-30469c2a438b",
+    "normalized": "llm có thể mô phỏng \"góc nhìn stakeholder\" để kiểm tra xem một tập yêu cầu có bỏ sót nhu cầu của nhóm người dùng nào không.",
+    "groupId": "f5a046f9-9e6d-592d-8ca4-2fd858788450",
+    "partIndex": 1
+  },
+  {
+    "id": "b721f229-5b9a-5cb6-9a6c-391fdcef40a8",
+    "normalized": "ai không thay thế được việc ra quyết định và phán đoán nghiệp vụ.",
+    "groupId": "f5a046f9-9e6d-592d-8ca4-2fd858788450",
+    "partIndex": 2
+  },
+  {
+    "id": "ededd948-77cd-54fb-83fe-d9e294998af3",
+    "normalized": "ai không thể hỗ trợ kiểm tra tự động các tiêu chuẩn chất lượng (smart, invest), phát hiện yêu cầu mơ hồ hoặc không kiểm chứng được.",
+    "groupId": "f5a046f9-9e6d-592d-8ca4-2fd858788450",
+    "partIndex": 3
+  },
+  {
+    "id": "b3d85601-1730-5cc5-9e9f-19a45869c92f",
+    "normalized": "ai có thể dự đoán tác động của thay đổi yêu cầu (impact analysis), tự động phân loại và ưu tiên change request, phát hiện requirement bị \"mồ côi\" trong pipeline ci/cd.",
+    "groupId": "2d978314-1d8c-579a-8ea1-6856aa8e12f5",
+    "partIndex": 0
+  },
+  {
+    "id": "6e00ac5b-8479-5504-a00f-e1055abbcbba",
+    "normalized": "jira chưa có tính năng nào tích hợp ai để sinh mô tả issue và gợi ý người được gán.",
+    "groupId": "2d978314-1d8c-579a-8ea1-6856aa8e12f5",
+    "partIndex": 1
+  },
+  {
+    "id": "ca5fdfd0-dac1-5590-8753-c6001dde5c36",
+    "normalized": "vai trò của người làm re không biến mất – nó chuyển dịch: từ việc tự tay làm mọi thứ sang việc định hướng, kiểm chứng và ra quyết định dựa trên đầu ra do ai hỗ trợ.",
+    "groupId": "2d978314-1d8c-579a-8ea1-6856aa8e12f5",
+    "partIndex": 2
+  },
+  {
+    "id": "6c67589c-2866-50c5-bdbb-cee66449351a",
+    "normalized": "ai áp dụng trong re hiện nay là công cụ hỗ trợ (augmentation), không phải thay thế (automation).",
+    "groupId": "2d978314-1d8c-579a-8ea1-6856aa8e12f5",
+    "partIndex": 3
+  },
+  {
+    "id": "3b1d3a9f-29d1-59db-af28-efc7598c2311",
+    "normalized": "ai không thể xây dựng lòng tin với khách hàng.",
+    "groupId": "5e170805-5f0f-5d58-aea3-cf88a92763f4",
+    "partIndex": 0
+  },
+  {
+    "id": "d3e3cb59-d3ba-50d0-b32a-b1f4e303fe2b",
+    "normalized": "ai có thể \"đọc vị\" ngôn ngữ cơ thể của stakeholder trong một buổi phỏng vấn.",
+    "groupId": "5e170805-5f0f-5d58-aea3-cf88a92763f4",
+    "partIndex": 1
+  },
+  {
+    "id": "10810790-fc6f-5a94-a340-b59d84864453",
+    "normalized": "non-deterministic behavior nghĩa là cùng đầu vào llm có thể cho đầu ra khác nhau.",
+    "groupId": "5e170805-5f0f-5d58-aea3-cf88a92763f4",
+    "partIndex": 2
+  },
+  {
+    "id": "4c0eec6a-1a71-51e4-9ba5-f99400a2fca8",
+    "normalized": "ai có thể thay thế con người bằng việc ngồi với một stakeholder đang tức giận, lắng nghe và xoa dịu họ.",
+    "groupId": "5e170805-5f0f-5d58-aea3-cf88a92763f4",
+    "partIndex": 3
+  },
+  {
+    "id": "633a9dd8-edc1-552a-b129-0430d1e7a6f7",
+    "normalized": "\"hệ thống phải chạy nhanh\" là một yêu cầu được phát biểu tốt, rõ ràng, có thể nghiệm thu.",
+    "groupId": "57593917-4eff-5119-b6ef-ed0aab172d89",
+    "partIndex": 0
+  },
+  {
+    "id": "8e109244-57d0-541e-b119-7d5ee4425550",
+    "normalized": "mỗi yêu cầu nghiệp vụ thường được cụ thể hóa bởi một hoặc nhiều yêu cầu người dùng.",
+    "groupId": "57593917-4eff-5119-b6ef-ed0aab172d89",
+    "partIndex": 1
+  },
+  {
+    "id": "20cf5513-fee4-58dd-961a-1dd4801ab2ca",
+    "normalized": "yêu cầu \"giao diện phải thân thiện\" là một yêu cầu chức năng phát biểu tốt, không chứa từ ngữ gây mơ hồ.",
+    "groupId": "57593917-4eff-5119-b6ef-ed0aab172d89",
+    "partIndex": 2
+  },
+  {
+    "id": "8dbf8634-e76a-58aa-beab-1b16b0e14802",
+    "normalized": "một yêu cầu phát biểu tốt cần đạt được các tiêu chí: cần thiết, rõ ràng, kiểm chứng được và khả thi.",
+    "groupId": "57593917-4eff-5119-b6ef-ed0aab172d89",
+    "partIndex": 3
+  },
+  {
+    "id": "980b5b87-4663-5201-a2bf-dd8a7ace893c",
+    "normalized": "trong rice (role, instruction, c, e), chữ c đại diện cho thành phần nào?",
+    "groupId": "55e5c555-cd5c-5d2e-950b-b6b666476b3f",
+    "partIndex": 0
+  },
+  {
+    "id": "b9b68698-a995-557b-992f-7902f5a8e064",
+    "normalized": "trong rice (role, instruction, c, e), chữ e đại diện cho thành phần nào?",
+    "groupId": "55e5c555-cd5c-5d2e-950b-b6b666476b3f",
+    "partIndex": 1
+  },
+  {
+    "id": "f34265db-ff63-5677-b1c8-ee2ff219a72a",
+    "normalized": "quy tắc nào minh họa việc sửa một lỗi yêu cầu tốn kém hơn khi phát hiện muộn?",
+    "groupId": "d8ddfb9b-0b93-556a-a830-38c3c40e8ec6",
+    "partIndex": 0
+  },
+  {
+    "id": "cf1d7aa8-21f7-52b8-8835-dfada438e942",
+    "normalized": "theo quy tắc chi phí sửa lỗi yêu cầu trong bài học, các mức chi phí minh họa tương ứng với những giai đoạn nào?",
+    "groupId": "d8ddfb9b-0b93-556a-a830-38c3c40e8ec6",
+    "partIndex": 1
+  },
+  {
+    "id": "dec0b3ac-3be2-5cba-ba96-92fe2a4d10aa",
+    "normalized": "trong devops, yêu cầu được kiểm chứng liên tục trong ci/cd pipeline.",
+    "groupId": "0586f176-419a-55fc-a4b7-0fd64e4714df",
+    "partIndex": 0
+  },
+  {
+    "id": "4a3a4db3-4366-5313-9be2-245334045b2d",
+    "normalized": "trong rup, re tập trung chủ yếu ở pha construction.",
+    "groupId": "0586f176-419a-55fc-a4b7-0fd64e4714df",
+    "partIndex": 1
+  },
+  {
+    "id": "bffffb90-f712-5bc5-a23e-efeb7390635c",
+    "normalized": "trong agile, yêu cầu được khám phá tăng dần qua từng sprint.",
+    "groupId": "0586f176-419a-55fc-a4b7-0fd64e4714df",
+    "partIndex": 2
+  },
+  {
+    "id": "5a89ef77-07fd-5767-8f42-aa03e9fbf4a7",
+    "normalized": "trong waterfall, toàn bộ re được thực hiện ở giai đoạn đầu dự án.",
+    "groupId": "0586f176-419a-55fc-a4b7-0fd64e4714df",
+    "partIndex": 3
+  }
+]

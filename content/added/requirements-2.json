@@ -1,0 +1,531 @@
+[
+  {
+    "tier": "main",
+    "prompt": "Câu 1. Các phát biểu sau đúng hay sai về Tháp yêu cầu? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Backward traceability giúp ngăn chặn gold plating — tự thêm tính năng không được yêu cầu vào hệ thống.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Truy vết ngược nối một tính năng hoặc hạng mục triển khai với nhu cầu đã thống nhất. Khi không tìm thấy nhu cầu tương ứng, nhóm có thể phát hiện phần được tự ý thêm vào."
+      },
+      {
+        "text": "Tầng NEED trả lời câu hỏi “Tại sao chúng ta cần hệ thống này?”",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "NEED ghi nhận nhu cầu hoặc mục tiêu nghiệp vụ, giúp trả lời vì sao tổ chức cần hệ thống và vấn đề cần giải quyết."
+      },
+      {
+        "text": "Tầng FEAT mô tả cách thức / giải pháp hệ thống thực hiện tính năng.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "FEAT mô tả khả năng hoặc tính năng sản phẩm cần có để đáp ứng NEED. Cách hiện thực khả năng đó thuộc phần thiết kế và triển khai."
+      },
+      {
+        "text": "Traceability cho phép truy vết yêu cầu hai chiều: forward và backward",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Nhóm có thể đi từ nhu cầu đến sản phẩm thực hiện nhu cầu đó hoặc lần ngược từ sản phẩm về nhu cầu ban đầu."
+      }
+    ],
+    "explanation": "NEED mô tả lý do và nhu cầu nghiệp vụ; FEAT cụ thể hóa khả năng sản phẩm cần có. Truy vết hai chiều giúp kiểm tra nhu cầu được đáp ứng và phát hiện phần triển khai không có nhu cầu tương ứng. Bản Word cập nhật xác định hai ý giữa lần lượt là Đúng và Sai.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 1.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 1"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 2. Các phát biểu sau đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "LLM ngày nay có đầy đủ các kiến thức miền cụ thể, nó thông minh đến mức bạn không cần phải cung cấp kiến thức miền cho nó, LLM vẫn có thể suy luận ra kiến thức miền cụ thể chính xác nhất mà bạn không cần kiểm chứng, hay xác thực.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Những thông tin như quy chế nội bộ cần được cung cấp và xác minh với người nắm nghiệp vụ."
+      },
+      {
+        "text": "LLM có xu hướng đưa ra câu trả lời “an toàn” và “hợp lý” — nó hiếm khi thách thức các giả định của bạn. Do đó, khi thu thập, phân tích yêu cầu đừng chỉ hỏi “Tôi có bỏ sót gì không?” — hãy yêu cầu LLM đóng vai trò phản biện: “Hãy đóng vai một stakeholder khó tính và chỉ trích danh sách NEED này.”",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Một số mô hình có thể thiên về đồng thuận, tùy cấu hình và ngữ cảnh. Yêu cầu phản biện là cách tìm thêm giả định để BA kiểm chứng; đây không phải tính chất giống nhau của mọi LLM."
+      },
+      {
+        "text": "LLM không bao giờ “bịa” ra các yêu cầu trong ngữ cảnh của bạn. Do đó, bạn yên tâm không cần phải kiểm chứng các đề xuất từ LLM với stakeholder thật.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Mô hình có thể đưa ra gợi ý nghe hợp lý nhưng thiếu căn cứ. Nhóm cần xác nhận chúng với các bên liên quan."
+      },
+      {
+        "text": "Kiến thức về hệ thống quản lý đào tạo nói chung chưa bảo đảm LLM biết đúng quy chế riêng đang có hiệu lực ở một trường. Những NEED liên quan đến quy định đặc thù phải được xác minh với stakeholder hoặc tài liệu có thẩm quyền.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Quy chế của từng trường là tri thức miền cụ thể. Người có thẩm quyền và tài liệu của trường là nguồn để đối chiếu."
+      }
+    ],
+    "explanation": "Nhóm phát biểu xét khả năng hỗ trợ của LLM và việc xác minh kết quả bằng kiến thức miền của stakeholder.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 2.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 2"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 3. Kéo/Thả thông tin thích hợp vào các chỗ trống. Kết hợp Sentiment Analysis với phân tích chủ đề từ bình luận có thể gợi ý ____(1)____ của người dùng. Khi sử dụng công cụ chủ yếu được huấn luyện trên tiếng Anh và chưa được điều chỉnh phù hợp cho tiếng Việt, việc phân tích tiếng Việt có nguy cơ gặp _____(2)____; các sắc thái như mỉa mai cần được kiểm tra thêm.",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "điểm đau (pain points)",
+          "độ chính xác thấp hơn"
+        ],
+        "correct": 0,
+        "explanation": "Các bình luận tiêu cực lặp lại có thể cho thấy những điểm gây khó chịu cho người dùng."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "điểm đau (pain points)",
+          "độ chính xác thấp hơn"
+        ],
+        "correct": 1,
+        "explanation": "Ví dụ trong bài nhấn mạnh hạn chế của công cụ chủ yếu học từ tiếng Anh khi phải nhận diện sắc thái tiếng Việt."
+      }
+    ],
+    "explanation": "Phân tích cảm xúc kết hợp nội dung bình luận có thể gợi ý điểm đau. Độ chính xác phụ thuộc mô hình, ngôn ngữ và dữ liệu đánh giá. Lời dẫn mới nêu điều kiện của công cụ thay cho khẳng định chung về mọi công cụ tiếng Việt.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 3.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 3",
+    "id": "23a735e6-3b65-55e6-9359-d3703efffbac"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 4. Một nhóm phát triển ứng dụng đặt đồ ăn sử dụng NLP để phân tích 10.000 đánh giá trên Google Play Store. Họ phát hiện ra rằng, ngoài các phàn nàn về “app chạy chậm” (đã biết), còn có một cụm ý kiến lớn về việc “không biết shipper đang ở đâu” và “ước gì có bản đồ theo dõi đơn hàng như Grab”. Tính năng theo dõi đơn hàng theo thời gian thực — vốn không nằm trong kế hoạch ban đầu, nhưng sau đó đã được thêm vào backlog và trở thành một trong những tính năng được yêu thích nhất của phiên bản tiếp theo. Hãy cho biết các phát biểu sau đúng hay sai? (nhập đáp án Đúng hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "“Thời gian xử lý và trả về kết quả khi người dùng 'Thanh toán' không vượt quá 1.5 giây trong điều kiện vận hành bình thường.” - là một NEED được khám phá thủ công từ phỏng vấn, không phải từ việc phân tích dữ liệu.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Tình huống chỉ cung cấp dữ liệu đánh giá ứng dụng. Không có bằng chứng về một cuộc phỏng vấn hay ngưỡng phản hồi 1,5 giây."
+      },
+      {
+        "text": "“Theo dõi đơn hàng theo thời gian thực“ - là một NEED được khám phá từ dữ liệu, không phải từ phỏng vấn.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Theo mô hình của bài, NEED mô tả vấn đề hoặc kết quả stakeholder cần, như biết đơn đang ở đâu và giảm bất an khi chờ. “Theo dõi đơn hàng theo thời gian thực” là khả năng cụ thể của sản phẩm, tức FEAT. Việc phát hiện từ dữ liệu không biến FEAT thành NEED. Khóa Đúng trong Word đã được sửa."
+      }
+    ],
+    "explanation": "Phân biệt nguồn phát hiện với cấp độ yêu cầu. Cả NEED và FEAT đều có thể được gợi ý từ bình luận, nhưng nhu cầu và tính năng có ý nghĩa khác nhau. Hai ý trong câu này đều Sai. Ví dụ của chính Bài 2 ở Câu 1 và Câu 16 cũng phân biệt NEED với FEAT theo cách này.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 4.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 4"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 5. Các phát biểu sau đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "LLM có thể thay thế hoàn toàn việc phỏng vấn stakeholder thật.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Người có nhu cầu thực tế cần xác nhận kết quả thu thập. Mô hình chỉ hỗ trợ chuẩn bị và phân tích."
+      },
+      {
+        "text": "LLM có xu hướng “Phản biện quá mức” và thường xuyên thách thức giả định của người dùng, điều này khiến người dùng không thoải mái.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Theo bài, mô hình có xu hướng đưa ra câu trả lời thuận theo giả định; nhóm có thể yêu cầu nó xét góc nhìn phản biện."
+      },
+      {
+        "text": "Khi dùng LLM cho elicitation, nên chạy cùng prompt với 2–3 LLM khác nhau và so sánh kết quả.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "So sánh kết quả của nhiều mô hình có thể làm lộ điểm khác nhau để người phân tích kiểm tra tiếp."
+      },
+      {
+        "text": "NLP có thể tự động trích xuất feature request từ hàng nghìn app reviews.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Xử lý ngôn ngữ tự nhiên có thể giúp nhóm gom các đề xuất tính năng lặp lại trong nhiều đánh giá."
+      }
+    ],
+    "explanation": "Xác định vai trò của mô hình ngôn ngữ, stakeholder và việc phân tích đánh giá ứng dụng trong quá trình khám phá nhu cầu.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 5.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 5"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 6. Kéo/thả để ghép “Mô tả” với “Loại phụ thuộc FEAT” ở vế trái?",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Hard Dependency",
+        "options": [
+          "A không thể hoạt động nếu B chưa hoàn thành",
+          "A có thể chạy không cần B, nhưng trải nghiệm kém hơn",
+          "A và B dùng chung dữ liệu, nếu thay đổi schema sẽ ảnh hưởng đến cả hai"
+        ],
+        "correct": 0,
+        "explanation": "Nếu B chưa xong thì A không thể vận hành. Đây là phụ thuộc bắt buộc."
+      },
+      {
+        "text": "Soft Dependency",
+        "options": [
+          "A không thể hoạt động nếu B chưa hoàn thành",
+          "A có thể chạy không cần B, nhưng trải nghiệm kém hơn",
+          "A và B dùng chung dữ liệu, nếu thay đổi schema sẽ ảnh hưởng đến cả hai"
+        ],
+        "correct": 1,
+        "explanation": "A vẫn hoạt động khi chưa có B, nhưng chất lượng trải nghiệm bị giảm."
+      },
+      {
+        "text": "Data Dependency",
+        "options": [
+          "A không thể hoạt động nếu B chưa hoàn thành",
+          "A có thể chạy không cần B, nhưng trải nghiệm kém hơn",
+          "A và B dùng chung dữ liệu, nếu thay đổi schema sẽ ảnh hưởng đến cả hai"
+        ],
+        "correct": 2,
+        "explanation": "Hai tính năng cùng dựa vào dữ liệu nên một thay đổi cấu trúc dữ liệu có thể tác động đến cả hai."
+      }
+    ],
+    "explanation": "Ghép mỗi loại phụ thuộc với điều kiện để tính năng hoạt động hoặc với tài nguyên dữ liệu mà các tính năng cùng sử dụng.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 6.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 6"
+  },
+  {
+    "tier": "main",
+    "prompt": "Kỹ thuật “Hỏi ngược” được dùng để làm gì?",
+    "options": [
+      "Kiểm tra tính đúng đắn của giải pháp.",
+      "Phân biệt Problem (vấn đề) với Solution (giải pháp).",
+      "Đánh giá năng lực của developer và của customer.",
+      "Xác nhận ngân sách dự án."
+    ],
+    "correct": 1,
+    "explanation": "Hỏi lý do phía sau một đề xuất giúp người phân tích tách nhu cầu cần giải quyết khỏi cách giải quyết mà stakeholder đưa ra.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 7.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 7"
+  },
+  {
+    "tier": "main",
+    "prompt": "Theo mô hình Tháp yêu cầu (Requirements Pyramid) sử dụng trong bài, từ NEED đến Design/Code/Test có mấy tầng yêu cầu?",
+    "options": [
+      "3 tầng",
+      "4 tầng",
+      "5 tầng",
+      "6 tầng"
+    ],
+    "correct": 1,
+    "explanation": "Bốn tầng theo mô hình bài học là NEED, FEAT, UC & SUPL, rồi Design/Code/Test. Những phương pháp hoặc tài liệu khác có thể vẽ và đặt tên tầng khác; con số này áp dụng cho mô hình được hỏi trong bài.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 8.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 8",
+    "id": "15f3ee3c-88b1-5f28-a7fa-18bad8172f15"
+  },
+  {
+    "tier": "main",
+    "prompt": "Design Thinking (lấy con người làm trung tâm) thường bắt đầu bằng câu hỏi nào?",
+    "options": [
+      "“Chúng ta nên xây dựng cái gì?”",
+      "“Người dùng của chúng ta là ai và họ đang gặp vấn đề gì?”",
+      "“Công nghệ nào là tốt nhất với người dùng?”",
+      "“Ngân sách dự án mà khách hàng cần chi trả là bao nhiêu?”"
+    ],
+    "correct": 1,
+    "explanation": "Design Thinking bắt đầu từ việc hiểu người dùng và vấn đề trong bối cảnh của họ, trước khi lựa chọn giải pháp.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 9.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 9"
+  },
+  {
+    "tier": "main",
+    "prompt": "Với kỹ thuật Brainstorming, hai pha chính trong phiên làm việc cần tiến hành là gì?",
+    "options": [
+      "Phân tích và Tổng hợp",
+      "Phân kỳ (Divergent) và Hội tụ (Convergent)",
+      "Đề xuất và Phê duyệt",
+      "Thu thập và Đặc tả"
+    ],
+    "correct": 1,
+    "explanation": "Pha phân kỳ mở rộng tập ý tưởng. Pha hội tụ giúp nhóm chọn lọc và tập trung vào các ý tưởng phù hợp.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 10.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 10"
+  },
+  {
+    "tier": "main",
+    "prompt": "Cho trước tình huống: Yêu cầu không chỉ được thể hiện qua lời nói, mà còn qua cảm xúc. Khi một người dùng viết: “Tôi GHÉT cái cách mà app này cứ mỗi lần cập nhật là mất hết dữ liệu đã lưu!!!” — bạn không cần NLP để biết họ đang tức giận. Nhưng khi bạn có 50.000 bình luận, việc đọc từng cái một là khkhông khả thi. Trong RE, Sentiment Analysis (phân tích cảm xúc) có thể giúp bạn giải quyết 50.000 bình luận này như thế nào? (chọn 3 đáp án đúng) (Sinh viên chọn 3 đáp án đúng nhất)",
+    "options": [
+      "Xác định điểm đau ưu tiên cao: Không phải mọi phàn nàn đều có mức độ nghiêm trọng như nhau. Một tính năng bị thiếu có thể nhận được những bình luận “trung tính” (“có thì tốt, không có cũng được”), trong khi một lỗi gây mất dữ liệu sẽ tạo ra phản ứng “cực kỳ tiêu cực”. Sentiment analysis giúp phân biệt hai loại này.",
+      "Theo dõi sự thay đổi cảm xúc theo thời gian: Sau khi phát hành bản cập nhật, sentiment của người dùng về một tính năng cụ thể thay đổi như thế nào? Tốt lên hay xấu đi? Đây là tín hiệu sớm cho thấy yêu cầu đã được thực hiện đúng hay chưa.",
+      "So sánh cảm xúc giữa các nhóm người dùng: Có phải người dùng iOS hài lòng hơn người dùng Android? Người dùng mới bối rối hơn người dùng lâu năm? Phát hiện này có thể dẫn đến các NEED về tối ưu nền tảng cụ thể.",
+      "Sentiment Analysis phân tích và trả về kết quả tối ưu, đặc biệt với các bình luận bằng tiếng Việt. Do đó, với dữ liệu tiếng Việt, ĐỘ CHÍNH XÁC sẽ cao hơn, đặc biệt là với sắc thái mỉa mai, châm điếm (ví dụ: “Hay thật đấy, app sập đúng lúc đang thanh toán”, “Hài thật đấy, đang là, việc bình thường mà lại hiện thông báo lỗi đúng lúc căng thẳng đang tăng”)"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Phân tích cảm xúc có thể hỗ trợ gợi ý ưu tiên điều tra. Muốn so sánh theo thời gian hoặc nhóm iOS/Android, cần có timestamp và thông tin nhóm tương ứng. Nhãn cảm xúc là chỉ báo để kiểm tra cùng nội dung phản hồi và bằng chứng nghiệp vụ, chưa tự chứng minh yêu cầu được thực hiện đúng. Khả năng hiểu tiếng Việt và mỉa mai phụ thuộc mô hình cùng dữ liệu đánh giá.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 11.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 11"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tầng nào trong tháp yêu cầu trả lời câu hỏi “Tại sao chúng ta cần hệ thống này?”",
+    "options": [
+      "FEAT — Tính năng sản phẩm.",
+      "NEED — Nhu cầu / Yêu cầu nghiệp vụ.",
+      "UC & SUPL — Ca sử dụng & Yêu cầu bổ sung.",
+      "Design & Code — Thiết kế và Lập trình."
+    ],
+    "correct": 1,
+    "explanation": "NEED mô tả vấn đề hoặc mục tiêu nghiệp vụ khiến tổ chức cần hệ thống. Đáp án này cũng được xác nhận ở câu 16 ý 2.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 12.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 12"
+  },
+  {
+    "tier": "main",
+    "prompt": "Theo tỷ lệ lắng nghe được minh họa trong bài, khi phỏng vấn stakeholder, người phỏng vấn nên dành khoảng bao nhiêu thời gian để stakeholder trình bày?",
+    "options": [
+      "30–40%",
+      "50–60%",
+      "70–80%",
+      "90–95%"
+    ],
+    "correct": 2,
+    "explanation": "Bài minh họa khoảng 70–80% thời gian cho stakeholder trình bày, phần còn lại để người phỏng vấn hỏi và làm rõ. Đây là mẹo thực hành nhằm khuyến khích lắng nghe; cần điều chỉnh theo mục tiêu và tình huống phỏng vấn.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 13.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 13",
+    "id": "bbd0d875-43d3-5312-a300-f2c023515e13"
+  },
+  {
+    "tier": "main",
+    "prompt": "Forward traceability (truy vết yêu cầu xuôi) đảm bảo điều gì?",
+    "options": [
+      "Không yêu cầu nào bị bỏ sót trong quá trình phân rã.",
+      "Không có dòng code nào lặp, hoặc thừa.",
+      "Mọi developer đều hiểu yêu cầu.",
+      "Mọi stakeholder đều đồng ý với yêu cầu."
+    ],
+    "correct": 0,
+    "explanation": "Truy vết xuôi lần theo một nhu cầu qua các tính năng và sản phẩm chi tiết hơn để kiểm tra mức độ bao phủ.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 14.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 14"
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong MoSCoW, chữ “M” viết tắt của từ nào?",
+    "options": [
+      "Maybe — Có thể làm",
+      "Mandatory — Bắt buộc",
+      "Must have — Bắt buộc phải có",
+      "Most important — Quan trọng nhất"
+    ],
+    "correct": 2,
+    "explanation": "Nhóm Must have gồm các yêu cầu bắt buộc đối với phạm vi bàn giao đã thống nhất.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 15.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 15"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 16. Các phát biểu sau đúng hay sai? (nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Trong tháp yêu cầu, tầng FEAT trả lời câu hỏi: “Hệ thống cần có những khả năng gì để giải quyết vấn đề đã nêu ở tầng trên trong Tháp yêu cầu?”",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "FEAT mô tả một khả năng của sản phẩm góp phần giải quyết nhu cầu ở tầng trên."
+      },
+      {
+        "text": "Trong tháp yêu cầu, tầng NEED gồm các “Nhu cầu /yêu cầu nghiệp vụ” nhằm trả lời câu hỏi “Tại sao chúng ta cần hệ thống này? Vấn đề gì đang cần được giải quyết?”",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "NEED ghi nhận động cơ nghiệp vụ và vấn đề cần giải quyết, nhất quán với đáp án của câu 12."
+      },
+      {
+        "text": "Trong tháp yêu cầu, tầng FEAT — các nhóm chức năng chính mà hệ thống cần cung cấp, và là tầng CAO NHẤT trong Tháp yêu cầu.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Trong mô hình của bài học, tầng NEED nằm trên tầng FEAT."
+      },
+      {
+        "text": "Một FEAT có thể sinh ra nhiều NEED. Ngược lại, một NEED thường chỉ phục vụ cho một hoặc một vài FEAT.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Khi phân rã, một nhu cầu có thể cần nhiều tính năng. Một tính năng cũng có thể góp phần đáp ứng nhiều nhu cầu."
+      }
+    ],
+    "explanation": "Đối chiếu vai trò và quan hệ của NEED với FEAT trong quá trình phân rã một vấn đề nghiệp vụ.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 16.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 16"
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 17. Các phát biểu sau đúng hay sai? (Nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "“Đây là danh sách NEED cho hệ thống TMS. Hãy phân tích và cho biết: (a) nhóm stakeholder nào bị bỏ sót? (b) loại yêu cầu nào (FURPS+) chưa được đề cập? (c) có tình huống ngoại lệ nào chưa được xét đến không?” - Là một prompt yêu cầu LLM phát hiện các yêu cầu bị bỏ sót (gap analysis) từ danh sách NEED sơ bộ bạn đã cung cấp.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Đề bài yêu cầu tìm stakeholder, nhóm yêu cầu hoặc trường hợp ngoại lệ còn thiếu. Đây là phân tích khoảng trống."
+      },
+      {
+        "text": "“Hãy đóng vai một sinh viên năm nhất chưa quen với quy trình đăng ký tín chỉ. Liệt kê 10 điều bạn mong đợi ở một hệ thống đăng ký môn học lý tưởng.” - Là một prompt yêu cầu LLM phân loại các NEED và loại bỏ những yêu cầu không cần thiết.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Yêu cầu đóng vai sinh viên nhằm khám phá kỳ vọng của một nhóm người dùng."
+      },
+      {
+        "text": "“Tôi sắp phỏng vấn Trưởng phòng Đào tạo về nhu cầu xây dựng hệ thống quản lý đào tạo. Hãy đề xuất 10 câu hỏi phỏng vấn bán cấu trúc, tập trung vào các điểm đau trong quy trình hiện tại.” – Là một Prompt yêu cầu LLM sinh bộ câu hỏi gợi ý trước khi bạn phỏng vấn một stakeholder.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Đầu ra được yêu cầu là danh sách câu hỏi để chuẩn bị cho buổi phỏng vấn."
+      },
+      {
+        "text": "“Chúng tôi đang xây dựng hệ thống quản lý đào tạo cho một trường đại học 10.000 sinh viên. Hãy đề xuất 15 nhu cầu (NEED) mà hệ thống này cần giải quyết, phân loại theo stakeholder: sinh viên, giảng viên, phòng đào tạo, ban giám hiệu.” - Là một prompt yêu cầu LLM đóng vai một stakeholder cụ thể và liệt kê mong đợi của họ.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Đề bài yêu cầu sinh ý tưởng rồi phân chia theo nhiều nhóm stakeholder, khác với việc nhập vai một stakeholder cụ thể."
+      }
+    ],
+    "explanation": "Đọc đầu ra mà từng prompt yêu cầu để phân biệt phân tích khoảng trống, nhập vai, chuẩn bị câu hỏi và gợi ý nhu cầu.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 17.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 17"
+  },
+  {
+    "tier": "main",
+    "prompt": "Cho trước tình huống: Một trong những công việc tốn thời gian nhất sau mỗi buổi phỏng vấn là chép biên bản. Một buổi phỏng vấn 45 phút có thể mất 2–3 giờ để BA chép lại đầy đủ, chưa tính đến thời gian tóm tắt, trích xuất yêu cầu, phát hiện mâu thuẫn, ... Sau khi có bản transcript, LLM có thể giúp BA làm gì? (Chọn 3 đáp án đúng) (Sinh viên chọn 3 đáp án đúng nhất)",
+    "options": [
+      "Tóm tắt: “Đây là bản ghi phỏng vấn 45 phút với Trưởng phòng Đào tạo. Hãy tóm tắt thành 5–7 điểm chính liên quan đến yêu cầu hệ thống.”",
+      "Trích xuất NEED: “Từ bản ghi này, hãy trích xuất tất cả các NEED được đề cập. Với mỗi NEED, trích dẫn nguyên văn câu nói của stakeholder (kèm timestamp nếu có).”",
+      "KHÔNG THỂ phát hiện mâu thuẫn: “Đây là bản ghi của 3 buổi phỏng vấn với 3 stakeholder khác nhau. Hãy xác định những điểm mà các stakeholder có ý kiến trái ngược nhau.” => Là câu hỏi mà AI thường cho ra kết quả không chính xác.",
+      "Soạn câu hỏi follow-up: “Từ bản ghi này, hãy đề xuất 5 câu hỏi follow-up mà tôi nên hỏi trong buổi phỏng vấn tiếp theo để làm rõ những điểm còn mơ hồ.”"
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Từ bản ghi, LLM có thể tóm lược ý chính, đề xuất NEED kèm trích dẫn và soạn câu hỏi tiếp nối. Người phân tích đối chiếu các đề xuất với bản ghi và stakeholder.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 18.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 18"
+  },
+  {
+    "tier": "main",
+    "prompt": "Tầng cao nhất và trừu tượng nhất của tháp yêu cầu là: ______?",
+    "options": [
+      "FEAT — Tính năng sản phẩm",
+      "UC & SUPL — Ca sử dụng & Yêu cầu bổ sung",
+      "NEED — Yêu cầu nghiệp vụ",
+      "Design / Code / Test"
+    ],
+    "correct": 2,
+    "explanation": "Nhu cầu nghiệp vụ ở mức NEED là tầng trừu tượng nhất. Các tầng thấp hơn lần lượt cụ thể hóa khả năng và cách thực hiện.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 19.",
+    "sources": [
+      "lms-requirements-2-20261210"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-2.docx, câu 19"
+  }
+]

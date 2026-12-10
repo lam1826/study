@@ -8,18 +8,50 @@ function answerMatches(value, correct) {
   const a = answerIds(value), b = answerIds(correct);
   return a.length > 0 && a.length === b.length && a.every(id => b.includes(id));
 }
+const truthChoices = ['Đúng', 'Sai'];
+function hasParts(question) {
+  return Array.isArray(question?.parts) && question.parts.length > 0;
+}
+function groupLabel(question) {
+  return question.format === 'matching' ? 'Ghép đáp án' : 'Đúng / Sai';
+}
+function choosePart(question, selected, optionId) {
+  const part = question.parts.find(part => part.optionIds.includes(optionId));
+  if (!part) return answerIds(selected);
+  return [...answerIds(selected).filter(id => !part.optionIds.includes(id)), optionId];
+}
+function isAnswered(question, value) {
+  const ids = answerIds(value);
+  if (!hasParts(question)) return ids.length > 0;
+  return question.parts.every(part => part.optionIds.some(id => ids.includes(id)));
+}
+function groupRows(question, value) {
+  const options = new Map(question.options.map(option => [option.id, option]));
+  const chosen = answerIds(value), keys = answerIds(question.correct);
+  return question.parts.map(part => ({
+    part,
+    options:part.optionIds.map(id => options.get(id)).filter(Boolean),
+    picked:part.optionIds.find(id => chosen.includes(id)),
+    key:part.optionIds.find(id => keys.includes(id))
+  }));
+}
+function isTrueFalse(question) {
+  const options = question?.options;
+  return options?.length === 2 && truthChoices.every(label => options.some(option => option.text === label));
+}
 // Letters follow the order the options are shown in. The key is matched by
 // option ID, so a shuffled attempt keeps each key with its own text.
 function lettered(question) {
   const keys = answerIds(question.correct);
-  return question.options.map((option, index) => ({id:option.id, text:option.text, letter:optionLetters[index], correct:keys.includes(option.id)}));
+  const binary = isTrueFalse(question);
+  return question.options.map((option, index) => ({id:option.id, text:option.text, letter:binary ? '' : optionLetters[index], correct:keys.includes(option.id)}));
 }
 function keyLetters(question) {
-  return lettered(question).filter(option => option.correct).map(option => option.letter);
+  return lettered(question).filter(option => option.correct).map(option => option.letter === '' ? option.text : option.letter);
 }
 function chosenLetters(question, value) {
   const chosen = answerIds(value);
-  return lettered(question).filter(option => chosen.includes(option.id)).map(option => option.letter);
+  return lettered(question).filter(option => chosen.includes(option.id)).map(option => option.letter === '' ? option.text : option.letter);
 }
 function joinLetters(letters) {
   return letters.length > 1 ? letters.slice(0, -1).join(', ') + ' và ' + letters.at(-1) : letters[0] || '';

@@ -21,6 +21,10 @@ const course = JSON.parse(readFileSync('content/course.json', 'utf8'));
 // 1. Real content.
 const added = await loadAddedQuestions();
 const subjects = new Set(course.chapters.map(c => c.subject));
+for (const subject of added.subjects) {
+  assert.ok(subject.id && subject.title && !subjects.has(subject.id), 'new subject needs a unique id and title');
+  subjects.add(subject.id);
+}
 const chapters = new Map(course.chapters.map(c => [c.id, c]));
 for (const c of added.chapters) {
   assert.ok(c.id && c.title && subjects.has(c.subject), 'index.json: chapter needs id, title and a known subject: ' + JSON.stringify(c));
@@ -29,15 +33,31 @@ for (const c of added.chapters) {
   chapters.set(c.id, c);
 }
 const docChapter = new Map(course.documents.map(d => [d.id, d.chapter]));
-const seen = new Map(course.questions.filter(q => q.kind === 'quiz').map(q => [q.chapter + '|' + q.normalized, 'content/course.json']));
+// Previously deployed questions can also appear in the GitHub additions.
+const seen = new Map();
 const perChapter = {};
 for (const q of added.questions) {
   const where = q.chapter + ': ' + q.prompt.slice(0, 60);
   assert.ok(chapters.has(q.chapter), 'unknown chapter (file name must be a chapter id or be listed in index.json): ' + q.chapter);
   assert.ok(['main', 'extra'].includes(q.tier), 'tier must be "main" or "extra": ' + where);
   assert.ok(q.prompt.length >= 10, 'prompt too short: ' + where);
-  assert.ok(q.options.length >= 2 && q.options.length <= 6 && q.options.every(o => o.text), '2–6 non-empty options: ' + where);
-  assert.equal(new Set(q.options.map(o => normalize(o.text))).size, q.options.length, 'options must differ: ' + where);
+  const byOption = new Map(q.options.map(o => [o.id, o.text]));
+  assert.equal(byOption.size, q.options.length, 'all option IDs must be distinct: ' + where);
+  if (q.parts?.length) {
+    assert.ok(['trueFalseGroup','matching'].includes(q.format), 'known group format: ' + where);
+    assert.deepEqual(q.parts.flatMap(part => part.optionIds).sort(), [...byOption.keys()].sort(), 'each option belongs to exactly one part: ' + where);
+    assert.equal(q.correct.length, q.parts.length, 'exactly one key per part: ' + where);
+    q.parts.forEach((part, index) => {
+      assert.ok(part.text && part.explanation && part.optionIds.includes(q.correct[index]), 'part has a prompt, explanation and own key: ' + where);
+      const choices = part.optionIds.map(id => byOption.get(id));
+      assert.ok(choices.length >= 2 && choices.length <= 6 && choices.every(Boolean));
+      assert.equal(new Set(choices.map(normalize)).size, choices.length);
+      if (q.format === 'trueFalseGroup') assert.deepEqual(choices, ['Đúng','Sai']);
+    });
+  } else {
+    assert.ok(q.options.length >= 2 && q.options.length <= 6 && q.options.every(o => o.text), '2–6 non-empty options: ' + where);
+    assert.equal(new Set(q.options.map(o => normalize(o.text))).size, q.options.length, 'options must differ: ' + where);
+  }
   const keys = Array.isArray(q.correct) ? q.correct : [q.correct];
   assert.ok(keys.length >= 1 && keys.every(Boolean) && new Set(keys).size === keys.length, '"correct" must point at existing options (index or [indices]): ' + where);
   const parts = explanationParts(q.explanation, q.options.filter(o => keys.includes(o.id)).map(o => o.text));
@@ -58,7 +78,7 @@ const a = await loadAddedQuestions(fixtures), b = await loadAddedQuestions(fixtu
 assert.deepEqual(a, b);
 assert.ok(a.questions.every(q => /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(q.id)));
 assert.equal(new Set(a.questions.map(q => q.id)).size, a.questions.length);
-const multi = a.questions.find(q => q.chapter === 'history-3');
+const multi = a.questions.find(q => q.chapter === 'history-99');
 assert.deepEqual(multi.correct, [multi.options[0].id, multi.options[2].id]);
 assert.equal(typeof a.questions.find(q => q.tier === 'extra').correct, 'string');
 const changed = mkdtempSync(join(tmpdir(), 'added-'));
@@ -97,11 +117,12 @@ const state = async worker => {
 const worker = (await import(pathToFileURL(file).href)).default;
 const first = await state(worker);
 assert.equal(first.questions.length, course.questions.length + 2, 'one new extra question in lan-1 and one main question in the new chapter');
-assert.ok(first.chapters.some(ch => ch.id === 'history-3' && ch.title === 'Bài 3. Chương thử nghiệm'));
+assert.ok(first.chapters.some(ch => ch.id === 'history-99' && ch.title === 'Bài 3. Chương thử nghiệm'));
 assert.ok(!first.chapters.some(ch => ch.id === 'history-x'), 'a chapter repeating another title is not created');
-assert.equal(first.questions.filter(q => q.chapter === 'lan-1' && normalize(q.prompt) === normalize('Loại băng thông nào được đề cập đến trong Ethernet 10BASE-T?')).length, 1, 'an existing prompt is not duplicated');
+const duplicatePrompt=normalize('Loại băng thông nào được đề cập đến trong Ethernet 10BASE-T?');
+assert.equal(sqlite.prepare('SELECT count(*) AS count FROM questions WHERE chapter=? AND normalized=?').get('lan-1',duplicatePrompt).count, 1, 'an existing prompt is not duplicated');
 assert.equal(first.questions.filter(q => q.tier === 'extra').length, 1);
-const stored = sqlite.prepare('SELECT tier, correct, explanation, sources FROM questions WHERE chapter=?').get('history-3');
+const stored = sqlite.prepare('SELECT tier, correct, explanation, sources FROM questions WHERE chapter=?').get('history-99');
 assert.equal(stored.tier, 'main');
 assert.deepEqual(JSON.parse(stored.correct), multi.correct);
 assert.ok(sqlite.prepare('SELECT 1 FROM content_imports WHERE revision=?').get(fixtureSet.revision), 'revision recorded');

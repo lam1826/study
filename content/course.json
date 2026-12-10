@@ -1,5 +1,5 @@
 {
-  "revision": "provided-materials-2026-11-15-v1",
+  "revision": "provided-materials-2026-11-18-v3",
   "chapters": [
     {
       "id": "history-1",
@@ -10,6 +10,11 @@
       "id": "history-2",
       "subject": "history",
       "title": "Bài 2. Đấu tranh giành chính quyền (1930–1945)"
+    },
+    {
+      "id": "history-3",
+      "subject": "history",
+      "title": "Bài 3. Xây dựng, bảo vệ chính quyền và kháng chiến chống Pháp (1945–1954)"
     },
     {
       "id": "lan-1",
@@ -572,6 +577,56 @@
       "storage_key": "course-v1/338418ac-8570-5c06-8a0c-4ff9611e3393",
       "sha256": "1936f968785f5edeef026e10d0a9a87988715611bea36a91652f787b029f9684",
       "size": 20473107
+    },
+    {
+      "id": "b98048d0-c4f9-5102-a826-7c87c3fd9ec9",
+      "chapter": "history-3",
+      "title": "Bài 3",
+      "filename": "Bài 3.pdf",
+      "mime": "application/pdf",
+      "storage_key": "course-v1/b98048d0-c4f9-5102-a826-7c87c3fd9ec9",
+      "sha256": "62aebb87a950e395fa01eebd046b7cf6d5c87ebf06fd720ba42483507682b43f",
+      "size": 473507
+    },
+    {
+      "id": "45a3b944-8f1e-5db4-a171-4699b4c8e211",
+      "chapter": "history-3",
+      "title": "Lịch-sử-bài-3(1)",
+      "filename": "Lịch-sử-bài-3(1).docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "storage_key": "course-v1/45a3b944-8f1e-5db4-a171-4699b4c8e211",
+      "sha256": "d0c425f92f5352d3e8271c959ae5dfc4a06fae85b3be21782087acb1eeba1a67",
+      "size": 22619
+    },
+    {
+      "id": "6bdc91ee-1e5a-5884-ab4e-99003c8c1b91",
+      "chapter": "history-2",
+      "title": "Lịch-sử-đảng-bài-2 bản đầy đủ (1)",
+      "filename": "Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "storage_key": "course-v1/6bdc91ee-1e5a-5884-ab4e-99003c8c1b91",
+      "sha256": "ded6d10a76c764c054772971f60d746a03e57688e51f1c1f2e544ae63fe410dd",
+      "size": 31215
+    },
+    {
+      "id": "161a0a7b-f18a-5bf3-acb5-758d3e8b60df",
+      "chapter": "lan-2",
+      "title": "Mạng-lan-bài-2",
+      "filename": "Mạng-lan-bài-2.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "storage_key": "course-v1/161a0a7b-f18a-5bf3-acb5-758d3e8b60df",
+      "sha256": "f35a8943b1e52e2c56a188f42151cb2f7fae88dc6b188e183145095b6c355c05",
+      "size": 12484
+    },
+    {
+      "id": "1d216256-005c-5f48-bcd4-4705c272b6a4",
+      "chapter": "history-3",
+      "title": "pp bài 3",
+      "filename": "pp bài 3.pptx",
+      "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "storage_key": "course-v1/1d216256-005c-5f48-bcd4-4705c272b6a4",
+      "sha256": "fb947a932c4f91df57ea5b69af3287ba3633e605ffc7d7226ec80107bd7305c3",
+      "size": 4337871
     }
   ],
   "questions": [
@@ -7896,6 +7951,2213 @@
         "0cfddb3b-7fe1-5593-be8e-c8bd59da8100",
         "6f46d8e4-7471-5f7e-aa3b-50b89f0929cb",
         "b2be60c0-cacf-590c-a8c9-03bc35f9eddd"
+      ]
+    },
+    {
+      "id": "e687c395-65ee-5cc5-9be8-dba8518de5d4",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Để đề ra chủ trương lãnh đạo phong trào cách mạng 1936 – 1939, Ban Chấp hành Trung ương Đảng xác định mối quan hệ giữa nhiệm vụ phản đế và điền địa như thế nào?",
+      "normalized": "để đề ra chủ trương lãnh đạo phong trào cách mạng 1936 – 1939, ban chấp hành trung ương đảng xác định mối quan hệ giữa nhiệm vụ phản đế và điền địa như thế nào?",
+      "explanation": "Đáp án theo tài liệu:\n• Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau, dựa vào hoàn cảnh thực tiễn để lựa chọn nhiệm vụ nào quan trọng hơn mà giải quyết trước\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 29.",
+      "options": [
+        {
+          "id": "aeafef94-715e-5f71-ad45-5334a95e97f4",
+          "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau, trong đó nhiệm vụ phản đế quan trọng hơn, cần giải quyết trước"
+        },
+        {
+          "id": "b814d3d2-74f5-562a-a1b9-6831ea287330",
+          "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau và có tầm quan trọng ngang nhau"
+        },
+        {
+          "id": "0d0d089b-4738-5f4a-88e4-807568e9a91a",
+          "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau, trong đó nhiệm vụ điền địa quan trọng hơn, cần giải quyết trước"
+        },
+        {
+          "id": "ef798299-a13a-5239-8915-f7dd048c2e78",
+          "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau, dựa vào hoàn cảnh thực tiễn để lựa chọn nhiệm vụ nào quan trọng hơn mà giải quyết trước"
+        }
+      ],
+      "correct": "ef798299-a13a-5239-8915-f7dd048c2e78",
+      "sources": []
+    },
+    {
+      "id": "31120fb0-d743-5db7-84f8-67e4c78cab41",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Ghép mỗi sự kiện với mốc thời gian phù hợp:\n\n(1) Khủng hoảng kinh tế thế giới\n(2) Mặt trận nhân dân Pháp được thành lập\n(3) Quốc tế Cộng sản họp Đại hội VII tại Mát-xcơ-va (Liên Xô)\n(4) Chính phủ Mặt trận nhân dân Pháp được thành lập\n\nChọn thứ tự đáp án tương ứng với (1), (2), (3), (4).",
+      "normalized": "ghép mỗi sự kiện với mốc thời gian phù hợp: (1) khủng hoảng kinh tế thế giới (2) mặt trận nhân dân pháp được thành lập (3) quốc tế cộng sản họp đại hội vii tại mát-xcơ-va (liên xô) (4) chính phủ mặt trận nhân dân pháp được thành lập chọn thứ tự đáp án tương ứng với (1), (2), (3), (4).",
+      "explanation": "Đáp án theo tài liệu:\n• (1) Từ năm 1929 đến năm 1933; (2) Tháng 5/1935; (3) Tháng 7/1935; (4) Năm 1936\n\nCâu gốc dạng ghép cặp, đúng/sai hoặc điền khuyết đã được chuyển sang chọn phương án; giữ nguyên các cặp nội dung và đáp án trong tài liệu.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 30.",
+      "options": [
+        {
+          "id": "e8e1ea08-5935-5ce8-8854-3a31518656b3",
+          "text": "(1) Từ năm 1929 đến năm 1933; (2) Tháng 7/1935; (3) Tháng 5/1935; (4) Năm 1936"
+        },
+        {
+          "id": "9b4c9dd2-125b-5910-9341-65e80067b1d6",
+          "text": "(1) Năm 1936; (2) Tháng 5/1935; (3) Tháng 7/1935; (4) Từ năm 1929 đến năm 1933"
+        },
+        {
+          "id": "bd0608c3-a202-523c-a2d3-853df6a1f1bd",
+          "text": "(1) Từ năm 1929 đến năm 1933; (2) Tháng 5/1935; (3) Tháng 7/1935; (4) Năm 1936"
+        },
+        {
+          "id": "a3bab272-2e0b-517f-befe-280aba4a706b",
+          "text": "(1) Tháng 5/1935; (2) Từ năm 1929 đến năm 1933; (3) Tháng 7/1935; (4) Năm 1936"
+        }
+      ],
+      "correct": "bd0608c3-a202-523c-a2d3-853df6a1f1bd",
+      "sources": []
+    },
+    {
+      "id": "5b5e7b55-7c79-548d-94d8-54b315a37482",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Ghép mỗi sự kiện với mốc thời gian phù hợp:\n\n(1) Chính phủ Nhật tuyên bố đầu hàng Đồng minh không điều kiện\n(2) Mỹ ném bom nguyên tử xuống thành phố Hirôsima\n(3) Ủy ban Khởi nghĩa toàn quốc ban bố \"Quân lệnh số 1\", phát đi lệnh tổng khởi nghĩa trong cả nước\n(4) Mỹ ném bom nguyên tử xuống thành phố Nagasaki\n\nChọn thứ tự đáp án tương ứng với (1), (2), (3), (4).",
+      "normalized": "ghép mỗi sự kiện với mốc thời gian phù hợp: (1) chính phủ nhật tuyên bố đầu hàng đồng minh không điều kiện (2) mỹ ném bom nguyên tử xuống thành phố hirôsima (3) ủy ban khởi nghĩa toàn quốc ban bố \"quân lệnh số 1\", phát đi lệnh tổng khởi nghĩa trong cả nước (4) mỹ ném bom nguyên tử xuống thành phố nagasaki chọn thứ tự đáp án tương ứng với (1), (2), (3), (4).",
+      "explanation": "Đáp án theo tài liệu:\n• (1) Ngày 15/8/1945; (2) Ngày 6/8/1945; (3) Ngày 13/8/1945; (4) Ngày 9/8/1945\n\nCâu gốc dạng ghép cặp, đúng/sai hoặc điền khuyết đã được chuyển sang chọn phương án; giữ nguyên các cặp nội dung và đáp án trong tài liệu.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 31.",
+      "options": [
+        {
+          "id": "655cb12a-a813-5b94-b717-d3aab2b49309",
+          "text": "(1) Ngày 9/8/1945; (2) Ngày 6/8/1945; (3) Ngày 13/8/1945; (4) Ngày 15/8/1945"
+        },
+        {
+          "id": "4e0f6bb7-5a34-54a4-8a03-3c6a25762bd8",
+          "text": "(1) Ngày 15/8/1945; (2) Ngày 6/8/1945; (3) Ngày 13/8/1945; (4) Ngày 9/8/1945"
+        },
+        {
+          "id": "df20d44e-8a46-5ee7-8ac3-53e41400880b",
+          "text": "(1) Ngày 6/8/1945; (2) Ngày 15/8/1945; (3) Ngày 13/8/1945; (4) Ngày 9/8/1945"
+        },
+        {
+          "id": "430133df-db2f-5a2a-85f8-0b8abce03746",
+          "text": "(1) Ngày 15/8/1945; (2) Ngày 13/8/1945; (3) Ngày 6/8/1945; (4) Ngày 9/8/1945"
+        }
+      ],
+      "correct": "4e0f6bb7-5a34-54a4-8a03-3c6a25762bd8",
+      "sources": []
+    },
+    {
+      "id": "71f20e4a-edf1-52a7-8a60-84b9ced0410d",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Xác định tính ĐÚNG/ SAI của các khẳng định sau: Hội nghị Trung ương lần thứ nhất (10/1930) quyết định:\n\n1) Đổi tên Đảng Cộng sản Việt Nam thành Đông Dương Cộng sản liên đoàn\n2) Đảng ra hoạt động công khai, tách thành 3 Đảng, ở Việt Nam, Đảng có tên là Đảng Lao động Việt Nam\n3) Đổi tên Đảng Cộng sản Việt Nam thành Đảng Cộng sản Đông Dương\n4) Đổi tên Đảng Cộng sản Việt Nam thành An Nam Cộng sản Đảng\n\nChọn thứ tự Đúng/Sai cho các khẳng định (1), (2), (3), (4).",
+      "normalized": "xác định tính đúng/ sai của các khẳng định sau: hội nghị trung ương lần thứ nhất (10/1930) quyết định: 1) đổi tên đảng cộng sản việt nam thành đông dương cộng sản liên đoàn 2) đảng ra hoạt động công khai, tách thành 3 đảng, ở việt nam, đảng có tên là đảng lao động việt nam 3) đổi tên đảng cộng sản việt nam thành đảng cộng sản đông dương 4) đổi tên đảng cộng sản việt nam thành an nam cộng sản đảng chọn thứ tự đúng/sai cho các khẳng định (1), (2), (3), (4).",
+      "explanation": "Chỉ khẳng định (3) đúng: Hội nghị quyết định đổi tên Đảng Cộng sản Việt Nam thành Đảng Cộng sản Đông Dương.\n\nĐáp án theo tài liệu:\n• Sai – Sai – Đúng – Sai\n\nCâu gốc dạng ghép cặp, đúng/sai hoặc điền khuyết đã được chuyển sang chọn phương án; giữ nguyên các cặp nội dung và đáp án trong tài liệu.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 32.",
+      "options": [
+        {
+          "id": "97f9c44d-fd31-5817-a2b0-923620d7b1a8",
+          "text": "Sai – Đúng – Sai – Sai"
+        },
+        {
+          "id": "ef186212-7a66-5e5c-b207-fcf5d5178cd8",
+          "text": "Đúng – Sai – Sai – Sai"
+        },
+        {
+          "id": "541460ff-41c6-5d74-9dc2-3d3c4bfed63d",
+          "text": "Sai – Sai – Đúng – Sai"
+        },
+        {
+          "id": "ccd057d2-d2ef-55d2-8a99-e7367964f71c",
+          "text": "Sai – Sai – Sai – Đúng"
+        }
+      ],
+      "correct": "541460ff-41c6-5d74-9dc2-3d3c4bfed63d",
+      "sources": []
+    },
+    {
+      "id": "b1404087-68cd-5290-bbef-4be42f3fbfa6",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Luận cương chính trị (10/1930) xác định nhiệm vụ cốt yếu của cách mạng tư sản dân quyền là gì? (Chọn 2 đáp án đúng)",
+      "normalized": "luận cương chính trị (10/1930) xác định nhiệm vụ cốt yếu của cách mạng tư sản dân quyền là gì? (chọn 2 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Đánh đổ phong kiến và thực hiện cách mạng thổ địa triệt để\n• Đánh đổ đế quốc Pháp, giành độc lập hoàn toàn\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 33.",
+      "options": [
+        {
+          "id": "951ece03-79cd-5f6a-a182-4fff22dd1697",
+          "text": "Đánh đổ phong kiến và thực hiện cách mạng thổ địa triệt để"
+        },
+        {
+          "id": "f28cf932-458f-524e-9414-cd412d5ff1e1",
+          "text": "Đánh đổ đế quốc Pháp, giành độc lập hoàn toàn"
+        },
+        {
+          "id": "5d47830f-7281-5a31-bcbc-70a7cac49da3",
+          "text": "Thực hiện công nghiệp hóa đất nước"
+        },
+        {
+          "id": "67962e27-de29-5fa7-b513-810cf1a0c228",
+          "text": "Xây dựng chủ nghĩa xã hội ngay lập tức"
+        }
+      ],
+      "correct": [
+        "951ece03-79cd-5f6a-a182-4fff22dd1697",
+        "f28cf932-458f-524e-9414-cd412d5ff1e1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "4c2092ef-b6e9-5fed-a3c4-a8b387bd762c",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Luận cương chính trị (tháng 10/1930) khẳng định: (Chọn 2 đáp án đúng)",
+      "normalized": "luận cương chính trị (tháng 10/1930) khẳng định: (chọn 2 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Giải quyết vấn đề thổ địa là cơ sở để Đảng giành quyền lãnh đạo dân cày\n• Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 34.",
+      "options": [
+        {
+          "id": "2cee5814-96d3-5ad8-a9b6-5d8c7536c0f0",
+          "text": "Cách mạng phản đế và cách mạng thổ địa phải đồng thời tiến, không thể cái làm trước, cái làm sau"
+        },
+        {
+          "id": "98e284ba-483b-5e4e-a59e-9248d8d110de",
+          "text": "Giải quyết vấn đề thổ địa là cơ sở để Đảng giành quyền lãnh đạo dân cày"
+        },
+        {
+          "id": "8021f1d3-c0e0-5a13-9f08-55f436baa2dd",
+          "text": "Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền"
+        },
+        {
+          "id": "de49b4af-cafd-5b8d-b8ff-03d3233e7e1f",
+          "text": "Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu"
+        }
+      ],
+      "correct": [
+        "98e284ba-483b-5e4e-a59e-9248d8d110de",
+        "8021f1d3-c0e0-5a13-9f08-55f436baa2dd"
+      ],
+      "sources": []
+    },
+    {
+      "id": "973641b9-ca80-5b81-ad41-85cc24ca8aa8",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Ngay sau khi Cách mạng Tháng Tám năm 1945 thành công, đã thành lập chính quyền nhà nước nào sau đây?",
+      "normalized": "ngay sau khi cách mạng tháng tám năm 1945 thành công, đã thành lập chính quyền nhà nước nào sau đây?",
+      "explanation": "Đáp án theo tài liệu:\n• Chính quyền nhà nước dân chủ nhân dân\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 35.",
+      "options": [
+        {
+          "id": "be1af887-ffbf-5919-ab04-ef81f79366a7",
+          "text": "Chính quyền nhà nước chuyên chính vô sản"
+        },
+        {
+          "id": "16b84592-8125-5262-b95a-38c1a1ad3271",
+          "text": "Chính quyền nhà nước dân chủ nhân dân"
+        },
+        {
+          "id": "608c13c1-d420-525b-8ac7-e9a91bc73222",
+          "text": "Chính quyền nhà nước theo hình thức Xô viết"
+        },
+        {
+          "id": "3bb1ba51-4fc4-5432-988e-662905fe8e3a",
+          "text": "Chính quyền nhà nước quân chủ lập hiến"
+        }
+      ],
+      "correct": "16b84592-8125-5262-b95a-38c1a1ad3271",
+      "sources": []
+    },
+    {
+      "id": "b17c613f-e255-58d6-ac95-7e1954dab607",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chọn thứ tự các cụm từ phù hợp để điền vào chỗ trống (1), (2), (3), (4):\n\nTháng 5/1941, Nguyễn Ái Quốc chủ trì Hội nghị lần thứ tám Ban Chấp hành Trung ương Đảng. Hội nghị khẳng định: \"Vấn đề chính là nhận định cuộc cách mạng trước mắt của Việt Nam là ___(1)___, lập ___(2)___, khẩu hiệu chính là: ___(3)___, chống Nhật, chống Pháp, tranh lại độc lập;____(4)___\".",
+      "normalized": "chọn thứ tự các cụm từ phù hợp để điền vào chỗ trống (1), (2), (3), (4): tháng 5/1941, nguyễn ái quốc chủ trì hội nghị lần thứ tám ban chấp hành trung ương đảng. hội nghị khẳng định: \"vấn đề chính là nhận định cuộc cách mạng trước mắt của việt nam là ___(1)___, lập ___(2)___, khẩu hiệu chính là: ___(3)___, chống nhật, chống pháp, tranh lại độc lập;____(4)___\".",
+      "explanation": "Đáp án theo tài liệu:\n• (1) Một cuộc cách mạng giải phóng dân tộc; (2) Mặt trận Việt Minh; (3) Đoàn kết toàn dân; (4) Hoãn cách mạng ruộng đất\n\nCâu gốc dạng ghép cặp, đúng/sai hoặc điền khuyết đã được chuyển sang chọn phương án; giữ nguyên các cặp nội dung và đáp án trong tài liệu.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 36.",
+      "options": [
+        {
+          "id": "074797bb-bab0-5ad7-8841-7ff7c8f5d589",
+          "text": "(1) Mặt trận Việt Minh; (2) Một cuộc cách mạng giải phóng dân tộc; (3) Đoàn kết toàn dân; (4) Hoãn cách mạng ruộng đất"
+        },
+        {
+          "id": "e81e5516-9b61-5b60-bf40-b22acd5f4d70",
+          "text": "(1) Một cuộc cách mạng giải phóng dân tộc; (2) Mặt trận Việt Minh; (3) Đoàn kết toàn dân; (4) Hoãn cách mạng ruộng đất"
+        },
+        {
+          "id": "a2c2d63e-4320-5e07-8576-7b256c74e736",
+          "text": "(1) Một cuộc cách mạng giải phóng dân tộc; (2) Mặt trận Việt Minh; (3) Hoãn cách mạng ruộng đất; (4) Đoàn kết toàn dân"
+        },
+        {
+          "id": "de08dd38-2c98-5f12-99f2-418dc446f866",
+          "text": "(1) Đoàn kết toàn dân; (2) Mặt trận Việt Minh; (3) Một cuộc cách mạng giải phóng dân tộc; (4) Hoãn cách mạng ruộng đất"
+        }
+      ],
+      "correct": "e81e5516-9b61-5b60-bf40-b22acd5f4d70",
+      "sources": []
+    },
+    {
+      "id": "75219658-9387-55c6-91c9-4e789c2377a3",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Ý nghĩa lịch sử của Cao trào cách mạng 1930 – 1931 đối với cách mạng Việt Nam là: (Chọn 2 đáp án đúng)",
+      "normalized": "ý nghĩa lịch sử của cao trào cách mạng 1930 – 1931 đối với cách mạng việt nam là: (chọn 2 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Để lại cho Đảng những kinh nghiệm quý báu về kết hợp hai nhiệm vụ phản đế và phản phong\n• Khẳng định trong thực tế năng lực lãnh đạo cách mạng của Đảng Cộng sản Việt Nam\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 37.",
+      "options": [
+        {
+          "id": "104c410b-9f4e-5b72-aa21-c11919b93f58",
+          "text": "Để lại cho Đảng những kinh nghiệm quý báu về thực hiện chiến tranh nhân dân"
+        },
+        {
+          "id": "1053d6fd-4e82-5588-8de8-bf37c001e0a5",
+          "text": "Để lại cho Đảng những kinh nghiệm quý báu về kết hợp hai nhiệm vụ phản đế và phản phong"
+        },
+        {
+          "id": "acbc1ddf-e350-5980-8f2f-e3b7d1d35610",
+          "text": "Để lại cho Đảng những kinh nghiệm quý báu về thực hiện liên minh công nông dưới sự lãnh đạo của giai cấp nông dân"
+        },
+        {
+          "id": "8e187609-6392-5b09-8b0b-ef1be20310e3",
+          "text": "Khẳng định trong thực tế năng lực lãnh đạo cách mạng của Đảng Cộng sản Việt Nam"
+        }
+      ],
+      "correct": [
+        "1053d6fd-4e82-5588-8de8-bf37c001e0a5",
+        "8e187609-6392-5b09-8b0b-ef1be20310e3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "a6671048-ef23-587c-a174-7339cfbb4d4d",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Các tổ chức mặt trận được thành lập để tập hợp, đoàn kết các giai cấp, tầng lớp dân tộc là: (Chọn 2 đáp án đúng)",
+      "normalized": "các tổ chức mặt trận được thành lập để tập hợp, đoàn kết các giai cấp, tầng lớp dân tộc là: (chọn 2 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Hội Phản đế đồng minh (tháng 11/1930)\n• Việt Minh (Tháng 5/1941)\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 38.",
+      "options": [
+        {
+          "id": "3c4ad1ca-8bb4-5b19-a50a-2fa32335997f",
+          "text": "Hội Phản đế đồng minh (tháng 11/1930)"
+        },
+        {
+          "id": "15da8dfe-5b9c-5ef6-a4b4-a57a1368ac74",
+          "text": "Việt Minh (Tháng 5/1941)"
+        },
+        {
+          "id": "705a56dd-470e-550d-983e-49fe1c174529",
+          "text": "Tân Việt cách mạng Đảng (tháng 7/1928)"
+        },
+        {
+          "id": "a1883643-e36b-55dc-8be0-6696679fad2a",
+          "text": "Việt Nam Quốc dân Đảng (tháng 12/1927)"
+        }
+      ],
+      "correct": [
+        "3c4ad1ca-8bb4-5b19-a50a-2fa32335997f",
+        "15da8dfe-5b9c-5ef6-a4b4-a57a1368ac74"
+      ],
+      "sources": []
+    },
+    {
+      "id": "a002fb70-cd2c-5ad8-b2fe-2d8992ea5692",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Hội nghị Trung ương Đảng (29 – 30/3/1938) quyết định những nội dung nào? (Chọn 2 đáp án đúng)",
+      "normalized": "hội nghị trung ương đảng (29 – 30/3/1938) quyết định những nội dung nào? (chọn 2 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Bầu đồng chí Nguyễn Văn Cừ làm Tổng Bí thư của Đảng\n• Lập Mặt trận Dân chủ Đông Dương để tập hợp rộng rãi lực lượng, phát triển phong trào\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 39.",
+      "options": [
+        {
+          "id": "92777977-0b7b-5702-9a46-2326e5895e9b",
+          "text": "Bầu đồng chí Nguyễn Văn Cừ làm Tổng Bí thư của Đảng"
+        },
+        {
+          "id": "c27a7205-1401-5ceb-a95a-17bb517f77e3",
+          "text": "Lập Mặt trận Dân chủ Đông Dương để tập hợp rộng rãi lực lượng, phát triển phong trào"
+        },
+        {
+          "id": "be928661-827c-50f1-ac5e-1cfbe2a20b17",
+          "text": "Bầu đồng chí Trường Chinh làm Tổng Bí thư của Đảng"
+        },
+        {
+          "id": "590901b6-8b8b-5423-86dd-62de35665127",
+          "text": "Lập Mặt trận Việt Minh để tập hợp rộng rãi lực lượng, phát triển phong trào"
+        }
+      ],
+      "correct": [
+        "92777977-0b7b-5702-9a46-2326e5895e9b",
+        "c27a7205-1401-5ceb-a95a-17bb517f77e3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "470012f2-1218-581d-8584-514f541cdd6b",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chọn hai cụm từ lần lượt điền vào (1) và (2), theo Luận cương chính trị tháng 10/1930:\n\n\"Tính chất của cách mạng Đông Dương lúc đầu là một cuộc ___(1)___, có tính chất ___(2)___. Sau đó sẽ tiếp tục phát triển, bỏ qua thời kỳ tư bổn mà tranh đấu thẳng lên con đường xã hội chủ nghĩa.\"",
+      "normalized": "chọn hai cụm từ lần lượt điền vào (1) và (2), theo luận cương chính trị tháng 10/1930: \"tính chất của cách mạng đông dương lúc đầu là một cuộc ___(1)___, có tính chất ___(2)___. sau đó sẽ tiếp tục phát triển, bỏ qua thời kỳ tư bổn mà tranh đấu thẳng lên con đường xã hội chủ nghĩa.\"",
+      "explanation": "Câu hoàn chỉnh trong tài liệu: \"Tính chất của cách mạng Đông Dương lúc đầu là một cuộc cách mạng tư sản dân quyền, có tính chất thổ địa và phản đế. Sau đó sẽ tiếp tục phát triển, bỏ qua thời kỳ tư bổn mà tranh đấu thẳng lên con đường xã hội chủ nghĩa.\"\n\nĐáp án theo tài liệu:\n• Cách mạng tư sản dân quyền – thổ địa và phản đế\n\nCâu gốc dạng ghép cặp, đúng/sai hoặc điền khuyết đã được chuyển sang chọn phương án; giữ nguyên các cặp nội dung và đáp án trong tài liệu.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 40.",
+      "options": [
+        {
+          "id": "95321a31-4eb7-5be8-b51a-681504571bfa",
+          "text": "Cách mạng dân tộc dân chủ nhân dân - độc lập dân tộc và phản đế"
+        },
+        {
+          "id": "d17f3582-7744-514f-b9c1-cb8d7730965f",
+          "text": "Cách mạng tư sản dân quyền - độc lập dân tộc và phản đế"
+        },
+        {
+          "id": "a8ee5836-6956-5ba4-b2c4-9016e3f1bfca",
+          "text": "Cách mạng tư sản dân quyền – thổ địa và phản đế"
+        },
+        {
+          "id": "b2d0844a-c615-537c-a8c1-f66ac8b412b6",
+          "text": "Cách mạng dân tộc dân chủ nhân dân - thổ địa và phản đế"
+        }
+      ],
+      "correct": "a8ee5836-6956-5ba4-b2c4-9016e3f1bfca",
+      "sources": []
+    },
+    {
+      "id": "63811156-8de7-5785-9e2c-23a0c0eeee96",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Phong trào đấu tranh đòi tự do, dân chủ, cơm áo, hòa bình (1936-1939) được thực hiện dưới các hình thức nào? (Chọn 3 đáp án đúng)",
+      "normalized": "phong trào đấu tranh đòi tự do, dân chủ, cơm áo, hòa bình (1936-1939) được thực hiện dưới các hình thức nào? (chọn 3 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Đấu tranh trên mặt trận báo chí\n• Đấu tranh nghị trường\n• Tổ chức các cuộc mít tinh để tập hợp \"dân nguyện\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 41.",
+      "options": [
+        {
+          "id": "72695cf6-2e61-54de-b333-2d7f7cc354c1",
+          "text": "Đấu tranh trên mặt trận báo chí"
+        },
+        {
+          "id": "27327c4d-8057-54b4-a813-355e87b55492",
+          "text": "Đấu tranh trên mặt trận quân sự"
+        },
+        {
+          "id": "10133f77-6db0-5620-8e2f-2bc17abb2e98",
+          "text": "Đấu tranh nghị trường"
+        },
+        {
+          "id": "4c7edb7d-7bb2-5ff1-b34c-30481ab92883",
+          "text": "Tổ chức các cuộc mít tinh để tập hợp \"dân nguyện"
+        }
+      ],
+      "correct": [
+        "72695cf6-2e61-54de-b333-2d7f7cc354c1",
+        "10133f77-6db0-5620-8e2f-2bc17abb2e98",
+        "4c7edb7d-7bb2-5ff1-b34c-30481ab92883"
+      ],
+      "sources": []
+    },
+    {
+      "id": "d17142bb-fd3b-5e0a-be34-5f07f95f44b2",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Những hạn chế của Luận cương chính trị (tháng 10/1930) là: (Chọn 3 đáp án đúng)",
+      "normalized": "những hạn chế của luận cương chính trị (tháng 10/1930) là: (chọn 3 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Không nhấn mạnh nhiệm vụ giải phóng dân tộc\n• Không đề ra được một chiến lược liên minh dân tộc và giai cấp rộng rãi\n• Không nêu rõ mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 42.",
+      "options": [
+        {
+          "id": "37bbce19-46e7-5003-9194-d4808c1e3e22",
+          "text": "Không nhấn mạnh nhiệm vụ giải phóng dân tộc"
+        },
+        {
+          "id": "c0eb41ff-c525-5f3e-acaa-6312a3629958",
+          "text": "Không đề ra được một chiến lược liên minh dân tộc và giai cấp rộng rãi"
+        },
+        {
+          "id": "f2285167-d56a-53ac-a755-b96a82ce9593",
+          "text": "Không vạch ra được điều kiện cốt yếu cho sự thắng lợi của cách mạng ở Đông Dương là cần phải có một Đảng Cộng sản lãnh đạo"
+        },
+        {
+          "id": "4521fbde-7cb4-51c8-9fbc-5f952489ae77",
+          "text": "Không nêu rõ mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa"
+        }
+      ],
+      "correct": [
+        "37bbce19-46e7-5003-9194-d4808c1e3e22",
+        "c0eb41ff-c525-5f3e-acaa-6312a3629958",
+        "4521fbde-7cb4-51c8-9fbc-5f952489ae77"
+      ],
+      "sources": []
+    },
+    {
+      "id": "9e01c84d-1cd4-5f84-acdf-ed82bed6ff44",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Đại hội đại biểu lần thứ nhất của Đảng (tháng 3/1935) xác định nhiệm vụ trước mắt của cách mạng là: (Chọn 3 đáp án đúng)",
+      "normalized": "đại hội đại biểu lần thứ nhất của đảng (tháng 3/1935) xác định nhiệm vụ trước mắt của cách mạng là: (chọn 3 đáp án đúng)",
+      "explanation": "Đáp án theo tài liệu:\n• Mở rộng tuyên truyền chống đế quốc, chống chiến tranh\n• Củng cố và phát triển Đảng\n• Đẩy mạnh cuộc vận động tập hợp quần chúng\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 43.",
+      "options": [
+        {
+          "id": "ed1e35bb-d9f6-5721-b09b-82fd0765aabe",
+          "text": "Thực hiện cải cách ruộng đất"
+        },
+        {
+          "id": "50bda336-cc22-538e-999c-a35b91dc8035",
+          "text": "Mở rộng tuyên truyền chống đế quốc, chống chiến tranh"
+        },
+        {
+          "id": "fb7e48dd-9b8c-5eb1-a93f-7a5e194d6eb6",
+          "text": "Củng cố và phát triển Đảng"
+        },
+        {
+          "id": "7d38fedb-ffdb-51e0-bc93-15800c7e8662",
+          "text": "Đẩy mạnh cuộc vận động tập hợp quần chúng"
+        }
+      ],
+      "correct": [
+        "50bda336-cc22-538e-999c-a35b91dc8035",
+        "fb7e48dd-9b8c-5eb1-a93f-7a5e194d6eb6",
+        "7d38fedb-ffdb-51e0-bc93-15800c7e8662"
+      ],
+      "sources": []
+    },
+    {
+      "id": "9faa8001-8f7f-52a9-a933-e529d24e8415",
+      "chapter": "history-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Ghép mỗi văn kiện với tác giả tương ứng:\n\n(1) Luận cương chính trị (tháng 10/1930)\n(2) Cuốn \"Tờrốtky và phản cách mạng\" (tháng 5/1937)\n(3) Chung quanh vấn đề chiến sách mới (tháng 10/1936)\n(4) Cương lĩnh chính trị đầu tiên của Đảng (tháng 2/1930)\n\nChọn thứ tự đáp án tương ứng với (1), (2), (3), (4).",
+      "normalized": "ghép mỗi văn kiện với tác giả tương ứng: (1) luận cương chính trị (tháng 10/1930) (2) cuốn \"tờrốtky và phản cách mạng\" (tháng 5/1937) (3) chung quanh vấn đề chiến sách mới (tháng 10/1936) (4) cương lĩnh chính trị đầu tiên của đảng (tháng 2/1930) chọn thứ tự đáp án tương ứng với (1), (2), (3), (4).",
+      "explanation": "Đáp án theo tài liệu:\n• (1) Trần Phú; (2) Hà Huy Tập; (3) Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương; (4) Nguyễn Ái Quốc\n\nCâu gốc dạng ghép cặp, đúng/sai hoặc điền khuyết đã được chuyển sang chọn phương án; giữ nguyên các cặp nội dung và đáp án trong tài liệu.\n\nNguồn đối chiếu: Lịch-sử-đảng-bài-2 bản đầy đủ (1).docx, câu 44.",
+      "options": [
+        {
+          "id": "15047c11-24dd-5068-8296-481c9333e923",
+          "text": "(1) Trần Phú; (2) Hà Huy Tập; (3) Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương; (4) Nguyễn Ái Quốc"
+        },
+        {
+          "id": "fbae083f-eb95-589b-b982-22a58aefe9a1",
+          "text": "(1) Hà Huy Tập; (2) Trần Phú; (3) Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương; (4) Nguyễn Ái Quốc"
+        },
+        {
+          "id": "dfaef662-8065-57b2-884b-c31be3436bd2",
+          "text": "(1) Trần Phú; (2) Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương; (3) Hà Huy Tập; (4) Nguyễn Ái Quốc"
+        },
+        {
+          "id": "e4f9fb1a-5550-5635-8b87-cbf57e22dcf0",
+          "text": "(1) Nguyễn Ái Quốc; (2) Hà Huy Tập; (3) Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương; (4) Trần Phú"
+        }
+      ],
+      "correct": "15047c11-24dd-5068-8296-481c9333e923",
+      "sources": []
+    },
+    {
+      "id": "ffa6d4bc-c7b7-552a-859c-ec8b826a0c8d",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Phương châm “Đánh chắc, tiến chắc” và “đánh chắc thắng” xuất hiện trong chiến dịch nào sau đây:",
+      "normalized": "phương châm “đánh chắc, tiến chắc” và “đánh chắc thắng” xuất hiện trong chiến dịch nào sau đây:",
+      "explanation": "Phương châm đánh chắc, tiến chắc gắn với chiến dịch Điện Biên Phủ. Các phương án còn lại là tên những chiến dịch khác.\n\nĐáp án theo tài liệu:\n• Chiến dịch Điện Biên Phủ\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 1.",
+      "options": [
+        {
+          "id": "5edda8b0-33e7-5de9-b959-2d18a1fa3ad1",
+          "text": "Chiến dịch Hồ Chí Minh"
+        },
+        {
+          "id": "709fb71c-ce21-54c3-944d-f9ca2dd66a72",
+          "text": "Chiến dịch Biên giới"
+        },
+        {
+          "id": "9ecb6fd6-4889-5f89-a7ee-317a082457fe",
+          "text": "Chiến dịch Việt Bắc"
+        },
+        {
+          "id": "13b27404-f193-5d26-a4ab-7c94de5070da",
+          "text": "Chiến dịch Điện Biên Phủ"
+        }
+      ],
+      "correct": "13b27404-f193-5d26-a4ab-7c94de5070da",
+      "sources": []
+    },
+    {
+      "id": "b59ecbce-b7a7-5c7c-8436-f671cf9e875e",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Tại Đại hội đại biểu toàn quốc lần thứ II (2/1951), Đảng ra hoạt động công khai và quyết định đổi tên thành:",
+      "normalized": "tại đại hội đại biểu toàn quốc lần thứ ii (2/1951), đảng ra hoạt động công khai và quyết định đổi tên thành:",
+      "explanation": "Đại hội II tháng 2/1951 quyết định đưa Đảng ra hoạt động công khai với tên gọi Đảng Lao động Việt Nam. Bản đề Lịch-sử-bài-3.docx đánh dấu đúng tên này. Bản có hậu tố (1) đánh dấu đáp án khác.\n\nNguồn đối chiếu: Lịch-sử-bài-3.docx, câu 2. Văn kiện Đảng Toàn tập, tập 12, Lời giới thiệu.",
+      "options": [
+        {
+          "id": "9386ebe9-27c4-5699-8f67-eaf903b6051f",
+          "text": "Đảng Cộng sản Việt Nam"
+        },
+        {
+          "id": "4f1450cc-97cd-553e-b36e-852cbd8bd5b8",
+          "text": "Đảng Cộng sản Đông Dương"
+        },
+        {
+          "id": "702be078-a7df-5946-8624-5030aeeac0c3",
+          "text": "Đảng Lao động Việt Nam"
+        },
+        {
+          "id": "97d6e276-9f8a-565e-94d8-d90f70f891f5",
+          "text": "Hội nghiên cứu Chủ nghĩa Mác- Lê nin"
+        }
+      ],
+      "correct": "702be078-a7df-5946-8624-5030aeeac0c3",
+      "sources": []
+    },
+    {
+      "id": "16de0555-4737-59c3-af2c-c348ab442351",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Những thuận lợi cơ bản của nước Việt Nam Dân chủ Cộng hòa sau Cách mạng tháng Tám năm 1945 là:",
+      "normalized": "những thuận lợi cơ bản của nước việt nam dân chủ cộng hòa sau cách mạng tháng tám năm 1945 là:",
+      "explanation": "Trong các phương án của câu hỏi, thuận lợi được đánh dấu là Việt Nam trở thành quốc gia độc lập, tự do sau thắng lợi của Cách mạng Tháng Tám.\n\nĐáp án theo tài liệu:\n• Việt Nam trở thành quốc gia độc lập tự do\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 3.",
+      "options": [
+        {
+          "id": "8d5f4abb-40a6-53e9-b138-ab7ab6984770",
+          "text": "Việt Nam trở thành quốc gia độc lập tự do"
+        },
+        {
+          "id": "40a98fe8-3d0b-57d0-a67d-e37f7e10f98b",
+          "text": "Hệ thống chính quyền dày dặn kinh nghiệm quản lý"
+        },
+        {
+          "id": "a11e8521-e98d-576e-b1f6-01969b2dccd3",
+          "text": "Phong trào cách mạng trong nước phát triển mạnh mẽ"
+        },
+        {
+          "id": "c4dff195-8291-5ce5-9677-2f590f937a73",
+          "text": "Kinh tế ổn định"
+        }
+      ],
+      "correct": "8d5f4abb-40a6-53e9-b138-ab7ab6984770",
+      "sources": []
+    },
+    {
+      "id": "f1a6a7e2-a845-5257-a9e9-b74ba0ee696a",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Nhiệm vụ chính của cách mạng Việt Nam giai đoạn 1951 -1954 là đánh đuổi:",
+      "normalized": "nhiệm vụ chính của cách mạng việt nam giai đoạn 1951 -1954 là đánh đuổi:",
+      "explanation": "Nhiệm vụ chính được hỏi là đánh đuổi đế quốc Pháp xâm lược, phù hợp với mục tiêu kháng chiến chống thực dân Pháp trong giai đoạn 1951–1954.\n\nĐáp án theo tài liệu:\n• Đế quốc Pháp xâm lược\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 4.",
+      "options": [
+        {
+          "id": "ea90e0fc-d06b-5ddb-9af2-ce4d627f4d9b",
+          "text": "Giai cấp tư sản"
+        },
+        {
+          "id": "61b7b086-8b80-59f2-919a-ccfb333f69f5",
+          "text": "Đế quốc Pháp xâm lược"
+        },
+        {
+          "id": "7a8b7ea1-7560-5344-95a7-c3d38ec97d74",
+          "text": "Bọn phong kiến phản động"
+        },
+        {
+          "id": "47a6b012-a6a7-5fd2-8a1b-af8e0ff38f89",
+          "text": "Giai cấp công nhân"
+        }
+      ],
+      "correct": "61b7b086-8b80-59f2-919a-ccfb333f69f5",
+      "sources": []
+    },
+    {
+      "id": "13805643-79d9-52e5-b2f4-ecf3da9bcbf2",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Ai đã được cử làm Tư lệnh kiêm Bí thư Đảng ủy chiến dịch Điện Biên Phủ?",
+      "normalized": "ai đã được cử làm tư lệnh kiêm bí thư đảng ủy chiến dịch điện biên phủ?",
+      "explanation": "Đại tướng Võ Nguyên Giáp được cử làm Tư lệnh kiêm Bí thư Đảng ủy chiến dịch Điện Biên Phủ.\n\nĐáp án theo tài liệu:\n• Võ Nguyên Giáp\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 5.",
+      "options": [
+        {
+          "id": "84e6310b-3b17-58de-9143-dc73384da584",
+          "text": "Phạm Văn Đồng"
+        },
+        {
+          "id": "2507416b-5cc3-52ee-9e90-61cd033cebde",
+          "text": "Võ Nguyên Giáp"
+        },
+        {
+          "id": "30e4e9d6-4344-5bc6-83ec-67213c451ebe",
+          "text": "Văn Tiến Dũng"
+        },
+        {
+          "id": "4092e501-b730-597e-91be-7172c2ab38b7",
+          "text": "Nguyễn Chí Thanh"
+        }
+      ],
+      "correct": "2507416b-5cc3-52ee-9e90-61cd033cebde",
+      "sources": []
+    },
+    {
+      "id": "d197833a-c7e9-5d4f-8041-685d04cc5e5a",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Mục tiêu của cuộc cách mạng Đông Dương năm 1945 là:",
+      "normalized": "mục tiêu của cuộc cách mạng đông dương năm 1945 là:",
+      "explanation": "Chỉ thị Kháng chiến kiến quốc xác định mục tiêu cần nêu cao vẫn là dân tộc giải phóng, với khẩu hiệu Dân tộc trên hết, Tổ quốc trên hết.\n\nĐáp án theo tài liệu:\n• Dân tộc giải phóng\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 6.",
+      "options": [
+        {
+          "id": "e2ab710c-596e-53e4-bd50-1b1caf81ef3c",
+          "text": "Giải phóng dân cày"
+        },
+        {
+          "id": "36dcf65e-b149-52bf-81dc-eeeecb4afb71",
+          "text": "Giải phóng giai cấp nông dân"
+        },
+        {
+          "id": "6a410375-b7fd-5aba-adb6-930d45ff50d8",
+          "text": "Dân tộc giải phóng"
+        },
+        {
+          "id": "8063127f-bddf-5681-906a-d80533fa7935",
+          "text": "Xây dựng chủ nghĩa xã hội"
+        }
+      ],
+      "correct": "6a410375-b7fd-5aba-adb6-930d45ff50d8",
+      "sources": []
+    },
+    {
+      "id": "100d3520-557b-5ac3-a9bf-66296c9b5ec5",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Miền Bắc bắt đầu tiến lên chủ nghĩa xã hội từ năm bao nhiêu?",
+      "normalized": "miền bắc bắt đầu tiến lên chủ nghĩa xã hội từ năm bao nhiêu?",
+      "explanation": "Sau thắng lợi của cuộc kháng chiến chống Pháp và việc miền Bắc được giải phóng, miền Bắc bước vào thời kỳ quá độ lên chủ nghĩa xã hội từ năm 1954.\n\nĐáp án theo tài liệu:\n• 1954\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 7.",
+      "options": [
+        {
+          "id": "bcac584c-f3c8-5c43-a297-848bc65c7842",
+          "text": "1945"
+        },
+        {
+          "id": "37104c52-9727-58cf-82e4-27d13a162885",
+          "text": "1954"
+        },
+        {
+          "id": "a7dd4229-be0d-545a-b98e-aa5ea2a9b89e",
+          "text": "1975"
+        },
+        {
+          "id": "3a9e9bc2-303e-5fee-bf36-cc2e6df7445f",
+          "text": "1986"
+        }
+      ],
+      "correct": "37104c52-9727-58cf-82e4-27d13a162885",
+      "sources": []
+    },
+    {
+      "id": "6c2c97ef-8eb8-5d9f-afa1-0534c37f57f3",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Cuộc kháng chiến chống Pháp giai đoạn 1951 -1954 nhằm giải quyết mâu thuẫn:",
+      "normalized": "cuộc kháng chiến chống pháp giai đoạn 1951 -1954 nhằm giải quyết mâu thuẫn:",
+      "explanation": "Cuộc kháng chiến chống Pháp nhằm giải quyết mâu thuẫn giữa nhân dân Việt Nam với chủ nghĩa đế quốc xâm lược.\n\nĐáp án theo tài liệu:\n• Nhân dân Việt Nam với chủ nghĩa đế quốc xâm lược\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 8.",
+      "options": [
+        {
+          "id": "4976badc-0c2d-5ae4-84cd-f786bcf9f623",
+          "text": "Giai cấp công nhân với giai cấp nông dân"
+        },
+        {
+          "id": "78ee9018-0d0d-58d1-9344-377b80f8bc55",
+          "text": "Giai cấp công nhân với giai cấp tư sản"
+        },
+        {
+          "id": "b804c40b-58b5-54d1-b895-c6b318a413fe",
+          "text": "Nhân dân Việt Nam với chủ nghĩa đế quốc xâm lược"
+        },
+        {
+          "id": "dd55f49a-7238-543e-bbd4-14daa501021e",
+          "text": "Nhân dân Việt Nam với giai cấp tư sản"
+        }
+      ],
+      "correct": "b804c40b-58b5-54d1-b895-c6b318a413fe",
+      "sources": []
+    },
+    {
+      "id": "e01b43a9-275e-5d71-8fb7-43141c2e89ea",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Kẻ thù chính của Cách mạng Việt Nam được xác định trong Chỉ thị Kháng chiến kiến quốc ngày 25/11/1945 là:",
+      "normalized": "kẻ thù chính của cách mạng việt nam được xác định trong chỉ thị kháng chiến kiến quốc ngày 25/11/1945 là:",
+      "explanation": "Chỉ thị Kháng chiến kiến quốc ngày 25/11/1945 xác định kẻ thù chính là thực dân Pháp xâm lược, để tập trung đấu tranh chống chúng.\n\nĐáp án theo tài liệu:\n• Thực dân Pháp xâm lược\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 9.",
+      "options": [
+        {
+          "id": "e6f81ec4-bbab-53d7-b6e4-7ca7b78da004",
+          "text": "Tưởng giới thạch và tay sai"
+        },
+        {
+          "id": "f651a3d5-15f4-5e29-8d8a-3bb7589f6b8a",
+          "text": "Thực dân Pháp xâm lược"
+        },
+        {
+          "id": "600045dc-f34a-5f8e-a505-01517d05dbf4",
+          "text": "Thực dân Anh xâm lược"
+        },
+        {
+          "id": "da42fa3d-93f8-591a-a210-802353c3b7cc",
+          "text": "Giặc đói và giặc dốt"
+        }
+      ],
+      "correct": "f651a3d5-15f4-5e29-8d8a-3bb7589f6b8a",
+      "sources": []
+    },
+    {
+      "id": "7d900d25-ce19-5354-9230-5068dc0d71e9",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chính cương của Đảng Lao động Việt Nam được thông qua tại Đại hội II (2/1951) đã xác định nền tảng của cách mạng là:",
+      "normalized": "chính cương của đảng lao động việt nam được thông qua tại đại hội ii (2/1951) đã xác định nền tảng của cách mạng là:",
+      "explanation": "Cần phân biệt nền tảng với động lực của cách mạng. Nền tảng được xác định là công nhân, nông dân và lao động trí óc.\n\nĐáp án theo tài liệu:\n• Giai cấp công nhân, giai cấp nông dân, lao động trí óc\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 10.",
+      "options": [
+        {
+          "id": "a82de524-e4e2-5052-a62b-9071207a3ac4",
+          "text": "Giai cấp công nhân, giai cấp nông dân, lao động trí óc"
+        },
+        {
+          "id": "6f8fdf6c-8163-52c0-b2dd-806300844f93",
+          "text": "Giai cấp nông dân, giai cấp tư sản, lao động trí óc"
+        },
+        {
+          "id": "eea397c3-fd51-541e-bfec-cabd81d2a032",
+          "text": "Giai cấp công nhân, tầng lớp trí thức và phong kiến"
+        },
+        {
+          "id": "8d437824-b26f-5212-b3ca-5fb8d1f4d1ba",
+          "text": "Giai cấp nông dân, phong kiến và lao động trí óc"
+        }
+      ],
+      "correct": "a82de524-e4e2-5052-a62b-9071207a3ac4",
+      "sources": []
+    },
+    {
+      "id": "f8638178-e119-54a1-a149-95b157d55420",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Bài học kinh nghiệm nào của Đảng trong lãnh đạo khánh chiến chống thực dân Pháp xâm lược có thể được áp dụng cho cách mạng Việt Nam trong giai đoạn hiện nay?",
+      "normalized": "bài học kinh nghiệm nào của đảng trong lãnh đạo khánh chiến chống thực dân pháp xâm lược có thể được áp dụng cho cách mạng việt nam trong giai đoạn hiện nay?",
+      "explanation": "Bài học được nhấn mạnh trong câu này là đề ra đường lối đúng đắn, sáng tạo và phù hợp với thực tiễn ngay từ đầu cuộc kháng chiến.\n\nĐáp án theo tài liệu:\n• Đề ra đường lối đúng đắn, sáng tạo, phù hợp với thực tiễn lịch sử của cuộc kháng chiến ngay từ những ngày đầu\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 11.",
+      "options": [
+        {
+          "id": "6183902d-5783-5b87-a3ec-d23a14c42d57",
+          "text": "Phải luôn thực hiện kháng chiến trường kỳ"
+        },
+        {
+          "id": "94bbae75-4b26-5c0b-9247-bc5c02908339",
+          "text": "Đề ra đường lối đúng đắn, sáng tạo, phù hợp với thực tiễn lịch sử của cuộc kháng chiến ngay từ những ngày đầu"
+        },
+        {
+          "id": "e5485607-d162-5e42-8ae5-b3ea40baffc7",
+          "text": "Cần có giai cấp nông dân lên lãnh đạo"
+        },
+        {
+          "id": "ef872ce8-e8e1-56c9-bc29-9ab078fa4495",
+          "text": "Cần có tầng lớp trí thức lãnh đạo cách mạng"
+        }
+      ],
+      "correct": "94bbae75-4b26-5c0b-9247-bc5c02908339",
+      "sources": []
+    },
+    {
+      "id": "a7e0bf51-8938-5ebd-a105-02cdb58b88eb",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Bài học kinh nghiệm nào của Đảng trong lãnh đạo khánh chiến chống thực dân Pháp xâm lược có thể được áp dụng cho cách mạng Việt Nam trong giai đoạn hiện nay",
+      "normalized": "bài học kinh nghiệm nào của đảng trong lãnh đạo khánh chiến chống thực dân pháp xâm lược có thể được áp dụng cho cách mạng việt nam trong giai đoạn hiện nay",
+      "explanation": "Câu này nhấn mạnh bài học luôn coi trọng công tác xây dựng, chỉnh đốn Đảng. Đáp án cần chọn theo đúng nhóm phương án đi kèm.\n\nĐáp án theo tài liệu:\n• Luôn coi trọng công tác xây dựng, chỉnh đốn Đảng\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 12.",
+      "options": [
+        {
+          "id": "a4806c62-c576-5a2c-b33a-1c86d7222851",
+          "text": "Luôn coi trọng công tác xây dựng, chỉnh đốn Đảng"
+        },
+        {
+          "id": "f178d265-31c9-58aa-b9d7-af4baaf88c77",
+          "text": "Luôn đề cao vai trò lãnh đạo của giai cấp công nhân"
+        },
+        {
+          "id": "bac39329-7178-546b-a6f1-f21daa0392a4",
+          "text": "Luôn đề cao vai trò lãnh đạo của Nhà nước"
+        },
+        {
+          "id": "2daedf0c-2530-5a56-a831-692064a722b4",
+          "text": "Luôn phát triển giai cấp nông dân đông đảo nhất trong xã hội"
+        }
+      ],
+      "correct": "a4806c62-c576-5a2c-b33a-1c86d7222851",
+      "sources": []
+    },
+    {
+      "id": "46fe1276-6a07-5f46-aa35-5a6d9df25056",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Những nhiệm vụ trước mắt được Đảng xác định trong bản Chỉ thị kháng chiến kiến quốc ngày 25/11/1945 là:",
+      "normalized": "những nhiệm vụ trước mắt được đảng xác định trong bản chỉ thị kháng chiến kiến quốc ngày 25/11/1945 là:",
+      "explanation": "Bốn nhiệm vụ trước mắt gồm củng cố chính quyền, chống thực dân Pháp, bài trừ nội phản và cải thiện đời sống nhân dân.\n\nĐáp án theo tài liệu:\n• Củng cố chính quyền, chống thực dân Pháp, bài trừ nội phản, cải thiện đời sống của nhân dân\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 13.",
+      "options": [
+        {
+          "id": "505da24c-11ff-5ad7-9593-c6a527e3d2b3",
+          "text": "Củng cố chính quyền, chống thực dân Pháp, bài trừ nội phản, cải thiện đời sống của nhân dân"
+        },
+        {
+          "id": "54d12905-7e21-513a-95be-1aec4ac73218",
+          "text": "Đánh đuổi quân Tưởng"
+        },
+        {
+          "id": "4cbeedb0-1360-52d0-8cc8-1bdb784e89c7",
+          "text": "Hòa hoãn với thực dân Pháp"
+        },
+        {
+          "id": "26171f9a-61f5-5e1f-8697-ade75dfd3592",
+          "text": "Mở lớp học các cấp"
+        }
+      ],
+      "correct": "505da24c-11ff-5ad7-9593-c6a527e3d2b3",
+      "sources": []
+    },
+    {
+      "id": "b62738a5-e8eb-5955-8e5e-b8f73f9b60d0",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Tình hình nước Việt Nam Dân chủ Cộng hòa sau Cách mạng tháng Tám năm 1945 được ví như:",
+      "normalized": "tình hình nước việt nam dân chủ cộng hòa sau cách mạng tháng tám năm 1945 được ví như:",
+      "explanation": "Cụm từ ngàn cân treo sợi tóc diễn tả tình thế rất khó khăn của chính quyền cách mạng non trẻ sau Cách mạng Tháng Tám.\n\nĐáp án theo tài liệu:\n• Ngàn cân treo sợi tóc\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 14.",
+      "options": [
+        {
+          "id": "f4ad3448-2aab-5bd2-be07-5bbd1ea75bc5",
+          "text": "Nước sôi lửa nóng"
+        },
+        {
+          "id": "db82cdb3-388b-560f-9738-afd7e9a273a7",
+          "text": "Nước sôi lửa bỏng"
+        },
+        {
+          "id": "cec4611d-85cb-56e9-8ae6-e817d925c37e",
+          "text": "Ngàn cân treo sợi tóc"
+        },
+        {
+          "id": "12817e85-730b-5a99-824b-3d384b42c7e3",
+          "text": "Trứng nước"
+        }
+      ],
+      "correct": "cec4611d-85cb-56e9-8ae6-e817d925c37e",
+      "sources": []
+    },
+    {
+      "id": "99898ae5-4385-5eca-88cb-3d82d9de27a0",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chính cương của Đảng Lao động Việt Nam được thông qua tại Đại hội II (2/1951) đã xác định xã hội Việt Nam gồm 3 tính chất, đó là:",
+      "normalized": "chính cương của đảng lao động việt nam được thông qua tại đại hội ii (2/1951) đã xác định xã hội việt nam gồm 3 tính chất, đó là:",
+      "explanation": "Chính cương xác định ba tính chất của xã hội Việt Nam là dân chủ nhân dân, một phần thuộc địa và nửa phong kiến.\n\nĐáp án theo tài liệu:\n• Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 15.",
+      "options": [
+        {
+          "id": "048718ff-103f-5c87-8f35-27fb473d989b",
+          "text": "Phong kiến, dân tộc, dân chủ"
+        },
+        {
+          "id": "f8284eb2-ce31-5f36-be66-a348f510dfa8",
+          "text": "Thuộc địa, dân chủ, xã hội chủ nghĩa"
+        },
+        {
+          "id": "cd0d130b-ea54-55cc-aae0-c40e3630db2d",
+          "text": "Dân tộc, dân chủ, xã hội chủ nghĩa"
+        },
+        {
+          "id": "3ee7fe8d-8dc6-5f19-a5a5-c27d467b5b73",
+          "text": "Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến"
+        }
+      ],
+      "correct": "3ee7fe8d-8dc6-5f19-a5a5-c27d467b5b73",
+      "sources": []
+    },
+    {
+      "id": "ec805225-f578-5a01-8b6f-be43eaf39145",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Một trong những khó khăn, thách thức đối với nước Việt Nam Dân chủ Cộng Hòa sau Cách mạng tháng Tám năm 1945 là:",
+      "normalized": "một trong những khó khăn, thách thức đối với nước việt nam dân chủ cộng hòa sau cách mạng tháng tám năm 1945 là:",
+      "explanation": "Tài liệu trắc nghiệm đánh dấu phương án khoảng 95% dân số mù chữ. Đây là khó khăn về văn hóa, giáo dục do chế độ cũ để lại.\n\nĐáp án theo tài liệu:\n• Khoảng 95% dân số mù chữ\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 16.",
+      "options": [
+        {
+          "id": "dd4c06f1-9171-52b1-8779-2171b2a4a6f6",
+          "text": "Khoảng 95% dân số mù chữ"
+        },
+        {
+          "id": "a2b12f4d-ad3c-57c5-abad-80b483f4d565",
+          "text": "Thực dân Pháp quay trở lại xâm lược miền Bắc Việt Nam"
+        },
+        {
+          "id": "33b5506c-a840-5d44-8439-356afbe1b7e0",
+          "text": "Chủ nghĩa xã hội rơi vào khủng hoảng ở nhiều nước xã hội chủ nghĩa"
+        },
+        {
+          "id": "8c061961-5cdb-59f0-a980-09cdb82a618a",
+          "text": "Tình trạng vi phạm pháp luật, vượt biên trái phép diễn ra phổ biến"
+        }
+      ],
+      "correct": "dd4c06f1-9171-52b1-8779-2171b2a4a6f6",
+      "sources": []
+    },
+    {
+      "id": "bdf20ed9-3755-5ea4-9933-95d26fd75a73",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Cuộc chiến đấu mở đầu cho cuộc kháng chiến chống Pháp của quân và dân ta tại Hà Nội diễn ra trong bao nhiêu ngày?",
+      "normalized": "cuộc chiến đấu mở đầu cho cuộc kháng chiến chống pháp của quân và dân ta tại hà nội diễn ra trong bao nhiêu ngày?",
+      "explanation": "Quân và dân Hà Nội chiến đấu 60 ngày đêm, góp phần giam chân địch và tạo điều kiện để cả nước chuẩn bị kháng chiến lâu dài.\n\nĐáp án theo tài liệu:\n• 60 ngày đêm\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 17.",
+      "options": [
+        {
+          "id": "8d422b65-c699-5676-98a0-e780a6c60a0b",
+          "text": "60 ngày đêm"
+        },
+        {
+          "id": "bf73cace-5fd0-501e-a1bb-28a51316e78f",
+          "text": "30 ngày đêm"
+        },
+        {
+          "id": "c48bbc80-76f0-598d-a695-0a675dee8ffd",
+          "text": "90 ngày đêm"
+        },
+        {
+          "id": "62c24ff9-8b7c-52ef-9058-3b5d9727cce9",
+          "text": "12 ngày đêm"
+        }
+      ],
+      "correct": "8d422b65-c699-5676-98a0-e780a6c60a0b",
+      "sources": []
+    },
+    {
+      "id": "596dd6aa-61fb-5171-b446-26aedb9efc06",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Đại hội đại biểu toàn toàn quốc lần thứ II (2/1951), đã thông qua bản Chính cương của Đảng lao động Việt Nam do ai soạn thảo:",
+      "normalized": "đại hội đại biểu toàn toàn quốc lần thứ ii (2/1951), đã thông qua bản chính cương của đảng lao động việt nam do ai soạn thảo:",
+      "explanation": "Chính cương của Đảng Lao động Việt Nam được thông qua tại Đại hội II tháng 2/1951 do Trường Chinh soạn thảo.\n\nĐáp án theo tài liệu:\n• Trường Chinh\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 18.",
+      "options": [
+        {
+          "id": "24b522b8-9a69-536f-a398-20180fd45390",
+          "text": "Chủ tịch Hồ Chí Minh"
+        },
+        {
+          "id": "a5b6c1fa-2750-58e0-bc80-f9838d218f52",
+          "text": "Trường Chinh"
+        },
+        {
+          "id": "863323e8-321a-5dc6-ac19-c0a64806cb18",
+          "text": "Võ Nguyên Giáp"
+        },
+        {
+          "id": "d169f511-f177-56ae-b3ec-6ceb324e192f",
+          "text": "Lê Duẩn"
+        }
+      ],
+      "correct": "a5b6c1fa-2750-58e0-bc80-f9838d218f52",
+      "sources": []
+    },
+    {
+      "id": "1881bfac-47ba-5736-9b0b-da41b0c81e82",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Sau 2/9/1945, nhiệm vụ lớn, quan trọng, cấp bách mà Đảng, Chính phủ và chủ tịch Hồ Chí Minh chỉ ra là (chọn nhiều đáp án): (Sinh viên chọn 2 đáp án đúng nhất)",
+      "normalized": "sau 2/9/1945, nhiệm vụ lớn, quan trọng, cấp bách mà đảng, chính phủ và chủ tịch hồ chí minh chỉ ra là (chọn nhiều đáp án): (sinh viên chọn 2 đáp án đúng nhất)",
+      "explanation": "Theo đáp án đánh dấu trong bộ câu hỏi, cần chọn đồng thời chống giặc đói, đẩy lùi nạn đói và chống giặc nội phản. Câu này yêu cầu hai lựa chọn.\n\nĐáp án theo tài liệu:\n• Chống giặc đói, đẩy lùi nạn đói\n• Chống giặc nội phản\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 19.",
+      "options": [
+        {
+          "id": "651265b1-5e01-54f6-ab16-413e5f1b7c43",
+          "text": "Chống giặc đói, đẩy lùi nạn đói"
+        },
+        {
+          "id": "af072d50-95da-5d47-9604-ab2f68900da3",
+          "text": "Chống đế quốc Mỹ"
+        },
+        {
+          "id": "c1366c59-36f4-5518-acd8-0288dab773ff",
+          "text": "Chống giặc nội phản"
+        },
+        {
+          "id": "2384df8e-f269-5f58-a626-56fea62e4740",
+          "text": "Chống lại phong kiến, phản động"
+        }
+      ],
+      "correct": [
+        "651265b1-5e01-54f6-ab16-413e5f1b7c43",
+        "c1366c59-36f4-5518-acd8-0288dab773ff"
+      ],
+      "sources": []
+    },
+    {
+      "id": "6e823ce7-e07e-58ef-858a-a5db3e5cc4cf",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Kết quả của cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ là:",
+      "normalized": "kết quả của cuộc kháng chiến chống thực dân pháp và can thiệp mỹ là:",
+      "explanation": "Kết quả được hỏi là miền Bắc được hoàn toàn giải phóng. Giải phóng hoàn toàn miền Nam thuộc giai đoạn lịch sử sau đó.\n\nĐáp án theo tài liệu:\n• Giải phóng hoàn toàn miền Bắc\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 20.",
+      "options": [
+        {
+          "id": "897e09d8-956a-5f57-8dfc-6da77815a098",
+          "text": "Thành lập nhà nước Việt Nam dân chủ cộng hòa"
+        },
+        {
+          "id": "068663da-f093-59a3-b4fe-ec8b8a056618",
+          "text": "Thành lập Đảng Cộng sản Việt Nam"
+        },
+        {
+          "id": "294d3230-42c2-5ec1-a121-dff69d114ecc",
+          "text": "Giải phóng hoàn toàn miền Bắc"
+        },
+        {
+          "id": "79d9db07-841f-5ffa-b867-bf5502d0045f",
+          "text": "Giải phóng hoàn toàn miền Nam"
+        }
+      ],
+      "correct": "294d3230-42c2-5ec1-a121-dff69d114ecc",
+      "sources": []
+    },
+    {
+      "id": "f86e79d1-5a4e-5147-972f-b00f7f6af788",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chính cương của Đảng Lao động Việt Nam được thông qua tại Đại hội II (2/1951) đã xác định động lực của cách mạng gồm 4 giai cấp, tầng lớp đó là:",
+      "normalized": "chính cương của đảng lao động việt nam được thông qua tại đại hội ii (2/1951) đã xác định động lực của cách mạng gồm 4 giai cấp, tầng lớp đó là:",
+      "explanation": "Động lực gồm công nhân, nông dân, tiểu tư sản và tư sản dân tộc. Không nhầm danh sách này với nền tảng công nhân, nông dân và lao động trí óc.\n\nĐáp án theo tài liệu:\n• Công nhân, nông dân, tiểu tư sản, tư sản dân tộc\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 21.",
+      "options": [
+        {
+          "id": "e0cdb9c7-1518-5665-a310-3dc76842ddde",
+          "text": "Công nhân, nông dân, trí thức, địa chủ phong kiến"
+        },
+        {
+          "id": "481db0f1-3465-59f5-9e3b-53da9ae35220",
+          "text": "Nông dân, tư sản, tiểu tư sản, địa chủ phong kiến"
+        },
+        {
+          "id": "a746e0ff-109c-5c60-8edf-b23d2e77f143",
+          "text": "Công nhân, nông dân, tiểu tư sản, tư sản dân tộc"
+        },
+        {
+          "id": "513ccea9-af15-59c5-892e-47e441856fbe",
+          "text": "Công nhân, trí thức, địa chủ phong kiến, tư sản"
+        }
+      ],
+      "correct": "a746e0ff-109c-5c60-8edf-b23d2e77f143",
+      "sources": []
+    },
+    {
+      "id": "bd885006-dcd4-566d-80cb-bd5616d4beae",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chọn câu trả lời đúng và đầy đủ nhất: Cách mạng Việt Nam giai đoạn từ 1945 -1947 với nội dung cơ bản của đường lối kháng chiến là:",
+      "normalized": "chọn câu trả lời đúng và đầy đủ nhất: cách mạng việt nam giai đoạn từ 1945 -1947 với nội dung cơ bản của đường lối kháng chiến là:",
+      "explanation": "Nội dung cơ bản của đường lối kháng chiến gồm toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính; phải chọn phương án nêu đầy đủ các nội dung.\n\nĐáp án theo tài liệu:\n• Dựa trên sức mạnh toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 22.",
+      "options": [
+        {
+          "id": "4e66c19d-9ee0-5ad1-b85f-8772f3fe59a1",
+          "text": "Lâu dài, toàn diện"
+        },
+        {
+          "id": "5f8205b0-f12e-585d-a8b9-b9f32455edc0",
+          "text": "Kháng chiến toàn dân"
+        },
+        {
+          "id": "54a90c9a-b8e2-5439-8df4-9743c59ff977",
+          "text": "Kháng chiến trường kỳ"
+        },
+        {
+          "id": "2f8877b9-3387-5ee5-892d-c73e11f3b29f",
+          "text": "Dựa trên sức mạnh toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính"
+        }
+      ],
+      "correct": "2f8877b9-3387-5ee5-892d-c73e11f3b29f",
+      "sources": []
+    },
+    {
+      "id": "e9190af4-6763-56f4-a830-4bde256d4425",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chọn câu trả lời đúng và đầy đủ nhất: Năm 1945, Chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của chủ tịch Hồ Chí Minh xác định nhiệm vụ trước mắt là:",
+      "normalized": "chọn câu trả lời đúng và đầy đủ nhất: năm 1945, chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của chủ tịch hồ chí minh xác định nhiệm vụ trước mắt là:",
+      "explanation": "Câu hỏi yêu cầu đáp án đầy đủ nên lựa chọn phải bao gồm cả diệt giặc đói, diệt giặc dốt và diệt giặc ngoại xâm.\n\nĐáp án theo tài liệu:\n• Diệt giặc đói, diệt giặc dốt, diệt giặc ngoại xâm\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 23.",
+      "options": [
+        {
+          "id": "356f6625-8633-5c86-a354-75110065ec8b",
+          "text": "Diệt giặc đói"
+        },
+        {
+          "id": "44c7ba81-0685-5e27-943f-6ff79d1fc999",
+          "text": "Diệt giặc dốt"
+        },
+        {
+          "id": "a4f9a421-9b4d-5e27-a6d6-04184ad35c02",
+          "text": "Diệt giặc ngoại xâm"
+        },
+        {
+          "id": "07010372-a755-58d0-b83c-7929dd252db0",
+          "text": "Diệt giặc đói, diệt giặc dốt, diệt giặc ngoại xâm"
+        }
+      ],
+      "correct": "07010372-a755-58d0-b83c-7929dd252db0",
+      "sources": []
+    },
+    {
+      "id": "2230c1fd-f9ac-5886-a196-28f0cefb35f3",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Ngay sau khi chiến dịch Điện Biên Phủ kết thúc, Hội nghị quốc tế về chấm dứt chiến tranh ở Đông Dương đã diễn ra tại đâu:",
+      "normalized": "ngay sau khi chiến dịch điện biên phủ kết thúc, hội nghị quốc tế về chấm dứt chiến tranh ở đông dương đã diễn ra tại đâu:",
+      "explanation": "Địa điểm được đánh dấu là Giơnevơ, nơi diễn ra hội nghị về chấm dứt chiến tranh, lập lại hòa bình ở Đông Dương năm 1954.\n\nĐáp án theo tài liệu:\n• Giơnevơ\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 24.",
+      "options": [
+        {
+          "id": "0adbc020-1be7-5adf-9a97-98b107b5262d",
+          "text": "Pari"
+        },
+        {
+          "id": "a96e57df-93aa-50cd-a69a-23a577e9e515",
+          "text": "Giơnevơ"
+        },
+        {
+          "id": "4f7e5fb0-eb87-5eb7-8400-c1a63b537378",
+          "text": "Postdam"
+        },
+        {
+          "id": "0ca32968-296d-5353-bbe1-4fe09bc6e6a9",
+          "text": "New York"
+        }
+      ],
+      "correct": "a96e57df-93aa-50cd-a69a-23a577e9e515",
+      "sources": []
+    },
+    {
+      "id": "3747b657-d805-5657-8b50-7b14cf594127",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Để củng cố chính quyền, Nhà nước Việt Nam tổ chức cuộc bầu cử toàn quốc lần đầu tiên vào năm nào?",
+      "normalized": "để củng cố chính quyền, nhà nước việt nam tổ chức cuộc bầu cử toàn quốc lần đầu tiên vào năm nào?",
+      "explanation": "Cuộc Tổng tuyển cử đầu tiên diễn ra ngày 6/1/1946. Vì câu hỏi chỉ yêu cầu năm, đáp án cần chọn là 1946.\n\nĐáp án theo tài liệu:\n• 1946\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 25.",
+      "options": [
+        {
+          "id": "ac1020b1-8c0a-5647-8a41-90f7bc20350c",
+          "text": "1945"
+        },
+        {
+          "id": "ee966689-ad15-5582-8250-afd848d7d36b",
+          "text": "1946"
+        },
+        {
+          "id": "4d88eece-2d21-5f2f-91f5-e3c03f327209",
+          "text": "1954"
+        },
+        {
+          "id": "7ef849f1-d78d-54ff-b736-fac6d8385a6a",
+          "text": "1975"
+        }
+      ],
+      "correct": "ee966689-ad15-5582-8250-afd848d7d36b",
+      "sources": []
+    },
+    {
+      "id": "2af9f1a2-5f80-5a03-92d2-036341f1f658",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Trong giai đoạn hiện nay, để bảo vệ thành quả cuả các cuộc cách mạng, đất nước ta cần đặt dưới sự lãnh đạo của:",
+      "normalized": "trong giai đoạn hiện nay, để bảo vệ thành quả cuả các cuộc cách mạng, đất nước ta cần đặt dưới sự lãnh đạo của:",
+      "explanation": "Theo nội dung và đáp án của tài liệu, đất nước cần đặt dưới sự lãnh đạo của Đảng Cộng sản để bảo vệ thành quả cách mạng.\n\nĐáp án theo tài liệu:\n• Đảng Cộng sản\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 26.",
+      "options": [
+        {
+          "id": "bf29d389-68ac-5a5a-a8cc-137d0d6fab07",
+          "text": "Đảng Cộng sản"
+        },
+        {
+          "id": "f97fb88c-ea12-59bd-b093-8651a2a5a301",
+          "text": "Nhà nước xã hội chủ nghĩa"
+        },
+        {
+          "id": "b89b61f7-9684-5bfe-8ff6-a29424b84c31",
+          "text": "Giai cấp công nhân"
+        },
+        {
+          "id": "95329e22-ff14-5420-a2d9-e4a4d3dfd03d",
+          "text": "Giai cấp nông dân"
+        }
+      ],
+      "correct": "bf29d389-68ac-5a5a-a8cc-137d0d6fab07",
+      "sources": []
+    },
+    {
+      "id": "2f10d673-d781-5466-b20e-79fc4240b295",
+      "chapter": "history-3",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chỉ thị Kháng chiến kiến quốc của Ban chấp hành Trung ương Đảng ra đời năm nào?",
+      "normalized": "chỉ thị kháng chiến kiến quốc của ban chấp hành trung ương đảng ra đời năm nào?",
+      "explanation": "Chỉ thị Kháng chiến kiến quốc của Ban Chấp hành Trung ương Đảng ban hành ngày 25/11/1945; câu hỏi yêu cầu chọn năm 1945.\n\nĐáp án theo tài liệu:\n• 1945\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 27.",
+      "options": [
+        {
+          "id": "bce1b3e6-e68c-5966-88aa-0dd0a99c5012",
+          "text": "1945"
+        },
+        {
+          "id": "9286722b-97e3-55da-8ab0-2de2e0e2cc16",
+          "text": "1946"
+        },
+        {
+          "id": "382b2bab-d064-55c5-9db8-7056222c5a3d",
+          "text": "1947"
+        },
+        {
+          "id": "58a7fc33-4b5b-56a2-978c-578d991e1231",
+          "text": "1948"
+        }
+      ],
+      "correct": "bce1b3e6-e68c-5966-88aa-0dd0a99c5012",
+      "sources": []
+    },
+    {
+      "id": "5d8a429a-f58c-504b-b69b-e82f5a4c89a1",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Tại sao chuyển mạch lại giúp tăng băng thông trong mạng LAN?",
+      "normalized": "tại sao chuyển mạch lại giúp tăng băng thông trong mạng lan?",
+      "explanation": "Đáp án đúng: Tách biệt giao thông trên từng Segment (phân đoạn mạng)\n\nVì sao đúng: Switch tách các miền va chạm theo cổng và cho phép nhiều cặp cổng truyền đồng thời.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 1.",
+      "options": [
+        {
+          "id": "0f374a15-dd22-5cdf-a236-e0e64a9fab62",
+          "text": "Giảm số lượng thiết bị kết nối"
+        },
+        {
+          "id": "207d3519-b485-589e-b584-7fa13529da54",
+          "text": "Tách biệt giao thông trên từng Segment (phân đoạn mạng)"
+        },
+        {
+          "id": "e30ce62f-fca8-5292-bda8-801fe2cfc14b",
+          "text": "Tăng tốc độ của từng thiết bị"
+        },
+        {
+          "id": "200d2b91-02a7-5625-8031-cd79be8d5607",
+          "text": "Giảm số lượng Frame nhận"
+        }
+      ],
+      "correct": "207d3519-b485-589e-b584-7fa13529da54",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "bd56bcff-0a77-56fe-8950-dee075c42e1c",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Mục đích của việc đặt mật khẩu cho chế độ đặc quyền Privilege là gì?",
+      "normalized": "mục đích của việc đặt mật khẩu cho chế độ đặc quyền privilege là gì?",
+      "explanation": "Đáp án đúng: Để bảo mật việc cấu hình Switch\n\nVì sao đúng: Chế độ đặc quyền cho phép truy cập các thao tác quản trị, nên cần giới hạn người được vào.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 2.",
+      "options": [
+        {
+          "id": "da650806-0bc3-5f66-be9e-36a68b86997d",
+          "text": "Để tăng tốc độ xử lý"
+        },
+        {
+          "id": "79f3f49e-b80b-55c0-abe6-b003af503309",
+          "text": "Để bảo mật việc cấu hình Switch"
+        },
+        {
+          "id": "d80133f5-b543-5262-8a05-12c0f3339678",
+          "text": "Để ngăn chặn kết nối không dây"
+        },
+        {
+          "id": "060e0513-3b40-5e73-b6e5-e25c31040ee9",
+          "text": "Để ngăn chặn kết nối từ xa"
+        }
+      ],
+      "correct": "79f3f49e-b80b-55c0-abe6-b003af503309",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "37337d49-faa0-5ee1-ac47-679666b17380",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Tại sao cần xóa tập tin vlan.dat trước khi cấu hình Switch mới?",
+      "normalized": "tại sao cần xóa tập tin vlan.dat trước khi cấu hình switch mới?",
+      "explanation": "Đáp án đúng: Để tránh xung đột thông tin VLAN cũ\n\nVì sao đúng: vlan.dat lưu cơ sở dữ liệu VLAN trên một số switch Cisco. VLAN cũ có thể tồn tại riêng với cấu hình khởi động.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 3.",
+      "options": [
+        {
+          "id": "b2e030c9-08f5-5093-9a33-1c7f78dc44f6",
+          "text": "Để giải phóng dung lượng"
+        },
+        {
+          "id": "4552fcdf-266c-53a8-8936-2ea1272a74ab",
+          "text": "Để tránh xung đột thông tin VLAN cũ"
+        },
+        {
+          "id": "13665baa-3cea-59f5-9456-64d65a1266da",
+          "text": "Để cập nhật firmware"
+        },
+        {
+          "id": "110b2c0d-09d0-5b67-876e-e7368a8d8db5",
+          "text": "Để tăng cường bảo mật"
+        }
+      ],
+      "correct": "4552fcdf-266c-53a8-8936-2ea1272a74ab",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "55fef2e2-b0d0-502d-b51b-8151da31f14d",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Để xóa cấu hình khởi động của Switch, tập tin nào cần được xóa?",
+      "normalized": "để xóa cấu hình khởi động của switch, tập tin nào cần được xóa?",
+      "explanation": "Đáp án đúng: startup-config\n\nVì sao đúng: startup-config là cấu hình được nạp khi khởi động. Trên Cisco IOS, thường dùng erase startup-config, với cách lưu vật lý tùy mẫu thiết bị.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 4.",
+      "options": [
+        {
+          "id": "f90e83f4-9e85-5960-aaa7-aa8860e6b3ca",
+          "text": "config.text"
+        },
+        {
+          "id": "4e002e2d-6dba-5c96-bfd5-82673cdbe4e3",
+          "text": "vlan.dat"
+        },
+        {
+          "id": "0c006118-92df-5391-9768-5e510548686a",
+          "text": "startup-config"
+        },
+        {
+          "id": "9ff50850-6267-5717-8735-bbed456eb216",
+          "text": "running-config"
+        }
+      ],
+      "correct": "0c006118-92df-5391-9768-5e510548686a",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "23f2dbfb-a1ef-50d0-b11b-6becc962e463",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Tại sao bộ đệm chia sẻ lại có ưu điểm hơn bộ đệm theo Port?",
+      "normalized": "tại sao bộ đệm chia sẻ lại có ưu điểm hơn bộ đệm theo port?",
+      "explanation": "Đáp án đúng: Giúp tối ưu hóa việc chuyển Frame\n\nVì sao đúng: Bộ nhớ dùng chung cấp phát dung lượng theo nhu cầu của từng cổng, giúp hấp thụ các đợt lưu lượng tăng tạm thời.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 5.",
+      "options": [
+        {
+          "id": "2289c34b-9a33-56c2-a371-19db44a55cfb",
+          "text": "Dung lượng bộ đệm lớn hơn"
+        },
+        {
+          "id": "185ad050-b3e3-5e7f-be47-b15fba2b20ab",
+          "text": "Giúp tối ưu hóa việc chuyển Frame"
+        },
+        {
+          "id": "72263d55-de3d-541e-83a3-7a68beac069e",
+          "text": "Không cần ghi nhận thời gian"
+        },
+        {
+          "id": "c03d8cfc-a24d-51dd-bb2c-e73f28fbf73d",
+          "text": "Không cần phân bổ băng thông"
+        }
+      ],
+      "correct": "185ad050-b3e3-5e7f-be47-b15fba2b20ab",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "53e4608e-3699-5e9d-99c9-0d5c928416f4",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Thiết bị nào thường được sử dụng để thay thế Hub trong mạng LAN?",
+      "normalized": "thiết bị nào thường được sử dụng để thay thế hub trong mạng lan?",
+      "explanation": "Đáp án đúng: Switch\n\nVì sao đúng: Switch thay hub bằng cách học địa chỉ MAC và gửi unicast đã biết tới đúng cổng.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 6.",
+      "options": [
+        {
+          "id": "528548bf-0de3-5d0a-b0e4-512069fac8ef",
+          "text": "Router"
+        },
+        {
+          "id": "875df958-1355-5774-8514-94a5b98885dc",
+          "text": "Switch"
+        },
+        {
+          "id": "29bcb96b-c8b5-5c94-b30d-52c8bfc56072",
+          "text": "Firewall"
+        },
+        {
+          "id": "68106362-f54e-52c8-bb10-9eb2be369c7e",
+          "text": "Repeater"
+        }
+      ],
+      "correct": "875df958-1355-5774-8514-94a5b98885dc",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "29915601-523e-5c49-a00d-affb95fe4f66",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chuyển mạch là kỹ thuật giúp giảm tắc nghẽn trong mạng nào?",
+      "normalized": "chuyển mạch là kỹ thuật giúp giảm tắc nghẽn trong mạng nào?",
+      "explanation": "Đáp án đúng: Ethernet\n\nVì sao đúng: Chuyển mạch Ethernet tách luồng giữa các cổng và giảm việc dùng chung môi trường truyền.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 7.",
+      "options": [
+        {
+          "id": "8210e851-4a06-5384-9949-cbc6b9ae2ea6",
+          "text": "Ethernet"
+        },
+        {
+          "id": "eaf1d521-c702-53f0-9617-5d1d91682a30",
+          "text": "Token Bus"
+        },
+        {
+          "id": "9c3e9eb3-ecf3-5ae2-9046-341a59186686",
+          "text": "WAN"
+        },
+        {
+          "id": "6c140aa3-c1fa-5493-b7b3-7319e153c482",
+          "text": "GAN"
+        }
+      ],
+      "correct": "8210e851-4a06-5384-9949-cbc6b9ae2ea6",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "e7b90718-df51-560c-b445-6ec452c31b5e",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Phương pháp chuyển mạch nào yêu cầu Switch nhận toàn bộ Frame trước khi chuyển đi?",
+      "normalized": "phương pháp chuyển mạch nào yêu cầu switch nhận toàn bộ frame trước khi chuyển đi?",
+      "explanation": "Đáp án đúng: Store-and-Forward\n\nVì sao đúng: Store-and-forward nhận toàn bộ khung và kiểm tra FCS trước khi chuyển tiếp.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 8.",
+      "options": [
+        {
+          "id": "0c29cc87-2e63-568f-b992-8a478d460e48",
+          "text": "Fast-forward"
+        },
+        {
+          "id": "f39fe716-4b67-5310-913a-f9c834c4e643",
+          "text": "Store-and-Forward"
+        },
+        {
+          "id": "db8993a8-b452-55e6-baf2-9276e3d1f04c",
+          "text": "Fragment-free"
+        },
+        {
+          "id": "74fd035e-713d-51c7-8f80-c8e76708e489",
+          "text": "Adaptive cut-through"
+        }
+      ],
+      "correct": "f39fe716-4b67-5310-913a-f9c834c4e643",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "1e057637-2ed3-5592-9d59-88cbb11a0181",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Switch có những thành phần nào cơ bản?",
+      "normalized": "switch có những thành phần nào cơ bản?",
+      "explanation": "Đáp án đúng: CPU, RAM, Hệ điều hành\n\nVì sao đúng: Switch quản lý có bộ xử lý, bộ nhớ và hệ điều hành để vận hành và cấu hình.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 9.",
+      "options": [
+        {
+          "id": "bce42b22-d4e5-5e59-a6c7-76765798aadb",
+          "text": "CPU, RAM, Hệ điều hành"
+        },
+        {
+          "id": "94a1d06f-9aa8-5a58-bedd-86aaa4fce481",
+          "text": "CPU, Ổ cứng, Màn hình"
+        },
+        {
+          "id": "30ec7a3c-3002-505f-8f97-5208fd609157",
+          "text": "RAM, Đĩa quang, Card mạng"
+        },
+        {
+          "id": "3cf15597-89a9-5aae-9001-b112417537b7",
+          "text": "Flash, Hệ điều hành, Card âm thanh"
+        }
+      ],
+      "correct": "bce42b22-d4e5-5e59-a6c7-76765798aadb",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "5a179168-be3b-5455-9a46-7a58331ac37f",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Lệnh nào được sử dụng để di chuyển từ chế độ đặc quyền Privilege sang chế độ cấu hình tổng thể Configuration mode?",
+      "normalized": "lệnh nào được sử dụng để di chuyển từ chế độ đặc quyền privilege sang chế độ cấu hình tổng thể configuration mode?",
+      "explanation": "Đáp án đúng: config terminal\n\nVì sao đúng: configure terminal mở chế độ cấu hình toàn cục từ privileged EXEC.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 10.",
+      "options": [
+        {
+          "id": "c7d3ac9d-0533-55a1-8878-bebe040e79ef",
+          "text": "start"
+        },
+        {
+          "id": "e89ddba2-4a84-560a-8a90-d4b223e211e4",
+          "text": "enable"
+        },
+        {
+          "id": "291bdfef-38f7-5eb7-ac6f-74207b36708d",
+          "text": "config terminal"
+        },
+        {
+          "id": "270483c8-b4db-5f5b-b854-29a8a4abfc20",
+          "text": "exit"
+        }
+      ],
+      "correct": "291bdfef-38f7-5eb7-ac6f-74207b36708d",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "2505eb6c-c8fd-53f9-b30a-d26d7a9570a9",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chuyển mạch đối xứng yêu cầu các Port có đặc điểm gì?",
+      "normalized": "chuyển mạch đối xứng yêu cầu các port có đặc điểm gì?",
+      "explanation": "Đáp án đúng: Cùng băng thông\n\nVì sao đúng: Chuyển mạch đối xứng kết nối các cổng cùng tốc độ.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 11.",
+      "options": [
+        {
+          "id": "e272bdfa-96d0-5159-a3ca-16aaa7df7003",
+          "text": "Khác băng thông"
+        },
+        {
+          "id": "f0fc0c5d-35c8-5016-a3c6-ba1fb4ff608f",
+          "text": "Cùng băng thông"
+        },
+        {
+          "id": "e06e503a-a49d-55da-a43f-7a4f1b3d7b6e",
+          "text": ". Được kết nối cố định"
+        },
+        {
+          "id": "c983eb1b-0a56-578e-a6a8-484d2adf832f",
+          "text": "Được kết nối ngẫu nhiên"
+        }
+      ],
+      "correct": "f0fc0c5d-35c8-5016-a3c6-ba1fb4ff608f",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "d3377292-2997-520a-9b32-17fbb855ea63",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Lệnh nào được sử dụng để di chuyển từ chế độ EXEC người dùng sang chế độ đặc quyền Privilege?",
+      "normalized": "lệnh nào được sử dụng để di chuyển từ chế độ exec người dùng sang chế độ đặc quyền privilege?",
+      "explanation": "Đáp án đúng: Enable\n\nVì sao đúng: enable chuyển từ user EXEC sang privileged EXEC.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 12.",
+      "options": [
+        {
+          "id": "ef41d526-1884-584b-ac92-a4082f61774c",
+          "text": "Start"
+        },
+        {
+          "id": "aab2beea-bc59-501e-bd0d-fe627c0a9cf0",
+          "text": "Enable"
+        },
+        {
+          "id": "b27903bb-f8c3-51a8-b224-1bf3c293f031",
+          "text": "Config"
+        },
+        {
+          "id": "ba7e4069-d2e8-5bf5-b3ef-e6d77d4586f1",
+          "text": "exit"
+        }
+      ],
+      "correct": "aab2beea-bc59-501e-bd0d-fe627c0a9cf0",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "8b97abc2-c043-5bb6-b6a2-51d542c82053",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "VLAN mặc định cho quản lý Switch là gì?",
+      "normalized": "vlan mặc định cho quản lý switch là gì?",
+      "explanation": "Đáp án đúng: VLAN 1\n\nVì sao đúng: Trên nhiều switch Cisco, VLAN 1 là VLAN mặc định ban đầu. VLAN quản trị có thể được cấu hình sang VLAN khác.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 13.",
+      "options": [
+        {
+          "id": "95777687-b172-557b-ad71-241e229edfae",
+          "text": "VLAN 10"
+        },
+        {
+          "id": "687f6ac7-dfbc-5f8e-bcd8-3059cc26e38a",
+          "text": "VLAN 100"
+        },
+        {
+          "id": "d729a849-f5fb-5fef-8e36-034dd7cdf38a",
+          "text": "VLAN 1"
+        },
+        {
+          "id": "2499c5aa-8f13-5140-bb35-59ddd9c3eb7b",
+          "text": "VLAN 1000"
+        }
+      ],
+      "correct": "d729a849-f5fb-5fef-8e36-034dd7cdf38a",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "75cafe54-1408-5004-8fbd-75b38294d417",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Để cấu hình Switch, người dùng cần kết nối máy tính qua cổng nào của Switch?",
+      "normalized": "để cấu hình switch, người dùng cần kết nối máy tính qua cổng nào của switch?",
+      "explanation": "Đáp án đúng: Port Console\n\nVì sao đúng: Cổng console cho phép cấu hình cục bộ khi thiết bị chưa có kết nối quản trị qua IP.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 14.",
+      "options": [
+        {
+          "id": "7a86a73c-0c40-5881-908d-6de01fa9e5b6",
+          "text": "Port Ethernet"
+        },
+        {
+          "id": "20add873-7833-557b-92f6-107c9f10cc08",
+          "text": "Port Console"
+        },
+        {
+          "id": "021445c0-1ec3-55df-91c6-e84be51f7672",
+          "text": "Port USB"
+        },
+        {
+          "id": "ab8ba3c8-7bf6-58b3-ac60-dff351420d60",
+          "text": "Port WAN"
+        }
+      ],
+      "correct": "20add873-7833-557b-92f6-107c9f10cc08",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "76c21047-0a4c-52ef-bf14-af1c4bc0dd77",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Thời gian trễ của Switch được đo bằng đơn vị nào?",
+      "normalized": "thời gian trễ của switch được đo bằng đơn vị nào?",
+      "explanation": "Đáp án đúng: Nano giây\n\nVì sao đúng: Độ trễ là thời gian khung đi qua switch và thường được biểu diễn bằng microgiây.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 15.",
+      "options": [
+        {
+          "id": "30a8f315-9c21-5bd1-8300-e26e600f4ae9",
+          "text": "Giây"
+        },
+        {
+          "id": "ad69d907-ad88-5f09-9bc3-e261c4ad8a04",
+          "text": "Phút"
+        },
+        {
+          "id": "2110bb2b-af79-52a4-be7f-5575470e9ccf",
+          "text": "Nano giây"
+        },
+        {
+          "id": "49d16397-b674-5bc2-b183-fa5055c955ef",
+          "text": "Kilobyte"
+        }
+      ],
+      "correct": "2110bb2b-af79-52a4-be7f-5575470e9ccf",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "e1036472-e72f-5bca-ac8a-87249e65f4f0",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Đèn LED nào trên Switch cho biết hệ thống đã được cấp nguồn và hoạt động tốt?",
+      "normalized": "đèn led nào trên switch cho biết hệ thống đã được cấp nguồn và hoạt động tốt?",
+      "explanation": "Đáp án đúng: System LED\n\nVì sao đúng: Đèn System báo trạng thái chung của thiết bị, với màu cụ thể tùy mẫu switch.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 16.",
+      "options": [
+        {
+          "id": "33059a21-2f5f-5d9b-bfb8-210879aae56b",
+          "text": "Port Status LED"
+        },
+        {
+          "id": "dca95846-cbc6-51a2-a678-7c3b774f7294",
+          "text": "System LED"
+        },
+        {
+          "id": "4a0eea4c-5980-5bc1-947b-05ec177a0bd6",
+          "text": "Remote Power Supply LED"
+        },
+        {
+          "id": "94904c25-cf5c-50d2-966e-a53e021e3a8e",
+          "text": "Port Mode LED"
+        }
+      ],
+      "correct": "dca95846-cbc6-51a2-a678-7c3b774f7294",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "230f6ae5-4690-577e-9ae4-6d42d964cb01",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Đèn LED nào hiển thị trạng thái kết nối của từng Port?",
+      "normalized": "đèn led nào hiển thị trạng thái kết nối của từng port?",
+      "explanation": "Đáp án đúng: Port Status LED\n\nVì sao đúng: Ở chế độ hiển thị trạng thái cổng, LED tương ứng cho biết trạng thái liên kết của từng cổng.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 17.",
+      "options": [
+        {
+          "id": "12c8ea17-8ec6-549e-bd54-60e545c07cd0",
+          "text": "System LED"
+        },
+        {
+          "id": "43c6ee63-be0a-56b4-bf22-611c1aaa619e",
+          "text": "Remote Power Supply LED"
+        },
+        {
+          "id": "06831368-4b8b-56ea-869a-4ff35b6633be",
+          "text": "Port Status LED"
+        },
+        {
+          "id": "e91e3e17-7ef3-5678-b021-ea32bb5559a6",
+          "text": "Start Mode LED"
+        }
+      ],
+      "correct": "06831368-4b8b-56ea-869a-4ff35b6633be",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "c5ecef2d-9f41-55d7-b574-dc86e500230e",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Khi Switch nhận gói dữ liệu từ Port nào, nó sẽ ghi nhận địa chỉ MAC của thiết bị nào?",
+      "normalized": "khi switch nhận gói dữ liệu từ port nào, nó sẽ ghi nhận địa chỉ mac của thiết bị nào?",
+      "explanation": "Đáp án đúng: Thiết bị gửi\n\nVì sao đúng: Switch học địa chỉ MAC nguồn từ khung nhận được và liên kết nó với cổng vào.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 18.",
+      "options": [
+        {
+          "id": "4082e3e0-5d84-591a-9a32-d1dbfdb10a24",
+          "text": "Thiết bị nhận"
+        },
+        {
+          "id": "9f64795c-6fde-5c4b-aa55-eab206870608",
+          "text": "Thiết bị gửi"
+        },
+        {
+          "id": "e51da6ca-fd05-598a-878c-44efdf3d6fa5",
+          "text": "Tất cả thiết bị"
+        },
+        {
+          "id": "db1cce06-4ee1-515e-a69b-74c8512e7515",
+          "text": "Thiết bị không hoạt động"
+        }
+      ],
+      "correct": "9f64795c-6fde-5c4b-aa55-eab206870608",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "6c5ad09e-8bc2-5e6c-9c84-5cca2185d827",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Để cấu hình địa chỉ IP cho Switch, cần phải thực hiện ở chế độ nào?",
+      "normalized": "để cấu hình địa chỉ ip cho switch, cần phải thực hiện ở chế độ nào?",
+      "explanation": "Đáp án đúng: VLAN\n\nVì sao đúng: IP quản trị thường được cấu hình ở chế độ giao diện của SVI, chẳng hạn interface vlan, tùy kiểu switch.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 19.",
+      "options": [
+        {
+          "id": "688a6ac3-2208-5d11-9f07-a39e5e37c0d4",
+          "text": "User EXEC"
+        },
+        {
+          "id": "88c0e9e4-e9e3-5612-be93-289fb89e1da9",
+          "text": "Privilege EXEC"
+        },
+        {
+          "id": "2be4390f-3216-507c-b677-ef4007e3ef28",
+          "text": "VLAN"
+        },
+        {
+          "id": "4a3038ce-c790-5ffe-bf8a-1f442913d4b0",
+          "text": "Management"
+        }
+      ],
+      "correct": "2be4390f-3216-507c-b677-ef4007e3ef28",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "96cb8cec-3324-551e-8ed3-78d14ef29a73",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chuyển mạch bất đối xứng cho phép điều gì trong mạng?",
+      "normalized": "chuyển mạch bất đối xứng cho phép điều gì trong mạng?",
+      "explanation": "Đáp án đúng: Dành băng thông nhiều hơn cho Port kết nối Server\n\nVì sao đúng: Các cổng khác tốc độ có thể giao tiếp nhờ bộ đệm điều hòa chênh lệch tốc độ.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 20.",
+      "options": [
+        {
+          "id": "09345609-7259-5131-91d9-fb3ba8b121dc",
+          "text": "Sử dụng nhiều Port đồng thời"
+        },
+        {
+          "id": "f1541bbd-b3a3-5b91-ac92-08e54e082c86",
+          "text": "Dành băng thông nhiều hơn cho Port kết nối Server"
+        },
+        {
+          "id": "2fc0b5ca-b303-5340-bccd-7ee039728957",
+          "text": "Giảm thiểu thời gian trễ"
+        },
+        {
+          "id": "dc4631f7-ddfb-58bd-9d25-40262fb6838d",
+          "text": "Tăng số lượng Packet được chuyển"
+        }
+      ],
+      "correct": "f1541bbd-b3a3-5b91-ac92-08e54e082c86",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "69e0467d-351b-5ae8-8fed-56922a083611",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Trong chế độ chuyển mạch nào Switch sẽ kiểm tra lỗi bằng cách nhận đủ 64 byte đầu tiên của Frame?",
+      "normalized": "trong chế độ chuyển mạch nào switch sẽ kiểm tra lỗi bằng cách nhận đủ 64 byte đầu tiên của frame?",
+      "explanation": "Đáp án đúng: Fragment-free\n\nVì sao đúng: Fragment-free đợi 64 byte đầu để tránh chuyển tiếp nhiều khung quá ngắn. Việc kiểm tra FCS toàn khung cần store-and-forward.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 21.",
+      "options": [
+        {
+          "id": "ff167cbb-d744-59c8-af67-2a285f5e4d51",
+          "text": "Store-and-Forward"
+        },
+        {
+          "id": "cae4f7f2-8eb0-5337-b6b6-a61b5890c145",
+          "text": "Fast-forward"
+        },
+        {
+          "id": "a7e4d09c-daaf-50e9-b6c6-1de24bfcd662",
+          "text": "Fragment-free"
+        },
+        {
+          "id": "d8d902e0-1fd6-5327-b163-8a2ecb4c8216",
+          "text": "Adaptive cut-through"
+        }
+      ],
+      "correct": "a7e4d09c-daaf-50e9-b6c6-1de24bfcd662",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "41facb26-7913-5fd7-afd4-0ad85ca512c7",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chuyển mạch Lớp 2 dựa vào thông tin nào để quyết định cổng ra?",
+      "normalized": "chuyển mạch lớp 2 dựa vào thông tin nào để quyết định cổng ra?",
+      "explanation": "Đáp án đúng: Địa chỉ MAC\n\nVì sao đúng: Switch tra MAC đích trong bảng MAC để xác định cổng ra khi đã học địa chỉ đó.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 22.",
+      "options": [
+        {
+          "id": "ccf68ffa-ecce-5a62-ae2d-a309d8938976",
+          "text": "Địa chỉ IP"
+        },
+        {
+          "id": "2c856339-1e67-58b2-b652-eda341d8437f",
+          "text": "Địa chỉ MAC"
+        },
+        {
+          "id": "3ae82199-a66e-56af-8211-f18f98baa72a",
+          "text": "Địa chỉ Number Port"
+        },
+        {
+          "id": "c1b8125e-95c6-53e9-96e9-ea309d871797",
+          "text": "Địa chỉ Logic"
+        }
+      ],
+      "correct": "2c856339-1e67-58b2-b652-eda341d8437f",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "517221b2-5c94-516e-94c5-b09d22f886e9",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Tại sao Switch không có công tắc điện để bật tắt?",
+      "normalized": "tại sao switch không có công tắc điện để bật tắt?",
+      "explanation": "Đáp án đúng: Switch chỉ cần cắm điện là hoạt động\n\nVì sao đúng: Nhiều mẫu switch được thiết kế chạy liên tục khi cấp nguồn, nhưng cách bật tắt còn tùy phần cứng.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 23.",
+      "options": [
+        {
+          "id": "7806d653-68e5-5eda-a67a-12eb14239154",
+          "text": "Switch chỉ cần cắm điện là hoạt động"
+        },
+        {
+          "id": "660ffc78-1f7a-5ca9-9302-70b243dfcff5",
+          "text": "Switch không tiêu tốn điện năng"
+        },
+        {
+          "id": "7d2b4f42-be34-5bce-8501-2a815e1659e7",
+          "text": "Switch tự động tắt khi không sử dụng"
+        },
+        {
+          "id": "bd36944d-8f6a-55ea-88f5-1f0ee566e0f5",
+          "text": "Switch sử dụng nguồn pin"
+        }
+      ],
+      "correct": "7806d653-68e5-5eda-a67a-12eb14239154",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "009c4aa2-95cb-54a1-9654-77a8ee2c0de3",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Hai loại bộ đệm nào được sử dụng trong Ethernet Switch?",
+      "normalized": "hai loại bộ đệm nào được sử dụng trong ethernet switch?",
+      "explanation": "Đáp án đúng: Bộ đệm theo Port và bộ đệm chia sẻ\n\nVì sao đúng: Bộ đệm có thể được cấp theo từng cổng hoặc chia sẻ giữa các cổng.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 24.",
+      "options": [
+        {
+          "id": "9ee0fc3a-b36c-531c-b43a-6abb4b4cbb0c",
+          "text": "Bộ đệm tĩnh và động"
+        },
+        {
+          "id": "b6f61f48-dcee-5b41-b6fc-1b294abb41fc",
+          "text": "Bộ đệm theo Port và bộ đệm chia sẻ"
+        },
+        {
+          "id": "e13845a7-7468-52c2-85c3-b4ac988803c5",
+          "text": "Bộ đệm tuần tự và đồng thời"
+        },
+        {
+          "id": "f7f443b8-2411-5131-9ffc-e7276fa22712",
+          "text": "Bộ đệm dự phòng và chính"
+        }
+      ],
+      "correct": "b6f61f48-dcee-5b41-b6fc-1b294abb41fc",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "50bebff8-655b-5706-80ab-169b0e648354",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Bridge và Switch học địa chỉ MAC bằng cách nào?",
+      "normalized": "bridge và switch học địa chỉ mac bằng cách nào?",
+      "explanation": "Đáp án đúng: Ghi nhận địa chỉ MAC nguồn trong Frame\n\nVì sao đúng: Bridge và switch học từ MAC nguồn của khung nhận trên cổng vào.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 25.",
+      "options": [
+        {
+          "id": "c823e4b5-6f90-5083-9433-9be70edde0f4",
+          "text": "Ghi nhận địa chỉ IP"
+        },
+        {
+          "id": "590fc45e-52e5-51de-97b3-412094e282a2",
+          "text": "Ghi nhận địa chỉ MAC nguồn trong Frame"
+        },
+        {
+          "id": "61d0693e-6b37-545a-9d4a-a4d782606bac",
+          "text": "Tham khảo bảng định tuyến"
+        },
+        {
+          "id": "219fe195-c36e-5eb1-81a0-f3abd833fd20",
+          "text": "Ghi nhận địa chỉ Number Port"
+        }
+      ],
+      "correct": "590fc45e-52e5-51de-97b3-412094e282a2",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "85cd8d4d-0472-5c3e-bb52-8e4f0c7517e1",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Chức năng chính của Ethernet Switch là gì?",
+      "normalized": "chức năng chính của ethernet switch là gì?",
+      "explanation": "Đáp án đúng: Chọn lựa đường dẫn để gửi Frame\n\nVì sao đúng: Switch chuyển tiếp khung Ethernet giữa các cổng phù hợp dựa vào địa chỉ MAC.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 26.",
+      "options": [
+        {
+          "id": "cd399cfd-1c0c-5597-bcbb-9a0c5d41fa6d",
+          "text": "Tái tạo tín hiệu"
+        },
+        {
+          "id": "9e3f3b93-6f69-51ee-8117-bc18183a754b",
+          "text": "Chọn lựa đường dẫn để gửi Frame"
+        },
+        {
+          "id": "6497866b-3181-57dc-af24-7b28d9136ca1",
+          "text": "Phát sóng tín hiệu"
+        },
+        {
+          "id": "071b0888-af92-5e63-af67-22ad5e6031ef",
+          "text": "Chọn lựa đường dẫn để gửi Packet"
+        }
+      ],
+      "correct": "9e3f3b93-6f69-51ee-8117-bc18183a754b",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "31d9c920-b3e0-5447-8421-32b3b6df657d",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Khi sử dụng lệnh help trong CLI, để hiển thị danh sách các lệnh có thể sử dụng, bạn phải làm gì?",
+      "normalized": "khi sử dụng lệnh help trong cli, để hiển thị danh sách các lệnh có thể sử dụng, bạn phải làm gì?",
+      "explanation": "Đáp án đúng: Nhập lệnh và “?”\n\nVì sao đúng: Dấu ? gọi trợ giúp theo ngữ cảnh của chế độ CLI hiện tại.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 27.",
+      "options": [
+        {
+          "id": "72bd70a2-1691-51d1-a281-2a76d834174c",
+          "text": "Nhập “!”"
+        },
+        {
+          "id": "305cabe5-fba9-55e7-bf3c-3390c2728946",
+          "text": "Nhập lệnh và “?”"
+        },
+        {
+          "id": "871a4888-df58-57f1-ade8-c56e8a317b75",
+          "text": "Nhập lệnh mà không có khoảng trắng"
+        },
+        {
+          "id": "c746b0ed-be45-5468-a11a-5f6d3cd76301",
+          "text": "Nhập lệnh sau đó nhấn Enter"
+        }
+      ],
+      "correct": "305cabe5-fba9-55e7-bf3c-3390c2728946",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "c7821e11-cd20-5483-8f55-ba81c53fd534",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Switch thuần chuyển mạch hoạt động ở lớp nào của mô hình OSI?",
+      "normalized": "switch thuần chuyển mạch hoạt động ở lớp nào của mô hình osi?",
+      "explanation": "Đáp án đúng: Lớp 2\n\nVì sao đúng: Switch lớp 2 dùng địa chỉ MAC để chuyển tiếp khung ở lớp liên kết dữ liệu.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 28.",
+      "options": [
+        {
+          "id": "c5ab6818-bcbb-588e-beb6-f93160254b25",
+          "text": "Lớp 1"
+        },
+        {
+          "id": "ea73d8cc-6deb-545b-9803-ceafa99d0102",
+          "text": "Lớp 2"
+        },
+        {
+          "id": "a54cb3ba-a308-5e0c-81e4-5ddaec518300",
+          "text": "Lớp 3"
+        },
+        {
+          "id": "2e2266ca-14fe-5b40-9980-cba1963f43c3",
+          "text": "Lớp 4"
+        }
+      ],
+      "correct": "ea73d8cc-6deb-545b-9803-ceafa99d0102",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "01397266-7ba8-50e3-afbc-8c3c316a81f0",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "Khi Switch vừa mới được cắm điện, LED hệ thống sẽ như thế nào trong quá trình POST?",
+      "normalized": "khi switch vừa mới được cắm điện, led hệ thống sẽ như thế nào trong quá trình post?",
+      "explanation": "Đáp án đúng: Tắt\n\nVì sao đúng: Đèn System phản ánh trạng thái tự kiểm tra POST. Cách hiển thị cụ thể phụ thuộc model.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 29.",
+      "options": [
+        {
+          "id": "e6bdabab-7548-5891-a700-6b65e54c9514",
+          "text": "Bật màu xanh ngay lập tức"
+        },
+        {
+          "id": "2914d936-7512-556c-a6e3-731954fbcfc5",
+          "text": "Tắt"
+        },
+        {
+          "id": "9890c0d2-9aea-5130-8b64-6f28e08dcc7a",
+          "text": "Bật màu đỏ"
+        },
+        {
+          "id": "4ba23add-26ea-5163-945a-d628d6c6f903",
+          "text": "Bật màu vàng"
+        }
+      ],
+      "correct": "2914d936-7512-556c-a6e3-731954fbcfc5",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
+      ]
+    },
+    {
+      "id": "af935e62-23b9-5513-aeef-d62c69fc26f4",
+      "chapter": "lan-2",
+      "kind": "quiz",
+      "tier": "main",
+      "prompt": "LED trạng thái Port chuyển sang màu cam trong quá trình nào?",
+      "normalized": "led trạng thái port chuyển sang màu cam trong quá trình nào?",
+      "explanation": "Đáp án đúng: Khi Switch xây dựng bảng chuyển mạch theo cấu trúc mạng\n\nVì sao đúng: Đèn cam có thể báo cổng chưa chuyển tiếp trong quá trình hội tụ STP, tùy model và chế độ LED.\n\nNguồn đối chiếu: Mạng-lan-bài-2.docx, câu 30.",
+      "options": [
+        {
+          "id": "06adeefd-c12f-5a88-8822-02303570e5b1",
+          "text": "Khi Port đang hoạt động"
+        },
+        {
+          "id": "8dcd182f-b34c-51fa-92aa-bf993f962f10",
+          "text": "Khi Switch xây dựng bảng chuyển mạch theo cấu trúc mạng"
+        },
+        {
+          "id": "b5dc32eb-cd4b-56d7-b629-1499d3832bd3",
+          "text": "Khi có lỗi phần cứng"
+        },
+        {
+          "id": "e796f2de-2db0-5907-ba5a-8a204b1e752d",
+          "text": "Khi có thiết bị ngắt kết nối vào Port"
+        }
+      ],
+      "correct": "8dcd182f-b34c-51fa-92aa-bf993f962f10",
+      "sources": [
+        "161a0a7b-f18a-5bf3-acb5-758d3e8b60df"
       ]
     }
   ]

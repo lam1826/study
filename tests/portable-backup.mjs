@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const source=readFileSync(new URL('../web/portable-backup.js',import.meta.url),'utf8');
+const context={Blob,TextEncoder,TextDecoder,crypto,Uint8Array,Map,Set};
+const {pushTarFile,scanBackupTar,fileSha256,importPortableBackup}=runInNewContext(source+'\n;({pushTarFile,scanBackupTar,fileSha256,importPortableBackup});',context);
+const makeArchive=entries=>{
+  const blocks=[];
+  for(const [name,blob] of entries)pushTarFile(blocks,name,blob);
+  return new Blob([...blocks,new Uint8Array(1024)]);
+};
+const payload=new Blob([new Uint8Array([0,255,29,83])]),hash=await fileSha256(payload);
+const catalog=new Blob([JSON.stringify({format:'viet-quiz/1',created:1,data:{documents:[{id:'one'},{id:'two'}]}})]);
+const checks=new Blob([JSON.stringify({catalog:await fileSha256(catalog),files:{one:hash,two:hash}})]);
+const entries=[['catalog.json',catalog],['files/'+hash,payload],['checksums.json',checks]];
+const archive=makeArchive(entries),files=await scanBackupTar(archive);
+assert.equal(await fileSha256(files.get('files/'+hash)),hash);
+await assert.rejects(scanBackupTar(archive.slice(0,-1)));
+await assert.rejects(scanBackupTar(makeArchive([...entries,['catalog.json',catalog]])));
+await assert.rejects(scanBackupTar(makeArchive([['outside.txt',payload]])));
+let uploads=0,registrations=0;
+context.fetch=async(url,options)=>{uploads++;assert.equal(url,'/api/backups/portable/file/'+hash);assert.equal(await fileSha256(options.body),hash);return {ok:true};};
+context.api=async(path,body)=>{registrations++;assert.equal(path,'backups/portable/import');assert.equal(body.data.documents.length,2);return {id:'restorable'};};
+context.AbortSignal=AbortSignal;
+assert.equal((await importPortableBackup(archive,()=>{})).id,'restorable');
+assert.equal(uploads,1);assert.equal(registrations,1);
+await assert.rejects(importPortableBackup(makeArchive([entries[0],['files/'+hash,new Blob(['damaged'])],entries[2]]),()=>{}));
+await assert.rejects(importPortableBackup(makeArchive([['catalog.json',new Blob(['changed'])],entries[1],entries[2]]),()=>{}));
+assert.equal(registrations,1);
+console.log('PASS: portable tar, shared binary deduplication, checksums, truncated and damaged archives rejected before registration.');

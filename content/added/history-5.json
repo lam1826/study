@@ -1,0 +1,469 @@
+[
+  {
+    "tier": "main",
+    "prompt": "Ngày 25/4/1976, ở Việt Nam đã diễn ra sự kiện lịch sử quan trọng gì?",
+    "options": [
+      "Tổng tuyển cử bầu Quốc hội chung",
+      "Hội nghị hiệp thương chính trị thống nhất đất nước",
+      "Kì họp thứ nhất Quốc hội khóa VI",
+      "Đại hội đại biểu toàn quốc lần thứ IV của Đảng Cộng sản Việt Nam"
+    ],
+    "correct": 0,
+    "explanation": "Đây là ngày cử tri cả nước bầu Quốc hội chung. Kì họp thứ nhất của Quốc hội mới diễn ra sau cuộc bầu cử.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 1.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 1",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Nội dung nào dưới đây không phải là ý nghĩa của việc hoàn thành thống nhất đất nước về mặt nhà nước?",
+    "options": [
+      "Tạo khả năng to lớn để bảo vệ tổ quốc và mở rộng quan hệ ngoại giao",
+      "Hoàn thành cách mạng dân tộc dân chủ nhân dân",
+      "Hoàn thành cách mạng xã hội chủ nghĩa",
+      "Tiếp tục hoàn thành thống nhất đất nước trên tất cả các lĩnh vực"
+    ],
+    "correct": 1,
+    "explanation": "Tài liệu chọn “Hoàn thành cách mạng dân tộc dân chủ nhân dân”. Thắng lợi mùa Xuân 1975 đã hoàn thành nhiệm vụ này trước khi thống nhất về mặt nhà nước. Lưu ý: phương án “Hoàn thành cách mạng xã hội chủ nghĩa” cũng không phải hệ quả của thống nhất nhà nước, nên câu phủ định này có thể hiểu theo hai cách. Khi làm theo khóa của tài liệu, chọn phương án được tô đỏ.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 2.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 2",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội toàn quốc lần thứ V của Đảng Cộng sản Việt Nam họp vào thời gian nào?",
+    "options": [
+      "Từ ngày 27 đến 31/3/1980",
+      "Từ ngày 27 đến 31/3/1981",
+      "Từ ngày 27 đến 31/3/1982",
+      "Từ ngày 27 đến 31/3/1985"
+    ],
+    "correct": 2,
+    "explanation": "Đại hội V diễn ra cuối tháng 3 năm 1982. Mốc tháng 12/1976 gắn với Đại hội IV.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 3.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 3",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Quân đội nhân dân Việt Nam đã giúp các lực lượng cách mạng Cam-pu-chia giải phóng thủ đô Phnôm Pênh vào thời gian nào?",
+    "options": [
+      "Ngày 22/12/1978",
+      "Ngày 7/1/1979",
+      "Ngày 17/2/1979",
+      "Ngày 18/3/1979"
+    ],
+    "correct": 1,
+    "explanation": "Ngày 7/1/1979 gắn với việc giải phóng Phnôm Pênh. Hãy ghép địa danh trong đề với sự kiện diễn ra tại Campuchia.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 4.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 4",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội nào của Đảng Cộng sản Việt Nam đã tổng kết nguyên nhân thắng lợi, ý nghĩa lịch sử và những kinh nghiệm của cuộc kháng chiến chống Mỹ, cứu nước?",
+    "options": [
+      "Đại hội VI",
+      "Đại hội IV",
+      "Đại hội III",
+      "Đại hội V"
+    ],
+    "correct": 1,
+    "explanation": "Đại hội IV họp sau thắng lợi mùa Xuân 1975, tổng kết cuộc kháng chiến chống Mỹ và xác định đường lối cho giai đoạn mới.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 5.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 5",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Tại Đại hội Đảng V, nội dung, bước đi, cách làm để thực hiện công nghiệp hóa xã hội chủ nghĩa trong chặng đường đầu tiên của thời kỳ quá độ lên CNXH ở nước ta được xác định là:",
+    "options": [
+      "Tập trung phát triển nông nghiệp, coi nông nghiệp là mặt trận hàng đầu",
+      "Đầu tư cơ sở vật chất kỹ thuật cho phát triển công nghiệp nhẹ",
+      "Phát triển nền kinh tế nhiều thành phần dưới sự điều tiết của nhà nước",
+      "Đổi mới cơ chế quản lý kinh tế, giải quyết vấn đề phân phối và lưu thông"
+    ],
+    "correct": 0,
+    "explanation": "Đại hội V xác định nông nghiệp là mặt trận hàng đầu trong chặng đường đầu tiên của thời kỳ quá độ. Câu hỏi yêu cầu chọn lĩnh vực được tập trung phát triển.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 6.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 6",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong những năm đầu sau kháng chiến chống Mỹ thắng lợi, nhiệm vụ trọng tâm của Việt Nam là:",
+    "options": [
+      "Đi lên xây dựng CNXH",
+      "Hoàn thành thống nhất đất nước về mặt nhà nước",
+      "Xây dựng và củng cố chính quyền cách mạng",
+      "Thành lập chính quyền ở những vùng mới giải phóng"
+    ],
+    "correct": 1,
+    "explanation": "Sau khi đất nước thống nhất về lãnh thổ, hai miền cần có một bộ máy nhà nước chung. Vì vậy hoàn thành thống nhất về mặt nhà nước là nhiệm vụ trước mắt.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 7.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 7",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Chủ trương quan trọng nhất đặt ra trong Hội nghị lần thứ 24 Ban Chấp hành Trung ương Đảng khóa III (8/1975)?",
+    "options": [
+      "Tập trung xây dựng chủ nghĩa xã hội ở miền Bắc",
+      "Tích cực, khẩn trương hoàn thành thống nhất nước nhà",
+      "Thực hiện đường lối đổi mới",
+      "Tập trung lực lượng đánh Mỹ cứu nước"
+    ],
+    "correct": 1,
+    "explanation": "Tháng 8/1975, Hội nghị Trung ương 24 đặt ra việc khẩn trương hoàn thành thống nhất nước nhà. Cuộc tổng tuyển cử năm 1976 là một bước thực hiện chủ trương này.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 8.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 8",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Từ năm 1946 đến 1980, đã ba lần Quốc hội thông qua Hiến pháp, đó là những Hiến pháp nào?",
+    "options": [
+      "Hiến pháp 1946; Hiến pháp 1959; Hiến pháp 1980",
+      "Hiến pháp 1946; Hiến pháp 1960; Hiến pháp 1980",
+      "Hiến pháp 1946; Hiến pháp 1975; Hiến pháp 1980",
+      "Hiến pháp 1946; Hiến pháp 1976; Hiến pháp 1980"
+    ],
+    "correct": 0,
+    "explanation": "Trong khoảng thời gian đề bài giới hạn, ba bản Hiến pháp được Quốc hội thông qua mang các năm 1946, 1959 và 1980.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 9.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 9",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Nền kinh tế của ta sau 5 năm vẫn còn mất cân đối, sản xuất phát triển chậm, thu nhập quốc dân và năng suất lao động thấp, đời sống nhân dân còn gặp nhiều khó khăn. Đó là những hạn chế của thời kì nào?",
+    "options": [
+      "Thực hiện kế hoạch 5 năm lần 1 (1960 - 1965)",
+      "Thời kì khôi phục kinh tế miền Bắc (1968 - 1973)",
+      "Thực hiện kế hoạch 5 năm (1976 - 1980)",
+      "Thực hiện kế hoạch 5 năm (1981 - 1985)"
+    ],
+    "correct": 2,
+    "explanation": "Đoạn mô tả kết quả sau năm năm thực hiện kế hoạch 1976–1980, nhấn mạnh mất cân đối, năng suất thấp và khó khăn trong đời sống.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 10.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 10",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội nào đã đổi tên Đảng Lao động Việt Nam thành Đảng Cộng sản Việt Nam?",
+    "options": [
+      "Đại hội IV",
+      "Đại hội V",
+      "Đại hội VI",
+      "Đại hội III"
+    ],
+    "correct": 0,
+    "explanation": "Tại Đại hội IV tháng 12/1976, Đảng Lao động Việt Nam đổi tên thành Đảng Cộng sản Việt Nam.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 11.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 11",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "So với việc ưu tiên phát triển công nghiệp nặng được đề ra trong Đại hội IV năm 1976, trong giai đoạn hiện nay, đường lối phát triển kinh tế đặt ra ưu tiên phát triển:",
+    "options": [
+      "Công nghiệp nặng",
+      "Công nghiệp nhẹ",
+      "Nông nghiệp",
+      "Phát triển kinh tế công- nông- thương nghiệp, dịch vụ một cách hợp lý"
+    ],
+    "correct": 3,
+    "explanation": "Trong phép so sánh của đề, phương án được chọn bao quát công nghiệp, nông nghiệp, thương nghiệp và dịch vụ. Ba lựa chọn còn lại chỉ nêu riêng từng ngành.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 12.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 12",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Sau đại thắng mùa Xuân 1975, nhiệm vụ cấp thiết hàng đầu của cả nước ta là gì?",
+    "options": [
+      "Khắc phục hậu quả chiến tranh và phát triển kinh tế",
+      "Ốn định tình hình chính trị - xã hội ở miền Nam",
+      "Thống nhất nước nhà về mặt Nhà nước",
+      "Mở rộng quan hệ giao lưu với các nước"
+    ],
+    "correct": 2,
+    "explanation": "Thắng lợi mùa Xuân 1975 đặt ra yêu cầu cấp thiết tổ chức một nhà nước thống nhất trên phạm vi cả nước.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 13.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 13",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Nội dung nào không phản ánh tình trạng khủng hoảng trầm trọng về kinh tế đất nước ta trong thời kì 1980 - 1985?",
+    "options": [
+      "Vấn đề lương thực chưa được giải quyết",
+      "Đời sống nhân dân còn khó khăn, chưa ổn định",
+      "Hàng tiêu dùng còn khan hiếm",
+      "Văn hóa - giáo dục chưa được coi trọng"
+    ],
+    "correct": 3,
+    "explanation": "Lương thực, hàng tiêu dùng và đời sống đều là các biểu hiện kinh tế được nêu. Phương án về văn hóa và giáo dục thuộc lĩnh vực khác.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 14.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 14",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Hội nghị nào của Ban chấp hành Trung ương Đảng khóa V quyết định phải dứt khoát xóa bỏ cơ chế tập trung quan liêu bao cấp, thực hiện hạch toán kinh doanh xã hội chủ nghĩa?",
+    "options": [
+      "Hội nghị lần thứ tám (6/1985)",
+      "Hội nghị lần thứ chín (12/1985)",
+      "Hội nghị lần thứ mười (5/1986)",
+      "Hội nghị Bộ chính trị (4/1988)"
+    ],
+    "correct": 0,
+    "explanation": "Hội nghị Trung ương 8 khóa V tháng 6/1985 gắn với chủ trương xóa bỏ tập trung quan liêu bao cấp và thực hiện hạch toán kinh doanh xã hội chủ nghĩa.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 15.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 15",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Một trong những đặc điểm lớn của cách mạng Việt Nam trong giai đoạn mới được đặt ra trong Đại hội lần thứ IV (1976) của Đảng ta là:",
+    "options": [
+      "Nền kinh tế đạt được nhiều thành tựu rực rỡ",
+      "Miền Bắc bắt tay vào xây dựng chủ nghĩa xã hội",
+      "Thực hiện nền kinh tế tập trung, quan liêu, bao cấp",
+      "Nền kinh tế phổ biến sản xuất nhỏ tiến thẳng lên chủ nghĩa xã hội, bỏ qua giai đoạn phát triển tư bản chủ nghĩa"
+    ],
+    "correct": 3,
+    "explanation": "Đại hội IV nhận định nền kinh tế của Việt Nam phổ biến là sản xuất nhỏ. Đây là điều kiện xuất phát khi đất nước đi lên chủ nghĩa xã hội.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 16.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 16",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Đâu không phải là thuận lợi cơ bản của Việt Nam sau năm 1975?",
+    "options": [
+      "Cách mạng dân tộc dân chủ nhân dân hoàn thành trên phạm vi cả nước",
+      "Đất nước đã hoà bình, thống nhất",
+      "Uy tín Việt Nam trên thế giới được nâng cao",
+      "Các thế lực thù địch chống phá cách mạng đã được dẹp yên"
+    ],
+    "correct": 3,
+    "explanation": "Câu hỏi yêu cầu nhận diện điều không phải thuận lợi. Sau năm 1975, Việt Nam còn phải tiếp tục bảo vệ Tổ quốc, nên nhận định các thế lực chống phá đã được dẹp yên là sai.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 17.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 17",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Chọn các đáp án đúng trong những đáp án dưới đây: Mục tiêu cơ bản của kế hoạch phát triển kinh tế và văn hóa (1976 - 1980) là: (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Xây dựng một bước cơ sở vật chất - kĩ thuật của chủ nghĩa xã hội",
+      "Cải tạo xã hội chủ nghĩa trong các vùng mới giải phóng ở miền Nam",
+      "Cải thiện một bước đời sống vật chất và văn hóa của nhân dân lao động",
+      "Thực hiện đường lối đổi mới"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "Kế hoạch 1976–1980 gắn việc xây dựng một bước cơ sở vật chất, kỹ thuật với cải thiện một bước đời sống vật chất và văn hóa. Cần chọn đủ cả hai mục tiêu.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 18.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 18",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Nội dung nào dưới đây phản ánh không đúng về ý nghĩa của việc hoàn thành thống nhất đất nước về mặt nhà nước (1975 - 1976)?",
+    "options": [
+      "Tạo điều kiện thuận lợi để Việt Nam gia nhập ASEAN",
+      "Tạo nên sức mạnh tổng hợp cho cả dân tộc",
+      "Tạo điều kiện thuận lợi để tiếp tục hoàn thành thống nhất trên các lĩnh vực còn lại",
+      "Tạo nên những khả năng to lớn để bảo vệ Tổ quốc và mở rộng quan hệ quốc tế"
+    ],
+    "correct": 0,
+    "explanation": "Việc thống nhất nhà nước tạo thêm điều kiện bảo vệ Tổ quốc, mở rộng quan hệ quốc tế và thống nhất các lĩnh vực khác. Trong các phương án, đề loại nhận định riêng về gia nhập ASEAN.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 19.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 19",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Tên nước Cộng hòa Xã hội chủ nghĩa Việt Nam ra đời từ khi nào?",
+    "options": [
+      "Tại Đại hội đại biểu toàn quốc lần thứ IV của Đảng (12/1976)",
+      "Tại Kì họp đầu tiên Quốc hội khóa VI (7/1976)",
+      "Tại Hội nghị lần thứ 24 Ban Chấp hành Trung ương Đảng (9/1975)",
+      "Trong “Tuyên ngôn độc lập” (02/09/1945)"
+    ],
+    "correct": 1,
+    "explanation": "Quốc hội khóa VI quyết định tên nước tại kì họp đầu tiên. Cần phân biệt quyết định của Quốc hội về tên nước với quyết định của Đại hội IV về tên Đảng.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 20.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 20",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Nguyên nhân chủ yếu dẫn đến sự khủng hoảng trầm trọng về kinh tế - xã hội trong những năm 1980 - 1985?",
+    "options": [
+      "Do hậu quả chiến tranh",
+      "Do sai lầm, khuyết điểm trong việc lãnh đạo, quản lí",
+      "Do chính sách cấm vận của Mĩ",
+      "Do quan hệ giữa Việt Nam và Trung Quốc không bình thường"
+    ],
+    "correct": 1,
+    "explanation": "Câu hỏi yêu cầu nguyên nhân chủ yếu theo tài liệu. Phương án được chọn nhấn mạnh những sai lầm, khuyết điểm trong lãnh đạo và quản lý kinh tế – xã hội.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 21.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 21",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Một trong những nhiệm vụ cơ bản của kế hoạch phát triển kinh tế và văn hóa (1976 - 1980) là gì?",
+    "options": [
+      "Thực hiện đổi mới",
+      "Xây dựng nền kinh tế nhiều thành phần",
+      "Xây dựng cơ sở vật chất-kỹ thuật của chủ nghĩa xã hội",
+      "Xây dựng nền văn hóa đậm đà bản sắc văn hóa dân tộc"
+    ],
+    "correct": 2,
+    "explanation": "Kế hoạch 1976–1980 đặt mục tiêu xây dựng cơ sở vật chất, kỹ thuật phục vụ quá trình đi lên chủ nghĩa xã hội. Đây cũng là một trong hai ý của Câu 18.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 22.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 22",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội lần thứ IV của Đảng đã xác định mục tiêu bao trùm của cách mạng xã hội chủ nghĩa ở Việt Nam là?",
+    "options": [
+      "Xây dựng chế độ làm chủ tập thể xã hội chủ nghĩa",
+      "Hoàn thành cuộc cách mạng dân chủ nhân dân",
+      "Hoàn thành cách mạng xã hội chủ nghĩa",
+      "Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc"
+    ],
+    "correct": 0,
+    "explanation": "Theo các lựa chọn của đề, Đại hội IV gắn mục tiêu xây dựng chế độ mới với việc xây dựng chế độ làm chủ tập thể xã hội chủ nghĩa.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 23.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 23",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Nội dung Hội nghị Trung ương 8 (6/1985) là gì?",
+    "options": [
+      "a. Giao quyền chủ động sản xuất kinh doanh và quyền tự chủ về tài chính cho các doanh nghiệp quốc doanh",
+      "Giải quyết vấn đề phân phối lưu thông",
+      "Xóa bỏ cơ chế tập trung, quan liêu bao cấp",
+      "Khoán sản phẩm cho người lao động"
+    ],
+    "correct": 2,
+    "explanation": "Dấu mốc Trung ương 8 tháng 6/1985 gắn với việc xóa bỏ cơ chế tập trung quan liêu bao cấp. Đây là cùng chủ trương mà Câu 15 yêu cầu xác định tên hội nghị.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 24.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 24",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Ý nghĩa quan trọng nhất của kì họp thứ nhất Quốc hội nước Việt Nam thống nhất (24/6- 3/7/1976) là:",
+    "options": [
+      "Đề ra chủ trương biện pháp để cả nước đi lên chủ nghĩa xã hội",
+      "Hoàn thành thống nhất đất nước về mặt nhà nước",
+      "Tạo điều kiện để hoàn thành thống nhất đất nước trên các lĩnh vực còn lại",
+      "Tạo điều kiện để cả nước đi lên chủ nghĩa xã hội"
+    ],
+    "correct": 1,
+    "explanation": "Kì họp đầu tiên của Quốc hội khóa VI đánh dấu hoàn thành thống nhất đất nước về mặt nhà nước. Sự kiện này tạo cơ sở để tiếp tục thống nhất trên các lĩnh vực khác.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 25.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 25",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Quốc hội nước Việt Nam thống nhất ra đời sau cuộc Tổng tuyển cử bầu Quốc hội chung của cả nước (25/4/1976) là Quốc hội khoá mấy?",
+    "options": [
+      "Khoá IV",
+      "Khoá V",
+      "Khoá VI",
+      "Khoá VII"
+    ],
+    "correct": 2,
+    "explanation": "Cuộc tổng tuyển cử ngày 25/4/1976 bầu Quốc hội khóa VI, là Quốc hội chung của cả nước sau thống nhất.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 26.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 26",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội lần thứ IV của Đảng họp trong thời gian nào?",
+    "options": [
+      "Tháng 4/1977",
+      "Tháng 4/1975",
+      "Tháng 12/1976",
+      "Tháng 12/1975"
+    ],
+    "correct": 2,
+    "explanation": "Tháng 12/1976 là thời điểm Đại hội IV họp, sau cuộc tổng tuyển cử và kì họp đầu tiên của Quốc hội khóa VI trong cùng năm.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 27.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 27",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "(Chọn đáp án sai) Thành tựu nổi bật trong tổng kết chặng đường 10 năm (1975 - 1986) là:",
+    "options": [
+      "Thực hiện thắng lợi chủ trương thống nhất nước nhà về mặt nhà nước",
+      "Thành tựu quan trọng trong xây dựng chủ nghĩa xã hội",
+      "Thực hiện thành công đường lối đổi mới",
+      "Giành thắng lợi to lớn trong sự nghiệp bảo vệ Tổ quốc và làm nghĩa vụ quốc tế"
+    ],
+    "correct": 2,
+    "explanation": "Đề yêu cầu chọn đáp án sai. Công cuộc đổi mới được khởi xướng tại Đại hội VI năm 1986, nên thành công của đổi mới không thể dùng làm thành tựu của giai đoạn trước đó.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 28.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 28",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội lần thứ V của Đảng đã khẳng định điều gì?",
+    "options": [
+      "Tiếp tục thực hiện đường lối cách mạng xã hội chủ nghĩa đã vạch ra từ Đại hội lần thứ IV",
+      "Thực hiện công cuộc đổi mới đất nước",
+      "Thực hiện công nghiệp hóa và hiện đại hóa đất nước",
+      "Thực hiện công cuộc đổi mới"
+    ],
+    "correct": 0,
+    "explanation": "Đại hội V khẳng định tiếp tục thực hiện đường lối cách mạng xã hội chủ nghĩa mà Đại hội IV đã vạch ra. Hãy chú ý quan hệ kế thừa giữa hai đại hội.\n\nNguồn đối chiếu: Lịch-sử-Đảng-bài-5.docx, câu 29.",
+    "from": "Lịch-sử-Đảng-bài-5.docx, câu 29",
+    "sources": [
+      "lms-history-5-20261207"
+    ]
+  }
+]

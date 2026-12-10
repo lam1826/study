@@ -1,9 +1,128 @@
 {
+  "subjects": [
+    {
+      "id": "requirements",
+      "title": "Phân tích và quản lý yêu cầu",
+      "description": "Kỹ nghệ yêu cầu, phân loại yêu cầu và ứng dụng AI trong phân tích."
+    }
+  ],
   "chapters": [
     {
       "id": "history-3",
       "subject": "history",
       "title": "Bài 3. Xây dựng, bảo vệ chính quyền và kháng chiến chống Pháp (1945–1954)"
+    },
+    {
+      "id": "requirements-1",
+      "subject": "requirements",
+      "title": "Bài 1. Tổng quan về kỹ nghệ yêu cầu"
+    },
+    {
+      "id": "history-4",
+      "subject": "history",
+      "title": "Bài 4. Cách mạng Việt Nam và kháng chiến chống Mỹ (1954–1975)"
+    },
+    {
+      "id": "requirements-2",
+      "subject": "requirements",
+      "title": "Bài 2. Khám phá nhu cầu và tháp yêu cầu"
+    },
+    {
+      "id": "requirements-3",
+      "subject": "requirements",
+      "title": "Bài 3. Mô hình hóa quy trình và kế hoạch quản lý yêu cầu"
+    },
+    {
+      "id": "history-5",
+      "subject": "history",
+      "title": "Bài 5. Thống nhất đất nước về mặt nhà nước và xây dựng chủ nghĩa xã hội (1975–1986)"
     }
-  ]
+  ],
+  "explanationCorrections": [
+    {
+      "id": "b59ecbce-b7a7-5c7c-8436-f671cf9e875e",
+      "previous": "Đại hội II tháng 2/1951 quyết định đưa Đảng ra hoạt động công khai với tên gọi Đảng Lao động Việt Nam.\n\nĐáp án theo tài liệu:\n• Đảng Lao động Việt Nam\n\nĐáp án được giữ theo các lựa chọn đánh dấu màu đỏ trong tài liệu trắc nghiệm bạn cung cấp.\n\nNguồn đối chiếu: Lịch-sử-bài-3(1).docx, câu 2."
+    }
+  ],
+  "documents": [
+    {
+      "id": "lms-history-4-20261202",
+      "chapter": "history-4",
+      "filename": "Lịch-sử-đảng-bài-4-bản-đầy-đủ.docx",
+      "title": "Lịch sử Đảng · Bài 4",
+      "sha256": "ea12ec18032202b4d556c3b7de2e05435c04cf4a4ac7c35bcf0d261563a11ab0"
+    },
+    {
+      "id": "lms-lan-4-20261202",
+      "chapter": "lan-4",
+      "filename": "Công-nghệ-mang-lan-bài-4.docx",
+      "title": "Công nghệ mạng LAN · Bài 4",
+      "sha256": "82dd1cc10af9feca4d456237e8b2a55c76de0f92a5ea6e8abdb512fc32fc4d37"
+    },
+    {
+      "id": "lms-requirements-2-20261202",
+      "chapter": "requirements-2",
+      "filename": "Phân-tích-yêu-cầu-bài-2.docx",
+      "title": "Phân tích và quản lý yêu cầu · Bài 2",
+      "sha256": "7cb7f67771a1bb0e7fdddd7cb293cd3bb8151d8d8e6b5ab234354ffc8847cc04"
+    },
+    {
+      "id": "lms-lan-5-20261207",
+      "chapter": "lan-5",
+      "filename": "Công-nghệ-mạng-lan-bài-5.docx",
+      "title": "Công nghệ mạng LAN · Bài 5",
+      "sha256": "a4e44f78f596df185bd56a84711ea1d22bc5abb66b8778699da6d56d4638bb03"
+    },
+    {
+      "id": "lms-distributed-4-20261207",
+      "chapter": "distributed-4",
+      "filename": "Phát-triển-ứng-dụng-phân-tán-bài-4.docx",
+      "title": "Phát triển ứng dụng phân tán · Bài 4",
+      "sha256": "78298fb0706efab38d22a5ba682d2d2464b2bdc29d1c74fe77755648db960dec"
+    },
+    {
+      "id": "lms-requirements-3-20261207",
+      "chapter": "requirements-3",
+      "filename": "Phân-tích-yêu-cầu-bài-3.docx",
+      "title": "Phân tích và quản lý yêu cầu · Bài 3",
+      "sha256": "cc76273e741dd2ad90cc122833d5371ee42090ce512ba20198c300aca4679eec"
+    },
+    {
+      "id": "lms-history-5-20261207",
+      "chapter": "history-5",
+      "filename": "Lịch-sử-Đảng-bài-5.docx",
+      "title": "Lịch sử Đảng · Bài 5",
+      "sha256": "f7632f4bc63528712e45fefe77bbe782f09d4d8a64bd445edad7c0aab01cc01e"
+    },
+    {
+      "id": "lms-requirements-1-20261210",
+      "chapter": "requirements-1",
+      "filename": "Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx",
+      "title": "Phân tích và quản lý yêu cầu · Bài 1 · Bản cập nhật 10/12/2026",
+      "sha256": "c0cb83732f98c65861273eb71508bd3723a2171e8f25455d98491ee5e3b02365"
+    },
+    {
+      "id": "lms-requirements-2-20261210",
+      "chapter": "requirements-2",
+      "filename": "Phân-tích-yêu-cầu-bài-2-cập-nhật-2026-12-10.docx",
+      "title": "Phân tích và quản lý yêu cầu · Bài 2 · Bản cập nhật 10/12/2026",
+      "sha256": "2bf51bbe023d35c5a17418b99c108da245385270ab3df3245f72b50998ab85c5"
+    },
+    {
+      "id": "lms-requirements-3-20261210",
+      "chapter": "requirements-3",
+      "filename": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx",
+      "title": "Phân tích và quản lý yêu cầu · Bài 3 · Bản cập nhật 10/12/2026",
+      "sha256": "fdefa90df9838cecaf60fff560b81ad4425fdc47b33c3fc11fab8a578484c3a3"
+    }
+  ],
+  "questionUpdates": {
+    "revision": "requirements-knowledge-audit-20261210",
+    "chapters": [
+      "requirements-1",
+      "requirements-2",
+      "requirements-3"
+    ],
+    "reason": "Rà soát toàn bộ 77 câu Phân tích và quản lý yêu cầu; hiệu chỉnh kiến thức và làm rõ câu chữ ngày 10/12/2026."
+  }
 }

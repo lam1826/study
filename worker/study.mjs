@@ -1,21 +1,57 @@
 const essayStatuses=['unseen','learning','viewed','answered','mastered','review'];
 const longText=(value,max=500000)=>{needed(typeof value==='string' && value.length<=max,'Nội dung vượt giới hạn '+max+' ký tự; chưa lưu, không cắt bớt.');return value.trim();};
 async function unresolvedQuestions(db,owner,chapter) {
-  const rows=await list(db.prepare('SELECT items,answers FROM attempts WHERE owner=? AND finished IS NOT NULL'+(chapter?' AND chapter=?':'')+' ORDER BY created ASC,rowid ASC').bind(...(chapter?[owner,chapter]:[owner])));
-  const wrong=new Set();
-  for(const row of rows){const answers=parse(row.answers);for(const q of parse(row.items)){if(matchesAnswer(answers[q.id],q.correct))wrong.delete(q.id);else if(selectedIds(answers[q.id]).length)wrong.add(q.id);}}
-  return [...wrong];
+  const rows=await list(db.prepare('SELECT '+progressColumns(true)+' FROM attempts WHERE owner=? AND finished IS NOT NULL'+(chapter?' AND chapter=?':'')+' ORDER BY created ASC,rowid ASC').bind(...(chapter?[owner,chapter]:[owner])));
+  return studyProgress(rows).unresolved;
 }
 async function studyApi(request,env,path,owner,isAdmin) {
   const method=request.method, [group,id,action]=path.split('/');
   const sql=(q,...args)=>env.DB.prepare(q).bind(...args);
   // Read-only views fetch the existence check and rows in one D1 round trip.
   const pair=async(first,second)=>(await env.DB.batch([first,second])).map(result=>result.results||[]);
+  if(group==='editorial'){
+    if(method==='POST'&&!id){
+      const d=await request.json();
+      const original=str(d.question,100),legacy=retiredParts.get(original);
+      const q=await sql('SELECT id,chapter,prompt,options FROM questions WHERE id=?',legacy?.groupId||original).first();
+      needed(q,'Câu hỏi này đã được chuyển hoặc xóa.',404);
+      const part=legacy?.partIndex??d.part??-1, parts=showChoices(q).parts||[];
+      needed(Number.isInteger(part)&&part>=-1&&part<parts.length,'Ý được chọn không thuộc câu hỏi.');
+      const note=longText(d.note||'',2000);needed(note,'Hãy ghi điều cần kiểm tra.');
+      needed(typeof d.id==='string'&&/^[a-f0-9-]{36}$/i.test(d.id),'Phiếu rà soát không hợp lệ.');
+      await sql('INSERT INTO editorial_flags (id,owner,question,part,chapter,prompt,part_text,note,created) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING',d.id,owner,q.id,part,q.chapter,q.prompt,parts[part]?.text||'',note,Date.now()).run();
+      return json({ok:true});
+    }
+    needed(isAdmin,'Chỉ chủ trang được xử lý ghi chú.',403);
+    if(method==='GET'&&!id){
+      const url=new URL(request.url),closed=url.searchParams.get('status')==='closed',page=Math.max(0,Math.min(100000,Math.floor(Number(url.searchParams.get('page'))||0)));
+      const rows=await list(sql('SELECT f.id,f.question,f.chapter,f.part,f.prompt,f.part_text,f.note,f.created,f.closed,f.resolution,q.sources,q.kind FROM editorial_flags f LEFT JOIN questions q ON q.id=f.question WHERE f.closed IS '+(closed?'NOT NULL':'NULL')+' ORDER BY f.created DESC,f.id LIMIT 21 OFFSET ?',page*20));
+      return json({more:rows.length>20,items:rows.slice(0,20).map(r=>({...r,sources:parse(r.sources||'[]')}))});
+    }
+    if(method==='PATCH'&&id){
+      const d=await request.json(), resolution=longText(d.resolution||'',2000);
+      needed(resolution,'Ghi lại kết quả đối chiếu trước khi đóng.');
+      const done=await sql('UPDATE editorial_flags SET closed=?,resolution=? WHERE id=? AND closed IS NULL',Date.now(),resolution,id).run();
+      needed(done.meta?.changes,'Ghi chú đã đóng hoặc không tồn tại.',409);return json({ok:true});
+    }
+  }
+  if(group==='question-edits'&&id&&method==='GET'){
+    needed(isAdmin,'Chỉ chủ trang được xem lịch sử biên tập.',403);
+    if(action){
+      const edit=await sql('SELECT rowid,previous_json FROM question_edits WHERE id=? AND question=?',action,id).first();needed(edit,'Không tìm thấy lần chỉnh sửa.',404);
+      const [[next],[current]]=await pair(sql('SELECT previous_json FROM question_edits WHERE question=? AND rowid>? ORDER BY rowid LIMIT 1',id,edit.rowid),sql('SELECT * FROM questions WHERE id=?',id));
+      const readable=row=>row&&({...showChoices(row),correct:decodedCorrect(row.correct),key_points:parse(row.key_points),sources:parse(row.sources)});
+      return json({before:readable(parse(edit.previous_json)),after:readable(next?parse(next.previous_json):current)||null});
+    }
+    return json(await list(sql('SELECT id,created,reason FROM question_edits WHERE question=? ORDER BY rowid DESC LIMIT 20',id)));
+  }
   if(group==='quiz-answers'&&method==='GET'){
     const chapter=new URL(request.url).searchParams.get('chapter');
     const [found,rows]=await pair(sql('SELECT id FROM chapters WHERE id=?',chapter),sql("SELECT id,chapter,tier,prompt,options,correct,explanation,sources FROM questions WHERE chapter=? AND kind='quiz' ORDER BY CASE tier WHEN 'main' THEN 0 ELSE 1 END,rowid",chapter));
     needed(found.length,'Không tìm thấy chương.',404);
-    return json(rows.map(q=>({...q,options:parse(q.options),correct:decodedCorrect(q.correct),sources:parse(q.sources)})));
+    const active=visibleQuestions(rows);
+    if (chapter?.startsWith('requirements-')) active.sort((a,b)=>(sourcePositions.get(a.id)??Infinity)-(sourcePositions.get(b.id)??Infinity));
+    return json(active.map(q=>({...showChoices(q),correct:decodedCorrect(q.correct),sources:parse(q.sources)})));
   }
   if(group==='essay-answers'&&method==='GET'){
     const chapter=new URL(request.url).searchParams.get('chapter');
@@ -25,16 +61,24 @@ async function studyApi(request,env,path,owner,isAdmin) {
   }
   if(group==='essay'&&id){
     const [[q],[old]]=await pair(sql("SELECT * FROM questions WHERE id=? AND kind='essay'",id),sql('SELECT * FROM essays WHERE owner=? AND question=?',owner,id));needed(q,'Không tìm thấy câu tự luận.',404);
-    if(method==='GET')return json({...q,key_points:parse(q.key_points),sources:parse(q.sources),draft:old?.draft||'',learned:old?.learned||0,status:old?.learned?'mastered':old?.status||'unseen',viewed_at:old?.viewed_at,answered_at:old?.answered_at,assessment:parse(old?.assessment||'[]')});
+    if(method==='GET')return json({...q,key_points:parse(q.key_points),sources:parse(q.sources),draft:old?.draft||'',learned:old?.learned||0,status:old?.learned?'mastered':old?.status||'unseen',viewed_at:old?.viewed_at,answered_at:old?.answered_at,updated_at:old?.updated_at||0,assessment:parse(old?.assessment||'[]')});
     if(method==='POST'){
-      const data=await request.json(), now=Date.now();
+      const data=await request.json(), oldRevision=old?.updated_at||0, now=Math.max(Date.now(),oldRevision+1);
+      if(data.account!==undefined)needed(data.account===owner,'Đăng nhập lại vào tài khoản của bản nháp để đồng bộ.',403);
       const status=data.status??(data.learned!==undefined?(data.learned?'mastered':'learning'):old?.status||'unseen');needed(essayStatuses.includes(status),'Trạng thái không hợp lệ.');
-      const draft=data.draft===undefined?old?.draft||'':longText(data.draft);
+      if(data.draft!==undefined)needed(typeof data.draft==='string'&&data.draft.length<=500000,'Bài viết vượt giới hạn 500.000 ký tự.');
+      const draft=data.draft===undefined?old?.draft||'':data.baseRevision===undefined?longText(data.draft):data.draft;
       const assessment=data.assessment===undefined?parse(old?.assessment||'[]'):data.assessment;
       const points=parse(q.key_points);needed(Array.isArray(assessment)&&assessment.length<=points.length&&assessment.every(v=>typeof v==='boolean'),'Bảng tự đánh giá không hợp lệ.');
       const viewed=data.viewed?old?.viewed_at||now:old?.viewed_at||null;
       const answered=draft.trim()?old?.answered_at||now:old?.answered_at||null;
-      await sql('INSERT INTO essays (owner,question,draft,learned,status,viewed_at,answered_at,assessment,updated_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(owner,question) DO UPDATE SET draft=excluded.draft,learned=excluded.learned,status=excluded.status,viewed_at=excluded.viewed_at,answered_at=excluded.answered_at,assessment=excluded.assessment,updated_at=excluded.updated_at',owner,id,draft,status==='mastered'?1:0,status,viewed,answered,JSON.stringify(assessment),now).run();
+      const conflict=()=>json({error:'Bài tự luận đã thay đổi trên thiết bị khác. Chọn bản cần giữ.',revision:oldRevision},409);
+      if(data.baseRevision!==undefined && data.baseRevision!==oldRevision){
+        if(draft===(old?.draft||'') && status===(old?.status||'unseen') && JSON.stringify(assessment)===(old?.assessment||'[]') && (!data.viewed||old?.viewed_at))return json({ok:true,updated_at:oldRevision,status,viewed_at:old?.viewed_at,answered_at:old?.answered_at});
+        return conflict();
+      }
+      const saved=await sql('INSERT INTO essays (owner,question,draft,learned,status,viewed_at,answered_at,assessment,updated_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(owner,question) DO UPDATE SET draft=excluded.draft,learned=excluded.learned,status=excluded.status,viewed_at=excluded.viewed_at,answered_at=excluded.answered_at,assessment=excluded.assessment,updated_at=excluded.updated_at WHERE essays.updated_at=?',owner,id,draft,status==='mastered'?1:0,status,viewed,answered,JSON.stringify(assessment),now,oldRevision).run();
+      if(!saved.meta?.changes)return conflict();
       return json({ok:true,updated_at:now,status,viewed_at:viewed,answered_at:answered});
     }
   }
@@ -61,7 +105,9 @@ async function studyApi(request,env,path,owner,isAdmin) {
   }
   if(group==='backups'){
     needed(isAdmin,'Chỉ chủ website được sao lưu và khôi phục.',403);
-    const tables=['profiles','subjects','chapters','documents','questions','attempts','essays','content_imports'];
+    const portable=await portableBackupApi(request,env,path,owner);
+    if(portable)return portable;
+    const tables=backupTables;
     if(method==='GET'&&!id)return json(await list(sql('SELECT id,title,created,file_count FROM backups ORDER BY created DESC')));
     if(method==='POST'&&!id){
       const id=uid(),key='backups/'+id+'/data.json';
@@ -79,10 +125,12 @@ async function studyApi(request,env,path,owner,isAdmin) {
       const manifest=await new Response(object.body).json();needed(manifest.version===1,'Bản sao không tương thích.');
       // Keep a recovery point before restoring; imported records merge by ID.
       const checkpoint=await studyApi(new Request(new URL('/api/backups',request.url),{method:'POST',headers:request.headers}),env,'backups',owner,isAdmin);needed(checkpoint.ok,'Không tạo được bản sao trước khôi phục.',409);
-      for(const doc of manifest.data.documents){const file=await env.BUCKET.get(manifest.files[doc.id]);needed(file,'Thiếu tệp trong bản sao.',409);doc.storage_key='restored/'+uid();await env.BUCKET.put(doc.storage_key,file.body);}
+      for(const doc of manifest.data.documents){const file=await env.BUCKET.get(manifest.files[doc.id]);needed(file,'Thiếu tệp trong bản sao.',409);doc.storage_key='restored/'+backup.id+'/'+encodeURIComponent(doc.id);await env.BUCKET.put(doc.storage_key,file.body);}
       const statements=[];
-      for(const table of tables){const info=await list(sql('PRAGMA table_info('+table+')'));const columns=info.map(c=>c.name);const keys=info.filter(c=>c.pk).map(c=>c.name);
-        for(const row of manifest.data[table]){const cols=columns.filter(c=>Object.hasOwn(row,c));statements.push(sql('INSERT INTO '+table+' ('+cols.join(',')+') VALUES ('+cols.map(()=>'?').join(',')+') ON CONFLICT('+keys.join(',')+') DO UPDATE SET '+cols.filter(c=>!keys.includes(c)).map(c=>c+'=excluded.'+c).join(','),...cols.map(c=>row[c])));}}
+      for(const table of tables){
+        const info=await list(sql('PRAGMA table_info('+table+')'));
+        statements.push(...restoreStatements(sql,table,info,manifest.data[table]??[]));
+      }
       await env.DB.batch(statements);return json({ok:true});
     }
   }

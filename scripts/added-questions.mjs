@@ -20,6 +20,25 @@ const uuid = seed => {
 // Same normalisation as the worker uses for its UNIQUE(chapter, kind, normalized).
 export const normalize = value => String(value).normalize('NFC').toLocaleLowerCase('vi').replace(/\s+/g, ' ');
 
+function loadChoices(q, id) {
+  if (q.parts) {
+    if (!['trueFalseGroup','matching'].includes(q.format) || q.parts.length < 2) throw Error('Invalid group: '+q.prompt);
+    const options=[], keys=[];
+    const parts=q.parts.map((part,index)=>{
+      const labels=part.options;
+      if (!part.text || !Array.isArray(labels) || labels.length<2 || new Set(labels).size!==labels.length || !Number.isInteger(part.correct) || !labels[part.correct]) throw Error('Invalid part: '+q.prompt);
+      const choices=labels.map(text=>({id:uuid(id+':'+index+':'+text),text}));
+      options.push(...choices);
+      keys.push(choices[part.correct].id);
+      return {text:part.text,optionIds:choices.map(o=>o.id),explanation:part.explanation};
+    });
+    return {format:q.format,parts,options,correct:keys};
+  }
+  const options = q.options.map(option => ({id:uuid(id + ':' + String(option).trim()), text:String(option).trim()}));
+  const keys = (Array.isArray(q.correct) ? q.correct : [q.correct]).map(i => options[i]?.id);
+  return {options,correct:keys.length>1 ? keys : keys[0]};
+}
+
 export async function loadAddedQuestions(dir = 'content/added') {
   const index = JSON.parse(await readFile(dir + '/index.json', 'utf8'));
   const files = (await readdir(dir)).filter(name => name.endsWith('.json') && name !== 'index.json').sort();
@@ -31,12 +50,16 @@ export async function loadAddedQuestions(dir = 'content/added') {
     const chapter = file.replace(/\.json$/, '');
     for (const q of JSON.parse(text)) {
       const prompt = String(q.prompt).trim();
-      const id = uuid('added:' + chapter + ':' + normalize(prompt));
-      const options = q.options.map(option => ({id:uuid(id + ':' + String(option).trim()), text:String(option).trim()}));
-      const keys = (Array.isArray(q.correct) ? q.correct : [q.correct]).map(i => options[i]?.id);
+      const id = q.id || uuid('added:' + chapter + ':' + normalize(prompt));
+      if (!/^[a-f0-9]{8}-[a-f0-9]{4}-5[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)) throw Error('Invalid question ID: '+chapter);
       questions.push({id, chapter, kind:'quiz', tier:q.tier, prompt, normalized:normalize(prompt), explanation:String(q.explanation).trim(),
-        options, correct:keys.length > 1 ? keys : keys[0], sources:q.sources || [], from:q.from || ''});
+        ...loadChoices(q,id), sources:q.sources || [], from:q.from || ''});
     }
   }
-  return {revision:'added-' + hash(raw.join('\n')).slice(0, 16), chapters:index.chapters || [], questions};
+  return {
+    revision:'added-' + hash(raw.join('\n')).slice(0, 16),
+    subjects:index.subjects || [], chapters:index.chapters || [], documents:index.documents || [], questions,
+    questionUpdates:index.questionUpdates || null,
+    explanationCorrections:index.explanationCorrections || []
+  };
 }

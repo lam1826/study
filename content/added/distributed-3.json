@@ -356,5 +356,227 @@
       "c8283d8f-e6aa-5eb5-8ed0-bd3b2c70c14c"
     ],
     "from": "Biên soạn nâng cao từ chapter03.pdf, trang PDF 2–3, mục 3.1.1–3.1.2."
+  },
+  {
+    "tier": "main",
+    "prompt": "OnConnectedAsync() phía máy chủ được gọi trong trường hợp nào?",
+    "options": [
+      "Khi một máy khách thiết lập kết nối thành công",
+      "Khi máy khách bắt đầu thử kết nối lại",
+      "Khi máy khách đăng ký một handler mới",
+      "Khi một nhóm bị xóa khỏi hệ thống"
+    ],
+    "correct": 0,
+    "explanation": "SignalR gọi OnConnectedAsync của hub sau khi máy khách đã thiết lập kết nối. Đây là thời điểm máy chủ có thể thực hiện công việc gắn với kết nối mới.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 1.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 1"
+  },
+  {
+    "tier": "main",
+    "prompt": "Phát biểu nào mô tả đúng sự phân công giữa phía máy chủ và máy khách trong SignalR?",
+    "options": [
+      "Máy chủ ánh xạ hub và gửi thông điệp; máy khách thiết lập kết nối, đăng ký handler và gọi phương thức hub",
+      "Máy chủ chỉ tạo REST API; máy khách tự quản lý toàn bộ hub và nhóm",
+      "Máy khách ánh xạ hub; máy chủ chỉ đăng ký handler bằng connection.On<T>()",
+      "Hai phía chỉ giao tiếp bằng polling, không cần kết nối SignalR"
+    ],
+    "correct": 0,
+    "explanation": "Máy chủ công bố một điểm cuối cho hub và có thể phát sự kiện đến máy khách. Máy khách mở kết nối tới điểm cuối đó, đăng ký hàm nhận sự kiện và có thể gọi phương thức trên hub.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 2.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 2"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai phát biểu nào mô tả đúng WebSocket? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Cho phép duy trì kết nối hai chiều giữa máy khách và máy chủ",
+      "Chỉ hỗ trợ máy chủ gửi dữ liệu một chiều qua HTTP",
+      "Hai phía có thể gửi thông điệp độc lập sau khi kết nối được thiết lập",
+      "Mỗi thông điệp bắt buộc phải bắt đầu bằng một yêu cầu REST mới"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "WebSocket cho phép hai đầu giữ một kết nối mở và gửi thông điệp độc lập qua kết nối này. Sau khi kết nối được thiết lập, một thông điệp mới không cần một yêu cầu HTTP riêng.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 3.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 3"
+  },
+  {
+    "tier": "main",
+    "prompt": "Sự kiện connection.Reconnecting phía máy khách biểu thị điều gì?",
+    "options": [
+      "Kết nối đã đóng vĩnh viễn",
+      "Thư viện bắt đầu thử kết nối lại sau khi bị gián đoạn",
+      "Hub vừa được ánh xạ vào một tuyến mới",
+      "Máy khách vừa tham gia một nhóm mới"
+    ],
+    "correct": 1,
+    "explanation": "Reconnecting báo máy khách đang thử khôi phục kết nối đã gián đoạn. Trong thời gian này giao diện có thể tạm ngừng các thao tác cần kết nối.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 4.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 4"
+  },
+  {
+    "tier": "main",
+    "prompt": "Sau khi máy khách mất kết nối và có nguy cơ bỏ lỡ thông điệp thời gian thực, cách xử lý phù hợp là gì?",
+    "options": [
+      "Chỉ chờ thông điệp kế tiếp mà không kiểm tra lại dữ liệu",
+      "Đồng bộ lại trạng thái hiện tại bằng REST API",
+      "Tạo thêm nhiều kết nối thời gian thực song song",
+      "Xem kênh thời gian thực là nguồn dữ liệu duy nhất"
+    ],
+    "correct": 1,
+    "explanation": "Sự kiện phát trong lúc máy khách ngoại tuyến có thể đã bị bỏ lỡ. Đọc lại trạng thái hiện tại từ REST API cho phép cập nhật giao diện trước khi tiếp tục nhận các sự kiện mới.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 5.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 5"
+  },
+  {
+    "tier": "main",
+    "prompt": "Mô hình đẩy dữ liệu phù hợp nhất với tình huống nào?",
+    "options": [
+      "Máy khách cần lấy một tài nguyên cố định theo yêu cầu riêng lẻ",
+      "Máy chủ cần chủ động gửi cập nhật khi có sự kiện mới",
+      "Máy khách cần thay thế toàn bộ trạng thái một tài nguyên",
+      "Máy chủ chỉ phản hồi sau mỗi yêu cầu HTTP độc lập"
+    ],
+    "correct": 1,
+    "explanation": "Trong mô hình đẩy, sự kiện phát sinh ở máy chủ là tín hiệu để gửi dữ liệu. Máy khách không phải liên tục hỏi xem trạng thái đã thay đổi hay chưa.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 6.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 6"
+  },
+  {
+    "tier": "main",
+    "prompt": "Đặc điểm nào phù hợp nhất với mô hình yêu cầu--phản hồi?",
+    "options": [
+      "Máy chủ chủ động gửi thông điệp bất cứ lúc nào sau khi kết nối",
+      "Máy khách gửi yêu cầu và nhận một phản hồi cho tương tác đó",
+      "Nhiều thông điệp được gửi liên tục trong một tương tác logic",
+      "Máy khách không cần khởi tạo bất kỳ tương tác nào với máy chủ"
+    ],
+    "correct": 1,
+    "explanation": "Một tương tác yêu cầu–phản hồi bắt đầu từ lời gọi của máy khách. Máy chủ xử lý và trả kết quả cho chính yêu cầu đó.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 7.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 7"
+  },
+  {
+    "tier": "main",
+    "prompt": "Thứ tự hợp lý khi thiết lập máy khách SignalR là gì?",
+    "options": [
+      "Mở kết nối, xây dựng kết nối, rồi đăng ký handler",
+      "Đăng ký handler, mở kết nối, rồi xây dựng kết nối",
+      "Xây dựng kết nối, đăng ký handler, rồi gọi StartAsync()",
+      "Gọi hub trước, đăng ký handler sau, rồi mở kết nối"
+    ],
+    "correct": 2,
+    "explanation": "Tạo đối tượng kết nối trước để có nơi đăng ký các handler. Đăng ký xong rồi mới gọi StartAsync giúp máy khách sẵn sàng nhận cả thông điệp đến ngay sau khi kết nối mở.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 8.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 8"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai phương thức nào dùng để quản lý việc một kết nối tham gia hoặc rời một nhóm SignalR? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Groups.AddToGroupAsync(...)",
+      "Groups.RemoveFromGroupAsync(...)",
+      "Clients.All.SendAsync(...)",
+      "connection.StartAsync()"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "AddToGroupAsync thêm một kết nối vào nhóm và RemoveFromGroupAsync gỡ kết nối khỏi nhóm. Việc gửi thông điệp hoặc khởi động kết nối không thay đổi tư cách thành viên này.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 9.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 9"
+  },
+  {
+    "tier": "main",
+    "prompt": "Một hub SignalR phía máy chủ được xây dựng theo cách nào?",
+    "options": [
+      "Kế thừa từ lớp Hub",
+      "Kế thừa từ lớp HubConnection",
+      "Kế thừa từ lớp HttpClient",
+      "Kế thừa từ lớp WebApplicationBuilder"
+    ],
+    "correct": 0,
+    "explanation": "Để khai báo các phương thức hub ở phía máy chủ, ứng dụng tạo lớp dẫn xuất từ Hub. HubConnection là đối tượng phía máy khách dùng để giao tiếp với hub.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 10.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 10"
+  },
+  {
+    "tier": "main",
+    "prompt": "Server-Sent Events phù hợp nhất khi nào?",
+    "options": [
+      "Cần máy chủ đẩy dữ liệu một chiều về máy khách",
+      "Cần hai phía gọi phương thức lẫn nhau trên cùng kết nối",
+      "Cần thay thế mọi điểm cuối REST bằng kết nối lâu dài",
+      "Cần máy khách liên tục tạo yêu cầu mới để kiểm tra trạng thái"
+    ],
+    "correct": 0,
+    "explanation": "Server-Sent Events cho phép máy chủ phát một chuỗi sự kiện xuống trình duyệt qua một kết nối HTTP. Khi máy khách cần gửi dữ liệu ngược lại, nó có thể dùng một yêu cầu riêng.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 11.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 11"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai thành phần nào phải khớp tên để máy khách nhận đúng thông điệp do hub gửi? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Tên phương thức truyền vào SendAsync phía máy chủ",
+      "Tên đăng ký trong connection.On<T>() phía máy khách",
+      "Tên lớp chứa Program.cs",
+      "Tên biến giữ đối tượng HubConnection"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "SendAsync gửi kèm tên sự kiện để phía nhận tìm handler. Tên đăng ký trong On<T>() ở máy khách phải tương ứng với tên mà máy chủ phát.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 12.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 12"
+  },
+  {
+    "tier": "main",
+    "prompt": "Vai trò chính của app.MapHub<T>(route) là gì?",
+    "options": [
+      "Đăng ký handler nhận thông điệp ở phía máy khách",
+      "Ánh xạ một hub SignalR vào một tuyến để máy khách kết nối",
+      "Bật cơ chế tự động kết nối lại cho máy khách",
+      "Gửi thông điệp đến toàn bộ máy khách đang kết nối"
+    ],
+    "correct": 1,
+    "explanation": "MapHub<T> gắn loại hub với đường dẫn mà máy khách sử dụng để kết nối. Có lớp hub nhưng chưa ánh xạ điểm cuối thì máy khách chưa có tuyến truy cập hub đó.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 13.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 13"
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai phát biểu nào đúng về WithAutomaticReconnect()? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Bật cơ chế tự động thử kết nối lại khi kết nối bị gián đoạn",
+      "Có thể tùy chỉnh các khoảng thời gian thử lại",
+      "Bảo đảm máy khách không bao giờ bỏ lỡ thông điệp",
+      "Thay thế nhu cầu đồng bộ lại trạng thái sau khi kết nối lại"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "WithAutomaticReconnect bật việc thử nối lại sau khi kết nối bị ngắt. Ứng dụng có thể chọn khoảng chờ giữa các lần thử và cần xử lý riêng dữ liệu đã bỏ lỡ.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 14.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 14"
+  },
+  {
+    "tier": "main",
+    "prompt": "Clients.All được dùng khi nào?",
+    "options": [
+      "Gửi riêng cho máy khách vừa gọi hub",
+      "Gửi tới tất cả máy khách đang kết nối",
+      "Gửi tới một connection ID cụ thể",
+      "Gửi tới một nhóm được đặt tên"
+    ],
+    "correct": 1,
+    "explanation": "Clients.All chọn toàn bộ các máy khách đang kết nối tới hub làm tập người nhận. Muốn giới hạn phạm vi, hub có thể chọn một kết nối hoặc một nhóm.\n\nNguồn đối chiếu: Phân-tán-bài-3.docx, câu 15.",
+    "sources": [],
+    "from": "Phân-tán-bài-3.docx, câu 15"
   }
 ]

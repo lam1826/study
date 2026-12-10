@@ -11,6 +11,71 @@ function downloadFile(name,content,type) {
   a.href=url;a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+// The owner's place in Quản trị survives refresh(), which re-renders the page:
+// bank filters, search and page, and the new-question draft (its chapter,
+// type and group stay after saving, for the next question).
+let adminBankView={tier:'main',chapter:'',kind:'',q:'',page:0};
+let adminComposeDraft=null;
+const optionSlots=6;
+const draftFields=['chapter','kind','tier','prompt','explanation','code','key_points',...Array.from({length:optionSlots},(_,i)=>'option'+i)];
+function readComposeDraft(form) {
+  const draft=Object.fromEntries(draftFields.map(name=>[name,form.elements[name]?.value??'']));
+  draft.correct=[...form.querySelectorAll('[name=correct]:checked')].map(el=>el.value);
+  draft.truthKey=form.querySelector('[name=truthKey]:checked')?.value??'';
+  draft.sources=[...form.elements.sources.selectedOptions].map(o=>o.value);
+  return draft;
+}
+function restoreComposeDraft(form,draft) {
+  for(const name of draftFields) if(form.elements[name] && typeof draft[name]==='string') form.elements[name].value=draft[name];
+  // A chapter deleted since the draft was written falls back to the first one.
+  for(const name of ['chapter','kind','tier']) if(!form.elements[name].value) form.elements[name].selectedIndex=0;
+  form.querySelectorAll('[name=correct]').forEach(el=>{el.checked=!!draft.correct?.includes(el.value);});
+  form.querySelectorAll('[name=truthKey]').forEach(el=>{el.checked=el.value===draft.truthKey;});
+}
+// Errors stay next to the form's buttons (and are announced) instead of a
+// toast that can cover the button on a phone.
+function formError(form,message) {
+  let box=form.querySelector(':scope > .form-error');
+  if(!box && message) {
+    box=document.createElement('p');box.className='form-error';box.setAttribute('role','alert');
+    const anchor=[...form.children].find(child=>child.matches('button:not([type=button])')||child.querySelector('button:not([type=button])'));
+    form.insertBefore(box,anchor||null);
+  }
+  if(box) {box.textContent=message||'';box.hidden=!message;}
+}
+const inlineErrors=handler=>async(data,form,submitter)=>{
+  formError(form,'');
+  try {await handler(data,form,submitter);} catch(error) {formError(form,error.message);}
+};
+// Source IDs saved with a question whose files are not on the site yet
+// (Quản trị → Tài liệu → Tệp nguồn chờ tải lên) stay selected, so saving the
+// question keeps them. Their titles come from the pending list, loaded once.
+let adminPendingSources=null;
+function pendingSourceTitles() {
+  if(!adminPendingSources) adminPendingSources=api('source-documents').then(({pending})=>new Map(pending.map(d=>[d.id,d.title||d.filename]))).catch(()=>{adminPendingSources=null;return new Map();});
+  return adminPendingSources;
+}
+const pendingSourceLabel=(id,titles)=>(titles?.get(id)||'Tệp nguồn')+' (chưa tải lên)';
+function sourceOptions(chapter,picked,kept) {
+  const docs=state.documents.filter(d=>d.chapter===chapter), known=new Set(docs.map(d=>d.id));
+  return docs.map(d=>opt(d.id,d.title,picked.has(d.id)?d.id:null)).join('')
+    +kept.filter(id=>!known.has(id)).map(id=>`<option value="${esc(id)}" data-pending ${picked.has(id)?'selected':''}>${esc(pendingSourceLabel(id))}</option>`).join('');
+}
+function labelPendingSources(select) {
+  if(!select.querySelector('[data-pending]')) return;
+  pendingSourceTitles().then(titles=>select.querySelectorAll('[data-pending]').forEach(o=>{o.textContent=pendingSourceLabel(o.value,titles);}));
+}
+const sameText=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
+// Names the first repeated text in a list of [label,text] pairs, or ''.
+function repeatedText(items) {
+  const seen=new Map();
+  for(const [label,text] of items) {
+    const key=sameText(text);
+    if(seen.has(key)) return seen.get(key)+' và '+label;
+    seen.set(key,label);
+  }
+  return '';
+}
 function editGroupedQuestion(q) {
   const matching = q.format==='matching';
   const rows = groupRows(q,[]);
@@ -27,29 +92,35 @@ function editGroupedQuestion(q) {
     <section class="card form-card"><form id="group-editor">
     ${field('Đề bài',area('prompt',q.prompt,'required maxlength="16000"'))}${sections}
     ${field('Giải thích chung',area('explanation',q.explanation,'maxlength="500000"'))}
+    ${field('Tài liệu nguồn',`<select multiple name="sources" size="4">${sourceOptions(q.chapter,new Set(q.sources),q.sources)}</select>`)}
     ${field('Lý do sửa',input('editReason','','text','maxlength="2000"'))}${editLogMarkup}
     <div class="actions"><button class="primary">Lưu câu hỏi</button>${link('admin','Hủy sửa')}</div></form></section>`;
   mountEditHistory(q.id);focusMarkedPart(q);
-  submit('#group-editor',async data=>{
+  labelPendingSources(main.querySelector('#group-editor [name=sources]'));
+  submit('#group-editor',inlineErrors(async data=>{
     const read = name=>String(data.get(name)??'').trim();
     const prompt=read('prompt');
+    if (!prompt) throw new Error('Nhập nội dung đề bài.');
     const options=q.options.map(option=>({...option,text:matching?read('choice-'+option.id):option.text}));
     const labels=new Map(options.map(option=>[option.id,option.text]));
     const parts=q.parts.map((part,i)=>({...part,text:read('part-'+i),explanation:read('reason-'+i)}));
     const correct=parts.map((part,i)=>{
-      const key=read('key-'+i);
-      const texts=part.optionIds.map(id=>labels.get(id));
-      if (!part.text||!part.optionIds.includes(key)||texts.some(text=>!text)||new Set(texts).size!==texts.length)
-        throw new Error('Kiểm tra nội dung, các phương án khác nhau và đáp án ở ý '+(i+1)+'.');
+      const key=read('key-'+i), place='Ý '+(i+1);
+      if (!part.text) throw new Error(place+' chưa có nội dung '+(matching?'ô ghép.':'nhận định.'));
+      const named=part.optionIds.map((id,j)=>['phương án '+optionLetters[j],labels.get(id)]);
+      const blank=named.find(([,text])=>!text);
+      if (blank) throw new Error(place+': '+blank[0]+' còn trống.');
+      const repeated=repeatedText(named);
+      if (repeated) throw new Error(place+': '+repeated+' trùng nội dung.');
+      if (!part.optionIds.includes(key)) throw new Error(place+': chọn đáp án đúng.');
       return key;
     });
-    if (!prompt) throw new Error('Nhập nội dung đề bài.');
-    await api('bank',{...q,prompt,parts,options,correct,explanation:read('explanation'),editReason:read('editReason')});
-    adminPanel=1;
+    await api('bank',{...q,prompt,parts,options,correct,sources:data.getAll('sources'),explanation:read('explanation'),editReason:read('editReason')});
+    // Back to the tab the owner opened the question from (bank list or review queue).
     location.hash='admin';
     await refresh();
     toast('Đã lưu câu hỏi.');
-  });
+  }));
 }
 // Source files named by the content but not on the site yet: the worker only
 // knows each file's size and SHA-256. The owner picks the original files
@@ -116,8 +187,8 @@ async function admin(id,generation,initial) {
   ${field('Loại',select('kind',opt('quiz','Trắc nghiệm lựa chọn',editKind)+opt('truth','Đúng / Sai',editKind)+opt('essay','Tự luận',editKind)))}
   ${field('Nhóm',select('tier',opt('main','Câu hỏi chính',q?.tier)+opt('extra','Câu hỏi nâng cao',q?.tier)))}</div>
   ${field('Nội dung câu hỏi',area('prompt',q?.prompt,'required maxlength="16000"'))}
-  <div id="options-fields" class="filters">${Array.from({length:Math.max(4,q?.options.length||0)},(_,i)=>i).map(i=>field('Phương án '+'ABCDEF'[i],input('option'+i,q?.options[i]?.text,'text','maxlength="3000"'))).join('')}
-  <fieldset class="correct-choices"><legend>Đáp án đúng (có thể chọn nhiều)</legend>${Array.from({length:Math.max(4,q?.options.length||0)},(_,i)=>`<label><input type="checkbox" name="correct" value="${i}" ${q && answerIds(q.correct).includes(q.options[i]?.id)?'checked':''}> ${'ABCDEF'[i]}</label>`).join('')}</fieldset></div>
+  <div id="options-fields" class="filters">${Array.from({length:optionSlots},(_,i)=>i).map(i=>field('Phương án '+optionLetters[i],input('option'+i,q?.options[i]?.text,'text','maxlength="3000"'))).join('')}
+  <fieldset class="correct-choices"><legend>Đáp án đúng (có thể chọn nhiều)</legend>${Array.from({length:optionSlots},(_,i)=>`<label><input type="checkbox" name="correct" value="${i}" ${q && answerIds(q.correct).includes(q.options[i]?.id)?'checked':''}> ${optionLetters[i]}</label>`).join('')}</fieldset></div>
   <fieldset id="truth-fields" class="correct-choices" hidden disabled><legend>Đáp án của nhận định</legend>${truthChoices.map((label,i)=>`<label><input type="radio" name="truthKey" value="${i}" required ${editKind==='truth'&&keyLetters(q).includes(label)?'checked':''}> ${label}</label>`).join('')}</fieldset>
   ${field('Giải thích hoặc đáp án mẫu, các ý chính và tham khảo',area('explanation',q?.explanation,'maxlength="500000"'))}
   ${field('Mã câu hỏi',input('code',q?.code||'','text','maxlength="100"'))}${field('Ý chính (mỗi dòng một ý)',area('key_points',(q?.key_points||[]).join('\n'),'maxlength="100000"'))}
@@ -133,7 +204,7 @@ async function admin(id,generation,initial) {
   <div class="section">${field('Tìm câu hỏi',input('findq','','search','placeholder="Nhập nội dung câu hỏi"'))}</div><div id="bank-list" class="list section"></div></section>
   <section class="card section"><h2>Môn học và chương</h2><div class="split"><form id="new-subject">${field('Tên môn học',input('title','','text','required maxlength="180"'))}<div><button>Thêm môn</button></div></form><form id="new-chapter">${field('Môn học',select('subject',state.subjects.map(s=>opt(s.id,s.title)).join('')))}${field('Tên chương',input('title','','text','required maxlength="180"'))}<div><button>Thêm chương</button></div></form></div></section>
   <section class="card section"><h2>Quản lý tài liệu</h2><div class="source-pending" data-source-pending hidden></div><form id="upload">
-  <div class="filters">${field('Tệp cần thay thế',select('id',opt('','Thêm tài liệu mới')+state.documents.map(d=>opt(d.id,d.title)).join('')))}
+  <div class="filters">${field('Tệp cần thay thế',select('id',opt('','Thêm tài liệu mới')+state.documents.map(d=>opt(d.id,d.title+' · '+chapterName(d.chapter))).join('')))}
   ${field('Chương',select('chapter',chapterOptions('')))}${field('Tiêu đề',input('title','','text','required maxlength="180"'))}</div>
   ${field('Tệp (tối đa 15 MB)',input('file','','file',`accept="${fileFormats}" required`))}<div><button class="primary">Lưu tài liệu</button></div></form>
   <div class="list section">${state.documents.map(d=>`<article class="listitem"><div>${esc(d.title)} <small>· ${esc(chapterName(d.chapter))}</small></div><button type="button" class="danger" data-deldoc="${d.id}">Xóa</button></article>`).join('')||'<p class="muted">Chưa có tài liệu.</p>'}</div></section>
@@ -148,8 +219,10 @@ async function admin(id,generation,initial) {
   const loadEditorial=mountEditorialQueue(panels[4]);
   const loadSourceUploads=mountSourceUploads(panels[3].querySelector('[data-source-pending]'));
   let bankLoaded=false;
-  function selectAdminPanel(index, focus = false) {
-    adminPanel = index;
+  // Editing a question shows the form tab without forgetting the tab the owner
+  // came from, so saving returns there.
+  function selectAdminPanel(index, focus = false, remember = true) {
+    if (remember) adminPanel = index;
     panels.forEach((panel,i) => {panel.hidden = i !== index;});
     main.querySelectorAll('[data-admin-tab]').forEach((button,i) => {
       button.setAttribute('aria-selected',String(i === index));
@@ -167,24 +240,28 @@ async function admin(id,generation,initial) {
     if (next !== undefined) {event.preventDefault();selectAdminPanel(next,true);}
   });
   mountStudyAdmin();
-  let bankPage=0, requestNumber=0, searchTimer;
+  // Subject and chapter names keep the server's 180-character limit while typing.
+  main.querySelectorAll('[data-edit-subject] [name=title],[data-edit-chapter] [name=title]').forEach(name=>{name.maxLength=180;});
+  let requestNumber=0, searchTimer, firstPage=initial;
+  const view=adminBankView;
   const listNode=main.querySelector('#bank-list');
-  main.querySelector('#bank-list').insertAdjacentHTML('beforebegin',`<div class="filters">${field('Nhóm',select('bank-tier',opt('main','Câu chính')+opt('extra','Câu nâng cao')))}${field('Chương',select('bank-chapter',opt('','Tất cả')+chapterOptions('')))}${field('Loại',select('bank-kind',opt('','Tất cả')+opt('quiz','Trắc nghiệm lựa chọn')+opt('truth','Đúng / Sai')+opt('matching','Ghép đáp án')+opt('essay','Tự luận')))}</div>`);
-  on('[name=bank-tier],[name=bank-chapter],[name=bank-kind]','change',()=>{bankPage=0;renderBank();});
+  main.querySelector('#bank-list').insertAdjacentHTML('beforebegin',`<div class="filters">${field('Nhóm',select('bank-tier',opt('all','Tất cả',view.tier)+opt('main','Câu chính',view.tier)+opt('extra','Câu nâng cao',view.tier)))}${field('Chương',select('bank-chapter',opt('','Tất cả')+chapterOptions(view.chapter)))}${field('Loại',select('bank-kind',opt('','Tất cả',view.kind)+opt('quiz','Trắc nghiệm lựa chọn',view.kind)+opt('truth','Đúng / Sai',view.kind)+opt('matching','Ghép đáp án',view.kind)+opt('essay','Tự luận',view.kind)))}</div>`);
+  main.querySelector('[name=findq]').value=view.q;
+  on('[name=bank-tier],[name=bank-chapter],[name=bank-kind]','change',()=>{view.page=0;renderBank();});
   async function renderBank() {
     const request=++requestNumber;
     if (!listNode.isConnected) return;
     bankLoaded=true;
-    const params=new URLSearchParams({tier:main.querySelector('[name=bank-tier]').value,page:bankPage});
-    for (const [name,key] of [['bank-chapter','chapter'],['bank-kind','kind'],['findq','q']]) {
-      const value=main.querySelector('[name='+name+']').value.trim();
-      if(value) params.set(key,value);
-    }
+    for (const [name,key] of [['bank-tier','tier'],['bank-chapter','chapter'],['bank-kind','kind'],['findq','q']]) view[key]=main.querySelector('[name='+name+']').value.trim();
+    const params=new URLSearchParams({tier:view.tier||'main',page:view.page});
+    for (const key of ['chapter','kind','q']) if(view[key]) params.set(key,view[key]);
     listNode.setAttribute('aria-busy','true');
     let data;
     try {
-      if (!id && initial && params.toString()==='tier=main&page=0') data=initial;
+      // The page render() prefetched serves the first default view only once.
+      if (!id && firstPage && params.toString()==='tier=main&page=0') data=firstPage;
       else data=await api('bank/page?'+params);
+      firstPage=null;
     } catch(error) {
       if (listNode.isConnected && request===requestNumber) {
         listNode.innerHTML=empty(error.message)+'<button id="retry-bank">Thử lại</button>';
@@ -196,42 +273,69 @@ async function admin(id,generation,initial) {
     }
     if(!listNode.isConnected || request!==requestNumber) return;
     const pageCount=Math.max(1,Math.ceil(data.total/20));
-    if(bankPage>=pageCount){bankPage=pageCount-1;return renderBank();}
+    if(view.page>=pageCount){view.page=pageCount-1;return renderBank();}
     const labels={truth:'Đúng / Sai',matching:'Ghép đáp án',quiz:'Trắc nghiệm',essay:'Tự luận'};
     listNode.innerHTML=data.items.map(q=>`<article class="card listitem"><div><small>${esc(chapterName(q.chapter))} · ${labels[q.format]} · ${tierLabel(q.tier)}</small><h3>${esc(q.prompt)}</h3></div><div class="actions">${link('admin/'+q.id,'Sửa')}<button class="danger" data-delq="${esc(q.id)}">Xóa</button></div></article>`).join('')||empty('Không có câu hỏi phù hợp.');
     if (pageCount > 1) document.querySelector('#bank-list').insertAdjacentHTML('beforeend',
-      `<div class="pager"><button id="bank-prev" ${bankPage ? '' : 'disabled'}>Trang trước</button><small>${bankPage + 1}/${pageCount} · ${data.total} câu</small><button id="bank-next" ${bankPage === pageCount - 1 ? 'disabled' : ''}>Trang sau</button></div>`);
-    on('#bank-prev','click',()=>{bankPage--;renderBank();});
-    on('#bank-next','click',()=>{bankPage++;renderBank();});
-    on('[data-delq]','click',async(_,el)=>{if(confirm('Xóa câu hỏi này khỏi ngân hàng?')){await api('bank/'+el.dataset.delq,undefined,'DELETE');await refresh();toast('Đã xóa câu hỏi.');}});
+      `<div class="pager"><button id="bank-prev" ${view.page ? '' : 'disabled'}>Trang trước</button><small>${view.page + 1}/${pageCount} · ${data.total} câu</small><button id="bank-next" ${view.page === pageCount - 1 ? 'disabled' : ''}>Trang sau</button></div>`);
+    on('#bank-prev','click',()=>{view.page--;renderBank();});
+    on('#bank-next','click',()=>{view.page++;renderBank();});
+    // Deleting reloads the list and the catalogue in place: filters, search and page stay.
+    on('[data-delq]','click',async(_,el)=>{
+      if(!confirm('Xóa câu hỏi này khỏi ngân hàng? Bài tự luận người học đã viết và ghi chú của người học cho câu này cũng bị xóa.')) return;
+      const result=await api('bank/'+el.dataset.delq,undefined,'DELETE');
+      clearStudyCaches();
+      await Promise.all([loadState(true),renderBank()]);
+      const removed=Number(result?.learnerRecords)||0;
+      toast('Đã xóa câu hỏi'+(removed?' (kèm '+removed+' bài viết của người học).':'.'));
+    });
   }
   const form=main.querySelector('#question');
+  if(!q && adminComposeDraft) restoreComposeDraft(form,adminComposeDraft);
+  // Stored source IDs not on the site yet stay listed while the question keeps its chapter.
+  let pickedSources=new Set(q ? q.sources : adminComposeDraft?.sources || []);
   function questionFields() {
     form.querySelector('#options-fields').hidden=form.elements.kind.value!=='quiz';
     const truthFields=form.querySelector('#truth-fields');
     truthFields.hidden=truthFields.disabled=form.elements.kind.value!=='truth';
-    const sources=form.elements.sources;
-    const picked=new Set([...sources.selectedOptions].map(o=>o.value));
-    if(!sources.options.length&&q) for(const id of q.sources) picked.add(id);
-    sources.innerHTML=state.documents.filter(d=>d.chapter===form.elements.chapter.value).map(d=>opt(d.id,d.title,picked.has(d.id)?d.id:null)).join('');
+    const sources=form.elements.sources, chapter=form.elements.chapter.value;
+    if(sources.options.length) pickedSources=new Set([...sources.selectedOptions].map(o=>o.value));
+    sources.innerHTML=sourceOptions(chapter,pickedSources,q && chapter===q.chapter ? q.sources : []);
+    labelPendingSources(sources);
   }
-  questionFields();selectAdminPanel(q ? 0 : adminPanel);
+  questionFields();
+  if(q) selectAdminPanel(0,false,false);
+  else selectAdminPanel(adminPanel);
   if(q){mountEditHistory(q.id);focusMarkedPart(q);}
   on('#question [name=chapter],#question [name=kind]','change',questionFields);
-  on('[name=findq]','input',()=>{bankPage=0;requestNumber++;clearTimeout(searchTimer);searchTimer=setTimeout(renderBank,160);});
+  // The new-question draft survives re-renders (adding a chapter, uploads, deletes).
+  if(!q) for(const type of ['input','change']) form.addEventListener(type,()=>{adminComposeDraft=readComposeDraft(form);});
+  on('[name=findq]','input',()=>{view.page=0;requestNumber++;clearTimeout(searchTimer);searchTimer=setTimeout(renderBank,160);});
   on('#upload [name=id]','change',(_,el)=>{
     const d=state.documents.find(d=>d.id===el.value);
     if(d){el.form.elements.chapter.value=d.chapter;el.form.elements.title.value=d.title;}
   });
-  submit('#question',async data=>{
-    const binary=data.get('kind')==='truth';
-    const rawOptions=binary ? truthChoices.map((text,index)=>({text,index})) : Array.from({length:Math.max(4,q?.options.length||0)},(_,i)=>({index:i,text:String(data.get('option'+i)||'').trim()})).filter(o=>o.text);
+  submit('#question',inlineErrors(async data=>{
+    const kind=data.get('kind'), binary=kind==='truth';
+    const rawOptions=binary ? truthChoices.map((text,index)=>({text,index})) : Array.from({length:optionSlots},(_,i)=>({index:i,text:String(data.get('option'+i)||'').trim()})).filter(o=>o.text);
     const selected=data.getAll(binary?'truthKey':'correct').map(Number);
-    if(data.get('kind')==='quiz' && selected.some(i=>!rawOptions.some(o=>o.index===i))) throw new Error('Đáp án đúng phải có nội dung.');
-    await api('bank',{id:q?.id,editVersion:q?.editVersion,editReason:data.get('editReason')||'',chapter:data.get('chapter'),kind:binary?'quiz':data.get('kind'),tier:data.get('tier'),prompt:data.get('prompt'),explanation:data.get('explanation'),code:data.get('code'),key_points:String(data.get('key_points')||'').split('\n').map(x=>x.trim()).filter(Boolean),options:rawOptions.map(o=>o.text),correctIndices:rawOptions.map((o,i)=>selected.includes(o.index)?i:-1).filter(i=>i>=0),sources:data.getAll('sources')});
+    if(!String(data.get('prompt')||'').trim()) throw new Error('Nhập nội dung câu hỏi.');
+    if(kind==='quiz') {
+      if(rawOptions.length<2) throw new Error('Câu trắc nghiệm cần ít nhất 2 phương án có nội dung (đang có '+rawOptions.length+'). Phương án để trống được bỏ qua.');
+      const repeated=repeatedText(rawOptions.map(o=>['phương án '+optionLetters[o.index],o.text]));
+      if(repeated) throw new Error('Hai phương án trùng nội dung: '+repeated+'.');
+      const blank=selected.find(i=>!rawOptions.some(o=>o.index===i));
+      if(blank!==undefined) throw new Error('Phương án '+optionLetters[blank]+' được chọn là đáp án đúng nhưng còn trống.');
+      if(!selected.length) throw new Error('Chọn ít nhất một đáp án đúng.');
+    }
+    if(binary && !selected.length) throw new Error('Chọn đáp án Đúng hoặc Sai cho nhận định.');
+    if(kind==='essay' && !String(data.get('explanation')||'').trim()) throw new Error('Câu tự luận cần nội dung trả lời tham khảo trong ô "Giải thích hoặc đáp án mẫu".');
+    await api('bank',{id:q?.id,editVersion:q?.editVersion,editReason:data.get('editReason')||'',chapter:data.get('chapter'),kind:binary?'quiz':kind,tier:data.get('tier'),prompt:data.get('prompt'),explanation:data.get('explanation'),code:data.get('code'),key_points:String(data.get('key_points')||'').split('\n').map(x=>x.trim()).filter(Boolean),options:rawOptions.map(o=>o.text),correctIndices:rawOptions.map((o,i)=>selected.includes(o.index)?i:-1).filter(i=>i>=0),sources:data.getAll('sources')});
+    // A new question clears the draft but keeps its chapter, type and group for the next one.
+    if(!q) adminComposeDraft={chapter:data.get('chapter'),kind,tier:data.get('tier')};
     if(q) location.hash='admin';
     await refresh();toast('Đã lưu câu hỏi.');
-  });
+  }));
   mountImportPreview();
   on('#export-json','click',async()=>downloadFile('ngan-hang-cau-hoi.json',JSON.stringify(await api('bank'),null,2),'application/json'));
   on('#export-csv','click',async()=>{
@@ -240,9 +344,23 @@ async function admin(id,generation,initial) {
     const rows=bank.flatMap(q=>hasParts(q) ? groupRows(q,[]).map(({part,options,key})=>[chapterName(q.chapter),groupLabel(q),q.tier,q.prompt+'\n'+part.text,...Array.from({length:6},(_,i)=>options[i]?.text),options.find(option=>option.id===key)?.text,part.explanation||q.explanation]) : [[chapterName(q.chapter),q.kind,q.tier,q.prompt,...Array.from({length:6},(_,i)=>q.options[i]?.text),q.options.flatMap((o,i)=>answerIds(q.correct).includes(o.id)?['ABCDEF'[i]]:[]).join(', '),q.explanation]]);
     downloadFile('ngan-hang-cau-hoi.csv','\ufeff'+[header,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
   });
-  submit('#new-subject',async data=>{await api('subjects',Object.fromEntries(data));await refresh();toast('Đã thêm môn học.');});
-  submit('#new-chapter',async data=>{await api('chapters',Object.fromEntries(data));await refresh();toast('Đã thêm chương.');});
-  submit('#upload',async data=>{await api('documents',data);await refresh();toast('Đã lưu tài liệu.');});
+  submit('#new-subject',inlineErrors(async data=>{await api('subjects',Object.fromEntries(data));await refresh();toast('Đã thêm môn học.');}));
+  submit('#new-chapter',inlineErrors(async data=>{await api('chapters',Object.fromEntries(data));await refresh();toast('Đã thêm chương.');}));
+  // Size and type are checked before the upload starts (the server checks again).
+  const uploadProblem=file=>{
+    if(!(file instanceof File) || !file.name) return 'Chọn tệp tài liệu.';
+    const ext=(file.name.match(/\.[^.]+$/)?.[0]||'').toLowerCase();
+    if(!fileFormats.split(',').includes(ext)) return 'Tệp "'+file.name+'" không đúng loại. Website nhận PDF, DOCX, TXT, MD, JPG, PNG và WEBP.';
+    if(file.size>15*1024*1024) return 'Tệp "'+file.name+'" nặng '+(file.size/1048576).toFixed(1).replace('.',',')+' MB, vượt giới hạn 15 MB.';
+    if(!file.size) return 'Tệp "'+file.name+'" trống.';
+    return '';
+  };
+  on('#upload [name=file]','change',(_,el)=>formError(el.form,el.files[0]?uploadProblem(el.files[0]):''));
+  submit('#upload',inlineErrors(async data=>{
+    const problem=uploadProblem(data.get('file'));
+    if(problem) throw new Error(problem);
+    await api('documents',data);await refresh();toast('Đã lưu tài liệu.');
+  }));
   on('[data-deldoc]','click',async(_,el)=>{if(confirm('Xóa tệp tài liệu này?')){await api('documents/'+el.dataset.deldoc,undefined,'DELETE');await refresh();toast('Đã xóa tài liệu.');}});
 }
 

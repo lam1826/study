@@ -10,7 +10,7 @@ let isolates = 0;
 const users = {owner:['owner','owner@example.test'], learner:['learner','student@example.test'], other:['other','other@example.test']};
 const decode = value => typeof value === 'string' ? value : new TextDecoder().decode(value);
 
-async function makeEnv() {
+export async function makeEnv() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec('PRAGMA foreign_keys=ON');
   for (const migration of JSON.parse(readFileSync('drizzle/meta/_journal.json','utf8')).entries) sqlite.exec(readFileSync('drizzle/'+migration.tag+'.sql','utf8'));

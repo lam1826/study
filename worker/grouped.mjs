@@ -9,7 +9,28 @@ const visibleQuestions = rows => rows.filter(q=>!retiredParts.has(q.id));
 function showChoices(row, randomize=false) {
   const stored=JSON.parse(row.options);
   if (Array.isArray(stored)) return {...row,options:randomize ? attemptOptions(stored) : stored};
-  return {...row,format:stored.format,parts:stored.parts,options:stored.options};
+  return {...row,format:stored.format,parts:randomize ? attemptParts(stored) : stored.parts,options:stored.options};
+}
+// An attempt shows the statements (true/false) or rows (matching) of a group
+// in a new order, and a matching exercise's answers in a new order too. Keys
+// stay valid: answers and keys are option IDs, each belonging to one part, so
+// grading never depends on positions, and `correct` keeps the source order
+// (per-part progress is recorded in that order). Each part carries its source
+// position as `index`, which content reports ("Báo lỗi nội dung") send back.
+// Đúng / Sai keep their order; when every row of a matching exercise offers
+// the same answers, all rows get the same new order so the list reads alike.
+// Rows named after numbered blanks of the prompt ("(1)", "Ô (2) …") keep
+// their order, so they still follow the sentence; only their answers move.
+function attemptParts(stored) {
+  const parts=stored.parts.map((part,index)=>({...part,index}));
+  const blanks=parts.every(part=>/^\s*(?:ô\s*)?\(\d+\)/i.test(part.text));
+  const rows=blanks ? parts : shuffle(parts);
+  if (stored.format!=='matching') return rows;
+  const texts=new Map(stored.options.map(option=>[option.id,option.text]));
+  const labels=part=>part.optionIds.map(id=>texts.get(id)).join('\n');
+  const sameList=parts.every(part=>labels(part)===labels(parts[0]));
+  const order=shuffle(parts[0].optionIds.map((_,i)=>i));
+  return rows.map(part=>({...part,optionIds:sameList ? order.map(i=>part.optionIds[i]) : shuffle(part.optionIds)}));
 }
 
 // A finished attempt needs only its question IDs and outcomes to reconstruct

@@ -296,7 +296,7 @@ function chapterToc(questions,link){
  const groups=['main','extra'].map(t=>[t,questions.filter(q=>q.tier===t)]).filter(([,group])=>group.length);
  const mark=q=>{const status=essayStatusOf(q.id);return status==='mastered'?'<span class="toc-mark" title="Đã thuộc">✓<span class="sr-only"> đã thuộc</span></span>':status==='review'?'<span class="toc-mark is-review" title="Cần ôn lại">↻<span class="sr-only"> cần ôn lại</span></span>':'';};
  let position=0;
- return `<aside class="chapter-toc" aria-label="Câu trong chương"><h2>Câu trong chương <small>${questions.length} câu</small></h2>${groups.map(([t,group])=>`${groups.length>1?`<h3>${tierLabel(t)}</h3>`:''}<ol>${group.map(q=>`<li>${link(q,position++,`<span class="toc-num">${questions.indexOf(q)+1}</span><span class="toc-text">${esc(q.prompt)}</span>${mark(q)}`)}</li>`).join('')}</ol>`).join('')}</aside>`;
+ return `<aside class="chapter-toc" aria-label="Câu trong chương"><h2>Câu trong chương <small>${questions.length} câu</small></h2>${groups.map(([t,group])=>`${groups.length>1?`<h3>${tierLabel(t)}</h3>`:''}<ol>${group.map(q=>`<li>${link(q,position++,`<span class="toc-num">${questions.indexOf(q)+1}</span><span class="toc-text">${esc(questionTitle(q.prompt))}</span>${mark(q)}`)}</li>`).join('')}</ol>`).join('')}</aside>`;
 }
 // Keeps the marked entry visible inside the scrolling list (not the page).
 function tocReveal(toc,entry){
@@ -419,7 +419,7 @@ async function quizAnswers(rawId,generation){
    return guessing?`<li class="guess-item"><button type="button" class="option ${state}" data-guess-option="${esc(o.id)}" data-question="${esc(q.id)}" aria-pressed="${picked}">${inner}</button></li>`:`<li class="option ${state}">${inner}</li>`;
   }).join('');
   return `<article class="answer-item quiz-answer-card ${shown?'is-revealed':''}" id="qa-${esc(q.id)}" data-row="${i}"><div class="qa-main"><div class="question-top"><span class="badge">Câu ${i+1}/${total}</span>${grouped?`<span class="badge">${groupLabel(q)} · ${q.parts.length} ý</span>`:binary?'<span class="badge">Đúng / Sai</span>':''}${!grouped&&keys>1?`<span class="badge multi-badge">${keys} đáp án đúng</span>`:''}${q.tier==='extra'?'<span class="badge tier-badge">Nâng cao</span>':''}</div>
-  <h${level} class="question-title">${esc(q.prompt)}</h${level}>${grouped?'':editorialMarkButton(q)}${guessing&&!grouped&&keys>1?`<p class="multi-hint">Chọn ${keys} phương án; chọn đủ thì tự kiểm tra.</p>`:''}
+  <h${level} class="question-title">${esc(questionTitle(q.prompt))}</h${level}>${grouped?'':editorialMarkButton(q)}${guessing&&!grouped&&keys>1?`<p class="multi-hint">Chọn ${keys} phương án; chọn đủ thì tự kiểm tra.</p>`:''}
   ${grouped?groupedOptions(q,chosen,shown,!guessing,'study',!!guess):`<ol class="options study-options${binary?' truth-options':''}" aria-label="Các phương án">${options}</ol>`}
   ${shown?'':`<div class="reveal-box">${grouped?`<button type="button" class="primary" data-check-group="${esc(q.id)}" ${isAnswered(q,chosen)?'':'disabled'}>Kiểm tra cả câu</button>`:guessing?'<p>Chạm một phương án để tự kiểm tra, hoặc</p>':''}<button type="button" class="${grouped?'':'primary'}" data-reveal="${esc(q.id)}">Xem đáp án câu này</button></div>${q.sources.length?`<div class="actions source-links">${sourceLinks(q.sources)}</div>`:''}`}</div>
   ${shown?`<div class="qa-aside">${guess?verdict(q,guess.picked,true):''}${whyBlock(q,level+1)}</div>`:''}</article>`;

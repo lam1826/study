@@ -554,7 +554,7 @@ function groupedOptions(question, value, revealed, locked, context, reviewPick) 
     const result = !reviewPick ? '' : !picked ? 'Chưa trả lời. ' : picked === key ? '✓ Chính xác. ' : '✕ Chưa đúng. ';
     return `<fieldset class="quiz-part" data-part-number="${i}" tabindex="-1"><legend><span class="part-number">${String.fromCharCode(97+i)}.</span> ${esc(part.text)}</legend>
       <div class="part-choices ${truth?'binary':''}">${buttons}</div>
-      ${revealed && keyText ? `<p class="part-result"><strong>${result}Đáp án: ${esc(keyText)}.</strong>${part.explanation?`<span>${esc(part.explanation)}</span>`:''}</p>`:''}${editorialMarkButton(question,i)}</fieldset>`;
+      ${revealed && keyText ? `<p class="part-result"><strong>${result}Đáp án: ${esc(keyText)}.</strong>${part.explanation?`<span>${esc(part.explanation)}</span>`:''}</p>`:''}${editorialMarkButton(question,part.index ?? i)}</fieldset>`;
   }).join('') + '</div>';
 }
 function focusQuizPart(card,index) {
@@ -833,7 +833,7 @@ function renderQuestion(choiceOnly=false) {
       ${question.tier === 'extra' ? '<span class="badge tier-badge">Nâng cao</span>' : ''}
       ${completed ? `<small>${tierLabel(question.tier)}</small>` : `<button type="button" class="icon flag-button" id="flag" aria-pressed="${flagged}" ${submitting ? 'disabled' : ''}>${flagged ? '⚑ Đã đánh dấu' : '⚐ Đánh dấu'}</button>`}
     </div>
-    <h2 class="question-title" id="question-title" tabindex="-1">${esc(question.prompt)}</h2>
+    <h2 class="question-title" id="question-title" tabindex="-1">${esc(questionTitle(question.prompt))}</h2>
     ${!grouped ? editorialMarkButton(question) : ''}
     ${!grouped && question.selectionCount > 1 && !revealed ? `<p class="multi-hint">Câu này có ${question.selectionCount} đáp án đúng. Chỉ tính đúng khi chọn đủ và không chọn thừa.</p>` : ''}
     ${grouped ? groupedOptions(question,selected,revealed,completed||submitting||feedback||checking,'attempt',revealed) : `<div class="options${binary ? ' truth-options' : ''}" role="group" aria-labelledby="question-title">${optionList(question, attempt.answers[question.id], revealed, completed || submitting || feedback)}</div>`}
@@ -1095,7 +1095,7 @@ function stats() {
   // answer and the chapter's "Ôn câu sai" practice.
   const summary=m.h.length?`${m.h.length} bài đã nộp · ${m.answered} câu đã trả lời · đúng ${m.accuracy}% (${m.correct}/${m.answered} câu) · điểm trung bình ${scoreText(m.average)}/10`:'Chưa nộp bài nào.';
   const mistakeRow=([id,n])=>{const q=questionLookup.get(id);
-    return q?`<div class="list-row"><a class="row-link is-clamped" href="#quizanswers/${esc(q.chapter)}?q=${esc(q.id)}"><strong>${esc(q.prompt)}</strong><small>Sai ${n} lần · ${esc(chapterName(q.chapter))}</small></a><a class="row-side" href="#quiz/${esc(q.chapter)}?mode=review">Ôn câu sai</a></div>`
+    return q?`<div class="list-row"><a class="row-link is-clamped" href="#quizanswers/${esc(q.chapter)}?q=${esc(q.id)}"><strong>${esc(questionTitle(q.prompt))}</strong><small>Sai ${n} lần · ${esc(chapterName(q.chapter))}</small></a><a class="row-side" href="#quiz/${esc(q.chapter)}?mode=review">Ôn câu sai</a></div>`
       :`<div class="list-row"><span class="row-link"><strong>Câu hỏi đã xóa</strong><small>Sai ${n} lần</small></span></div>`;};
   const progress=state.subjects.map(s=>{const chapters=state.chapters.filter(c=>c.subject===s.id), n=coverage(chapters);
     return `<details class="progress-group"><summary><span>${esc(s.title)}</span><span class="progress-value">${bar(n)}<small>${n}%</small></span></summary><ul class="progress-list">${chapters.map(c=>{const v=coverage([c]);return `<li><a href="#chapter/${esc(c.id)}">${esc(c.title)}</a><span class="progress-value">${bar(v)}<small>${v}%</small></span></li>`;}).join('')}</ul></details>`;}).join('');

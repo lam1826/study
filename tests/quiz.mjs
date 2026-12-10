@@ -522,3 +522,5 @@ await checkStudyEdits(call,await call('api/bank'));
 // Round 5 server fixes run on their own databases (foreign keys on, as in D1).
 const {checkRound5}=await import('./worker-round5.mjs');
 await checkRound5();
+const {checkGroupedOrder}=await import('./grouped-order.mjs');
+await checkGroupedOrder();

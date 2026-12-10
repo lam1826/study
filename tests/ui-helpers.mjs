@@ -198,3 +198,15 @@ assert.match(study.richAnswer('**Ý chính**', 2), /^<h3 class="answer-subhead">
 assert.match(study.richAnswer('### Mục\n#### Ý nhỏ', 4), /^<h4>Mục<\/h4><h5>Ý nhỏ<\/h5>$/);
 assert.equal(vm.runInContext('studyStatuses.review', study), 'Cần ôn lại');
 console.log('PASS: answer sub-headings follow their block level.');
+
+// Source numbering is left out of quiz titles (attempts number questions themselves).
+{
+  const {questionTitle} = helpers;
+  assert.equal(questionTitle('Câu 6. Hãy kéo các mô tả vào đúng cột'), 'Hãy kéo các mô tả vào đúng cột');
+  assert.equal(questionTitle('  câu 12: Các phát biểu sau đúng hay sai?'), 'Các phát biểu sau đúng hay sai?');
+  assert.equal(questionTitle('Câu 3) Chọn đáp án đúng'), 'Chọn đáp án đúng');
+  assert.equal(questionTitle('Câu hỏi nào sau đây đúng?'), 'Câu hỏi nào sau đây đúng?', 'a prompt that merely starts with "Câu" is kept');
+  assert.equal(questionTitle('Câu 5 tuổi là'), 'Câu 5 tuổi là', 'a number without a separator is not a label');
+  assert.equal(questionTitle(undefined), '');
+  console.log('PASS: source numbering ("Câu 6.", "câu 12:", "Câu 3)") is left out of quiz titles; other prompts are unchanged.');
+}

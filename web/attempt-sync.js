@@ -113,7 +113,7 @@ function attemptConflictPanel(session) {
     const ids=answerIds(value), label=id=>q.options.find(option=>option.id===id)?.text||'Chưa chọn';
     return q.parts ? q.parts.map((part,i)=>String.fromCharCode(97+i)+'. '+label(part.optionIds.find(id=>ids.includes(id)))).join(' · ') : ids.map(label).join(', ') || 'Chưa chọn';
   };
-  return '<div class="notice sync-conflict" role="group" aria-label="Chọn đáp án muốn giữ"><strong>'+esc(q.prompt)+'</strong><p>Trên thiết bị này: '+esc(labels(conflict.local))+'</p><p>Trên máy chủ: '+esc(labels(conflict.remote))+'</p><div class="actions"><button type="button" data-sync-choice="device">Giữ lựa chọn trên thiết bị này</button><button type="button" data-sync-choice="server">Dùng lựa chọn trên máy chủ</button></div></div>';
+  return '<div class="notice sync-conflict" role="group" aria-label="Chọn đáp án muốn giữ"><strong>'+esc(questionTitle(q.prompt))+'</strong><p>Trên thiết bị này: '+esc(labels(conflict.local))+'</p><p>Trên máy chủ: '+esc(labels(conflict.remote))+'</p><div class="actions"><button type="button" data-sync-choice="device">Giữ lựa chọn trên thiết bị này</button><button type="button" data-sync-choice="server">Dùng lựa chọn trên máy chủ</button></div></div>';
 }
 
 async function resolveAttemptConflict(session,choice) {

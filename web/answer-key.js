@@ -35,6 +35,12 @@ function groupRows(question, value) {
     key:part.optionIds.find(id => keys.includes(id))
   }));
 }
+// Some source files number their questions ("Câu 6. Hãy kéo…"). Attempts and
+// answer pages show questions in their own order and number them, so the
+// source number is left out of the title (the stored text is unchanged).
+function questionTitle(prompt) {
+  return String(prompt ?? '').replace(/^\s*Câu\s+\d+\s*[.:)]\s*/i, '');
+}
 function isTrueFalse(question) {
   const options = question?.options;
   return options?.length === 2 && truthChoices.every(label => options.some(option => option.text === label));

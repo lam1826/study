@@ -77,7 +77,8 @@ const publicAttempt = result => {
       if (reveal && (!q.parts || result.finished || config.checked?.[q.id])) {
         return {...q,correct:decodedCorrect(correct),explanation:explanation?.startsWith('Đáp án theo phần được đánh dấu') && courseExplanations[q.id] ? courseExplanations[q.id] : explanation,selectionCount};
       }
-      if (q.parts) q.parts=q.parts.map(({text,optionIds})=>({text,optionIds}));
+      // Part explanations stay hidden; `index` (source position) only names the part in content reports.
+      if (q.parts) q.parts=q.parts.map(({text,optionIds,index})=>({text,optionIds,...(index===undefined?{}:{index})}));
       return {...q,selectionCount};
     })
   };

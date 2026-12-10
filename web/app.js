@@ -6,7 +6,15 @@ function loadAdminCode() {
     const script=document.createElement('script');
     script.src=adminScript;
     script.onload=resolve;
-    script.onerror=()=>{script.remove();adminCode=null;reject(new Error('Chưa tải được mục quản trị. Hãy thử lại.'));};
+    script.onerror=async()=>{
+      script.remove();adminCode=null;
+      // After a deploy, a page opened earlier still names the old hashed admin
+      // file, which no longer exists: only a reload links the new one.
+      let gone=false;
+      if(navigator.onLine) try {gone=(await fetch(adminScript,{method:'HEAD',cache:'no-store'})).status===404;} catch {}
+      reject(gone ? Object.assign(new Error('Website vừa cập nhật. Tải lại trang để mở Quản trị.'),{reload:true})
+        : new Error(navigator.onLine?'Chưa tải được mục quản trị. Hãy thử lại.':'Bạn đang ngoại tuyến. Kết nối lại để tải trang này.'));
+    };
     document.head.append(script);
   });
   return adminCode;
@@ -30,6 +38,9 @@ const bar = n => `<div class="bar" role="progressbar" aria-label="Tiến độ" 
 let state, toastTimer, tick, viewGeneration=0, attemptIndex=0, wrongOnly=false, lastAttempt='';
 let filter={subject:'',chapter:'',tier:'all',search:''};
 const quizSettings = {mode:'practice', count:20, minutes:20};
+// The mode last picked on the setup page. A link's ?mode= (home "Ôn câu sai")
+// applies to that visit only; `quizArrived` marks the first draw of a visit.
+let chosenQuizMode = 'practice', quizArrived = false;
 const filterMemory = {};
 let activeAttempt = null;
 let stateRequest = null;
@@ -109,6 +120,9 @@ async function api(path, data, method = data === undefined ? 'GET' : 'POST') {
       signal:AbortSignal.timeout(path.startsWith('backups') ? 300000 : form ? 120000 : 30000)
     });
   } catch (error) {
+    // Reading a page and saving work fail differently: only a save may have
+    // reached the server before the connection dropped.
+    if (method === 'GET') throw new Error(navigator.onLine ? 'Kết nối bị gián đoạn. Hãy thử lại.' : 'Bạn đang ngoại tuyến. Kết nối lại để tải trang này.');
     throw new Error(navigator.onLine
       ? 'Kết nối bị gián đoạn. Hãy thử lại để xác nhận dữ liệu đã lưu.'
       : 'Bạn đang mất kết nối mạng. Kết nối lại để tiếp tục lưu bài.');
@@ -162,8 +176,31 @@ function bindFilters() {
   on('.content-filters select','change',(_,el)=>{
     filter[el.name]=el.value;
     if(el.name==='subject') filter.chapter='';
+    focusAfterRender='.content-filters [name="'+el.name+'"]';
+    // The quiz page keeps its chapter (and the chosen group and mode) in the
+    // address, so a reload or the back button opens the chapter shown.
+    const chapter=page()==='quiz'&&controls('quiz').chapter;
+    if(chapter) {
+      const params=new URLSearchParams();
+      if(filter.tier!=='all') params.set('tier',filter.tier);
+      if(quizSettings.mode!==chosenQuizMode) params.set('mode',quizSettings.mode);
+      const query=params.toString(), next='#quiz/'+chapter+(query?'?'+query:'');
+      if(next!==location.hash) {location.replace(next);return;}
+    }
     render();
   });
+}
+// A view can name the control to focus once it is drawn; `main` is inert
+// while a page loads, so focusing earlier would fail.
+let focusAfterRender='';
+function focusInMain(selector) {
+  const target=main.querySelector(selector);
+  if(!target) return false;
+  // A control inside a closed "Đổi chương" box: focus the box's summary.
+  const closed=target.closest('details:not([open])');
+  const element=closed && !target.matches('summary') ? closed.querySelector('summary') : target;
+  element.focus({preventScroll:true});
+  return document.activeElement===element;
 }
 function chapterName(id) {return chapterLookup.get(id)?.title || 'Chương';}
 function subjectName(id) {return state.subjects.find(sub=>sub.id===id)?.title||'Môn học';}
@@ -171,9 +208,11 @@ function matches(q) {
   const chapter=chapterLookup.get(q.chapter);
   return (!filter.subject||chapter?.subject===filter.subject)&&(!filter.chapter||filter.chapter===q.chapter);
 }
-function history() {return state.history.filter(a=>a.result);}
+// Not named history(): a top-level function would replace window.history in
+// the shared page script.
+function gradedAttempts() {return state.history.filter(a=>a.result);}
 function metrics() {
-  const h=history();
+  const h=gradedAttempts();
   const scores=h.map(a=>a.result);
   const answered=scores.reduce((n,s)=>n+s.correct+s.wrong,0);
   const correct=scores.reduce((n,s)=>n+s.correct,0);
@@ -205,9 +244,6 @@ function subjectCards(subjects = state.subjects) {
       <span class="row-end">Mở<span aria-hidden="true"> →</span></span></a>`;
   }).join('')}</div>`;
 }
-function searchKey(value) {
-  return String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ','d').trim();
-}
 const catalogTerms = new Map();
 function catalog() {
   return `<div class="course-catalog"><label class="catalog-search">Tìm môn hoặc chương
@@ -236,19 +272,22 @@ function bindCatalog() {
 }
 // One row per attempt: mode and score first, then chapter, answers and time.
 function historyList(entries) {
+  const now=Date.now();
   return entries.length?`<div class="panel">${entries.map(a=>{
-    const mode=esc(attemptModes[a.mode]||'Bài làm');
-    const head=a.result?`${mode} · ${scoreText(a.result.score)}/10`:`${mode} · đang làm`;
-    const detail=a.result?`${a.result.correct}/${a.result.total} câu đúng`:a.total?`${a.answered||0}/${a.total} câu đã trả lời`:'';
-    return taskRow('attempt/'+a.id,head,[esc(chapterName(a.chapter)),detail,shortDate(a.created)].filter(Boolean).join(' · '),a.result?'Xem kết quả':'Làm tiếp');
+    const mode=esc(attemptModes[a.mode]||'Bài làm'), expired=attemptExpired(a,now);
+    const head=a.result?`${mode} · ${scoreText(a.result.score)}/10`:`${mode} · ${expired?'hết giờ':'đang làm'}`;
+    const detail=a.result?`${a.result.correct}/${a.result.total} câu đúng`:expired?'Hết giờ — xem kết quả':a.total?`${a.answered||0}/${a.total} câu đã trả lời`:'';
+    return taskRow('attempt/'+a.id,head,[esc(chapterName(a.chapter)),detail,shortDate(a.created)].filter(Boolean).join(' · '),a.result||expired?'Xem kết quả':'Làm tiếp');
   }).join('')}</div>`:empty('Các bài làm sẽ xuất hiện ở đây.');
 }
 // Home leads with what to review now: unfinished attempts, unresolved quiz
 // mistakes and essays marked for review, each one tap from the work itself.
 function home() {
   const now = Date.now(), summary = metrics();
-  // All unfinished attempts are counted; the two most recent get a row.
-  const unfinished = state.history.filter(entry => !entry.finished), open = unfinished.slice(0, 2);
+  // All unfinished attempts are counted; the two most recent get a row. An
+  // exam past its deadline is not "đang làm dở": it gets its own result rows.
+  const unfinished = state.history.filter(entry => !entry.finished && !attemptExpired(entry, now)), open = unfinished.slice(0, 2);
+  const expiredExams = state.history.filter(entry => attemptExpired(entry, now));
   const mistakes = new Map(), essaysDue = new Map();
   for (const id of state.progress.unresolved) { const question = questionLookup.get(id); if (question) mistakes.set(question.chapter, (mistakes.get(question.chapter) || 0) + 1); }
   for (const row of state.essays) if (row.status === 'review' && !row.learned) { const question = questionLookup.get(row.question); if (question) essaysDue.set(question.chapter, (essaysDue.get(question.chapter) || 0) + 1); }
@@ -260,12 +299,14 @@ function home() {
     const session = attemptSessions.get(entry.id);
     const total = session ? session.attempt.items.length : entry.total;
     const answered = session ? session.attempt.items.filter(q=>isAnswered(q,session.attempt.answers[q.id])).length : entry.answered || 0;
-    const expired = entry.deadline && entry.deadline <= now;
-    const left = entry.deadline && !expired ? ' · còn ' + Math.ceil((entry.deadline - now) / 60000) + ' phút' : '';
+    const left = entry.deadline ? ' · còn ' + Math.ceil((entry.deadline - now) / 60000) + ' phút' : '';
     const position = entry.currentNumber ? ' · Câu ' + Number(entry.currentNumber) : '';
     return taskRow('attempt/' + entry.id, esc(attemptModes[entry.mode] || 'Bài làm') + ' · ' + esc(chapterName(entry.chapter)) + position,
-      (total ? answered + '/' + total + ' câu đã trả lời' : 'Đang làm') + left + ' · bắt đầu ' + shortDate(entry.created), expired ? 'Xem kết quả' : 'Làm tiếp', 'is-resume');
+      (total ? answered + '/' + total + ' câu đã trả lời' : 'Đang làm') + left + ' · bắt đầu ' + shortDate(entry.created), 'Làm tiếp', 'is-resume');
   }).join('') + (unfinished.length > open.length ? taskRow('stats', 'Còn ' + (unfinished.length - open.length) + ' bài đang làm dở khác', 'Xem tất cả trong lịch sử học tập', 'Xem') : '');
+  const expiredRows = expiredExams.slice(0, 2).map(entry => taskRow('attempt/' + entry.id, esc(attemptModes[entry.mode] || 'Bài làm') + ' · ' + esc(chapterName(entry.chapter)),
+    'Hết giờ — xem kết quả · bắt đầu ' + shortDate(entry.created), 'Xem kết quả')).join('')
+    + (expiredExams.length > 2 ? taskRow('stats', 'Còn ' + (expiredExams.length - 2) + ' bài thi hết giờ khác', 'Xem tất cả trong lịch sử học tập', 'Xem') : '');
   const byCount = map => [...map].sort((a, b) => b[1] - a[1]);
   const mistakeRows = byCount(mistakes).map(([chapter, n]) => taskRow('quiz/' + chapter + '?mode=review', esc(chapterName(chapter)), n + ' câu còn sai · ' + esc(subjectName(chapterLookup.get(chapter)?.subject)), 'Ôn câu sai')).join('');
   const essayRows = byCount(essaysDue).map(([chapter, n]) => taskRow('essay/' + chapter + '?status=review', esc(chapterName(chapter)), n + ' câu đánh dấu cần ôn · ' + esc(subjectName(chapterLookup.get(chapter)?.subject)), 'Ôn lại')).join('');
@@ -276,11 +317,12 @@ function home() {
       return taskRow('essayitem/' + question.id + '?mode='+(row.answered_at?'write':'question'), esc((question.code ? question.code + ' · ' : '') + question.prompt), esc(chapterName(question.chapter)) + ' · ' + studyStatuses[status], row.answered_at?'Viết tiếp':'Mở', 'is-clamped'); }).join('');
   const due = [unfinished.length && unfinished.length + ' bài đang làm dở', pendingDrafts.length && pendingDrafts.length + ' bản nháp trên thiết bị', mistakeTotal && mistakeTotal + ' câu trắc nghiệm còn sai', essayTotal && essayTotal + ' câu tự luận cần ôn'].filter(Boolean);
   const name = state.user.name && state.user.name !== 'bạn' ? state.user.name : 'bạn';
-  main.innerHTML = `<div class="home ${!due.length&&!recentRows?'home-first':''}">
+  main.innerHTML = `<div class="home ${!due.length&&!recentRows&&!expiredRows?'home-first':''}" data-drafts="${esc(pendingDrafts.map(q=>q.id).join(','))}">
     <div class="heading home-head"><h1>Chào ${esc(name)}</h1><p class="muted">${due.length ? 'Hôm nay cần ôn: ' + due.join(' · ') + '.' : 'Chọn một môn hoặc tìm chương bạn muốn ôn.'}</p></div>
     <div class="actions home-learn-actions">${link('learn','Học bài mới','primary')}${link('learn/review','Củng cố kiến thức')}</div>
     <div class="home-grid"><div class="home-main">
       ${resume ? section('Làm tiếp', resume) : ''}
+      ${expiredRows ? section('Bài thi đã hết giờ', expiredRows) : ''}
       ${draftRows ? section('Bản nháp trên thiết bị',draftRows) : ''}
       ${mistakeRows ? section('Câu trắc nghiệm còn sai', mistakeRows) : ''}
       ${essayRows ? section('Tự luận cần ôn', essayRows) : ''}
@@ -290,6 +332,16 @@ function home() {
       <p class="home-stats">${summary.h.length ? summary.h.length + ' bài đã nộp · đúng ' + summary.accuracy + '% · điểm trung bình ' + scoreText(summary.average) + '/10' : 'Chưa nộp bài nào.'} <a href="#stats">Xem thống kê</a></p></aside>
     </div></div>`;
   bindCatalog();
+}
+// A draft synced in the background leaves "Bản nháp trên thiết bị": redraw the
+// open home page, keeping focus on the search box or the same link.
+function refreshHomeDrafts() {
+  const view=main.querySelector('.home');
+  if(!state||page()!=='home'||!view||view.dataset.drafts===pendingEssayIds().join(',')) return;
+  const active=document.activeElement, href=main.contains(active)&&active.getAttribute('href'), typing=active?.id==='catalog-query';
+  home();
+  if(typing) {const input=main.querySelector('#catalog-query');input.focus({preventScroll:true});input.setSelectionRange(input.value.length,input.value.length);}
+  else if(href) [...main.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===href)?.focus({preventScroll:true});
 }
 function subject(id) {
   const sub=state.subjects.find(s=>s.id===id);
@@ -327,19 +379,35 @@ function chapterActions(id,n=chapterCounts(id),primary=true) {
 function quiz() {
   const selection = controls('quiz');
   const chapter = chapterLookup.get(selection.chapter);
-  const eligible = state.questions.filter(question => question.chapter === selection.chapter && question.kind === 'quiz'
-    && (filter.tier === 'all' || question.tier === filter.tier) && (quizSettings.mode!=='review'||state.progress.unresolved.includes(question.id)));
+  const pool = (questionsByChapter.get(selection.chapter) || []).filter(question => question.kind === 'quiz');
+  // "Ôn câu sai" offers (and counts, also per group) only the chapter's
+  // questions that are still wrong.
+  const unresolved = new Set(state.progress.unresolved);
+  const inMode = () => quizSettings.mode === 'review' ? pool.filter(question => unresolved.has(question.id)) : pool;
+  const inChapter = tier => inMode().filter(question => tier === 'all' || question.tier === tier).length;
+  // A visit that arrives in "Ôn câu sai" with no mistakes left opens Luyện tập.
+  let fallback = false;
+  if (quizArrived) {
+    quizArrived = false;
+    if (quizSettings.mode === 'review' && pool.length && !inChapter('all')) { quizSettings.mode = 'practice'; fallback = true; }
+  }
+  // A group with nothing to offer here (chosen in another chapter, or no
+  // mistakes left in it) falls back to both groups.
+  if (filter.tier !== 'all' && !inChapter(filter.tier)) filter.tier = 'all';
+  const eligible = inMode().filter(question => filter.tier === 'all' || question.tier === filter.tier);
   const count = eligible.length;
   const truthCount = eligible.filter(question => question.isTrueFalse).length;
   const selectedCount = Math.min(quizSettings.count, count);
   const isExam = quizSettings.mode === 'exam';
-  const chapterQuiz = state.questions.filter(question => question.chapter === selection.chapter && question.kind === 'quiz').length;
+  const chapterQuiz = pool.length;
+  const reviewEmpty = quizSettings.mode === 'review' && !count && chapterQuiz > 0;
   const modes = [['practice','Luyện tập','Câu một đáp án hiện lời giải khi chọn. Với câu nhiều đáp án hoặc nhiều ý, chọn đủ rồi bấm Kiểm tra đáp án.'],['review','Ôn câu sai','Luyện lại những câu chưa đúng trong chương.'],['exam','Thi thử','Có giới hạn thời gian. Xem đáp án sau khi kết thúc bài.']];
   // Two kinds of questions: main (from the chapter's quiz file) and advanced
-  // (written from the textbook). The choice shows once a chapter has both.
-  const inChapter = tier => state.questions.filter(question => question.chapter === selection.chapter && question.kind === 'quiz' && (tier === 'all' || question.tier === tier)).length;
+  // (written from the textbook). The choice shows once a chapter has both; a
+  // group with nothing to offer in the chosen mode cannot be picked.
   const tiers = [['main','Câu hỏi chính','Câu trong file đề của chương.'],['extra','Câu hỏi nâng cao','Câu bổ sung theo giáo trình.'],['all','Cả hai nhóm','Câu chính trước, câu nâng cao sau.']];
-  const tierChoice = inChapter('extra') ? `<fieldset class="mode-choices tier-choices"><legend>Nhóm câu hỏi</legend>${tiers.map(([value,label,hint]) => `<label class="mode-choice"><input type="radio" name="tier" value="${value}" ${filter.tier === value ? 'checked' : ''}><span><strong>${label} · ${inChapter(value)}</strong><small>${hint}</small></span></label>`).join('')}</fieldset>` : '';
+  const tierChoice = pool.some(question => question.tier === 'extra') && !reviewEmpty ? `<fieldset class="mode-choices tier-choices"><legend>Nhóm câu hỏi</legend>${tiers.map(([value,label,hint]) => { const n = inChapter(value);
+    return `<label class="mode-choice"><input type="radio" name="tier" value="${value}" ${filter.tier === value ? 'checked' : ''} ${n || value === 'all' ? '' : 'disabled'}><span><strong>${label} · ${n}</strong><small>${hint}</small></span></label>`; }).join('')}</fieldset>` : '';
   document.body.classList.add('has-start-bar');
   // The chapter shows as one line; the subject/chapter pickers open on demand.
   main.innerHTML = `<nav class="study-crumbs" aria-label="Điều hướng">${chapter ? link('chapter/'+chapter.id,'← '+chapterShort(chapter),'link') : link('subjects','← Môn học','link')}</nav>
@@ -354,6 +422,8 @@ function quiz() {
           ${modes.map(([value,label,hint]) => `<label class="mode-choice"><input type="radio" name="mode" value="${value}" ${quizSettings.mode === value ? 'checked' : ''}><span><strong>${label}</strong><small>${hint}</small></span></label>`).join('')}
           <p class="mode-hint">${modes.find(([value]) => value === quizSettings.mode)?.[2] || ''}</p>
         </fieldset>
+        ${fallback ? '<p class="form-note" role="status">Chương này không còn câu sai cần ôn, nên bài mở ở chế độ Luyện tập.</p>' : ''}
+        ${reviewEmpty ? '<div class="card empty" role="status"><p>Bạn không còn câu sai cần ôn trong chương này.</p><div class="actions"><button type="button" class="primary" data-quiz-mode="practice">Luyện tập chương này</button></div></div>' : ''}
         ${tierChoice}
         <div class="filters">
           ${field('Số câu hỏi', input('count', selectedCount || '', 'number', `min="1" max="${Math.min(100, count) || 1}" inputmode="numeric" required ${count ? '' : 'disabled'}`))}
@@ -361,22 +431,28 @@ function quiz() {
             ${input('minutes', quizSettings.minutes, 'number', `min="1" max="180" inputmode="numeric" required ${isExam ? '' : 'disabled'}`)}
           </label>
         </div>
-        <p class="form-note">${count
+        ${reviewEmpty ? '' : `<p class="form-note">${count
           ? truthCount ? `${count} câu có thể chọn, gồm ${truthCount} câu đúng/sai. Các ý trong cùng một câu được làm và chấm cùng nhau.` : count + ' câu phù hợp. Thứ tự câu hỏi và phương án thay đổi theo lượt.'
-          : quizSettings.mode==='review'?'Bạn không còn câu sai cần ôn trong chương này.':'Chương này đang chờ bổ sung câu hỏi.'}</p>
+          : 'Chương này đang chờ bổ sung câu hỏi.'}</p>`}
         <div class="start-bar"><button class="primary" ${count ? '' : 'disabled'}>Bắt đầu làm bài →</button>
           ${chapterQuiz ? link('quizanswers/'+selection.chapter+'?tier='+filter.tier,'Xem đáp án') : ''}</div>
       </form>
       <p class="setup-links">${state.user.isAdmin ? link('admin', 'Quản trị câu hỏi', 'link') : ''}${state.documents.some(d=>d.chapter===selection.chapter) ? link('docs/' + selection.chapter, 'Tài liệu của chương', 'link') : ''}</p>
     </section>`;
   bindFilters();
+  // The setup is redrawn on each choice: keep keyboard focus on the choice.
+  const redraw = selector => { quiz(); main.querySelector(selector)?.focus({preventScroll:true}); };
   on('#start [name=tier]', 'change', (_, element) => {
     filter.tier = element.value;
-    quiz();
+    redraw('#start [name=tier][value="' + element.value + '"]');
   });
   on('#start [name=mode]', 'change', (_, element) => {
-    quizSettings.mode = element.value;
-    quiz();
+    quizSettings.mode = chosenQuizMode = element.value;
+    redraw('#start [name=mode][value="' + element.value + '"]');
+  });
+  on('[data-quiz-mode]', 'click', (_, button) => {
+    quizSettings.mode = chosenQuizMode = button.dataset.quizMode;
+    redraw('#start [name=mode][value="' + button.dataset.quizMode + '"]');
   });
   on('#start [name=count], #start [name=minutes]', 'input', (_, element) => {
     if (element.validity.valid) quizSettings[element.name] = Number(element.value);
@@ -726,7 +802,9 @@ function renderQuestion(choiceOnly=false) {
   const attempt = activeAttempt;
   if (!attemptMounted(attempt)) return;
   const session = sessionFor(attempt);
-  const completed = !!attempt.finished, submitting = session.finishing || !!session.conflicts.length || [...session.pending.values()].some(edit=>edit.submit), practice = attempt.config.mode !== 'exam';
+  // A finished attempt is reviewed, never "submitting": its controls stay live
+  // even while the submit request that finished it is still settling.
+  const completed = !!attempt.finished, submitting = !completed && (session.finishing || !!session.conflicts.length || [...session.pending.values()].some(edit=>edit.submit)), practice = attempt.config.mode !== 'exam';
   const items = attemptItems(attempt);
   const question = items[attemptIndex];
   const answered = attempt.items.filter(q=>isAnswered(q,attempt.answers[q.id])).length;
@@ -749,7 +827,7 @@ function renderQuestion(choiceOnly=false) {
   } else {
   card.dataset.question=question.id;
   card.innerHTML = `
-    <div class="qa-main"><div class="question-top"><span class="badge">Vị trí ${attemptIndex + 1}/${items.length}</span>
+    <div class="qa-main"><div class="question-top"><span class="badge">Câu ${attemptIndex + 1}/${items.length}</span>
       ${grouped ? `<span class="badge">${groupLabel(question)} · ${question.parts.length} ý</span>` : binary ? '<span class="badge">Đúng / Sai</span>' : ''}
       ${!grouped && question.selectionCount > 1 ? `<span class="badge multi-badge">Chọn ${question.selectionCount} đáp án</span>` : ''}
       ${question.tier === 'extra' ? '<span class="badge tier-badge">Nâng cao</span>' : ''}
@@ -795,6 +873,8 @@ function renderQuestion(choiceOnly=false) {
     next.dataset.action = action;
     next.innerHTML = {check:'Kiểm tra đáp án', finish:'Nộp bài', top:'↑ Về kết quả', next:'<span class="nav-long">Câu tiếp →</span><span class="nav-short">Tiếp →</span>'}[action];
     next.classList.toggle('is-check', action === 'check');
+    // "↑ Về kết quả" is a way back, not the next step: not a primary button.
+    next.classList.toggle('primary', action !== 'top');
     if (action === 'next') next.setAttribute('data-key-next', ''); else next.removeAttribute('data-key-next');
   }
   next.disabled = submitting || (checking && action==='check');
@@ -831,7 +911,7 @@ function openSubmitSheet() {
   const flagged = indexed.filter(([question]) => attempt.flags.includes(question.id));
   const chips = (list,withinGroup=false) => list.map(([q,index]) => {
     const firstMissing=withinGroup && hasParts(q) ? groupRows(q,attempt.answers[q.id]).findIndex(row=>!row.picked) : -1;
-    return `<button type="button" class="chip" data-jump="${index}" ${firstMissing>=0?'data-incomplete-part="'+firstMissing+'"':''}>Vị trí ${index + 1}${firstMissing>=0?' · Ý '+String.fromCharCode(97+firstMissing):''}</button>`;
+    return `<button type="button" class="chip" data-jump="${index}" ${firstMissing>=0?'data-incomplete-part="'+firstMissing+'"':''}>Câu ${index + 1}${firstMissing>=0?' · Ý '+String.fromCharCode(97+firstMissing):''}</button>`;
   }).join('');
   const seconds = attempt.deadline ? Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000)) : null;
   let sheet = view.querySelector('#submit-sheet');
@@ -867,11 +947,13 @@ function moveAttempt(index) {
 }
 async function retryAttempt(wrong, element) {
   element.disabled = true;
+  const startHash = location.hash, attempt = activeAttempt;
   try {
-    const config = activeAttempt.config;
-    const result = await api('attempt', {...config, previous:activeAttempt.id, ...(wrong ? {ids:[], mode:'practice', count:activeAttempt.items.length} : {})});
+    const known = id => { const question = questionLookup.get(id); return question?.chapter === attempt.chapter && question.kind === 'quiz'; };
+    const result = await api('attempt', retryRequest(attempt, wrong, known));
     rememberAttempt(result);
-    location.hash = 'attempt/' + result.id;
+    // The learner may have left the results page while the attempt was created.
+    if (location.hash === startHash) location.hash = 'attempt/' + result.id;
   } finally { element.disabled = false; }
 }
 async function saveAttempt(data, method) {
@@ -1002,6 +1084,11 @@ async function doc(id,generation) {
 }
 function stats() {
   const m=metrics();
+  // Nothing done yet: one short card with the way in, not a page of zeros.
+  if(!state.history.length && !state.essays.some(row=>row.learned || (row.status && row.status!=='unseen') || row.viewed_at || row.answered_at)) {
+    main.innerHTML=`<nav class="study-crumbs" aria-label="Điều hướng">${link('home','← Tổng quan','link')}</nav>${title('Thống kê học tập','','compact-heading')}<div class="card empty"><p>Chưa có số liệu học tập. Làm một bài trắc nghiệm hoặc học một câu tự luận, tiến độ sẽ hiện ở đây.</p><div class="actions">${link('quiz','Luyện trắc nghiệm','primary')}${link('essay','Học tự luận')}</div></div>`;
+    return;
+  }
   const misses = new Map(Object.entries(state.progress.mistakes));
   const frequent=[...misses].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]);
   // One summary line instead of number tiles; each frequent mistake opens its
@@ -1085,10 +1172,11 @@ async function render() {
       filter = selected
         ? {subject:selected.subject, chapter:selected.id, tier:['main','extra'].includes(selectedTier)?selectedTier:'all', search:''}
         : {...(filterMemory[route] || {subject:'', chapter:'', tier:'all', search:''})};
-      // Links from the home review queue preselect a mode or status filter.
+      // Links from the home review queue preselect a mode or status filter for
+      // this visit; without one, the quiz opens in the mode last picked.
       const wanted=new URLSearchParams(params);
-      if(route==='quiz'&&['practice','review','exam'].includes(wanted.get('mode')))quizSettings.mode=wanted.get('mode');
-      if(route==='essay'&&Object.hasOwn(studyStatuses,wanted.get('status')||''))studyStatusFilter=wanted.get('status');
+      if(route==='quiz'){quizSettings.mode=['practice','review','exam'].includes(wanted.get('mode'))?wanted.get('mode'):chosenQuizMode;quizArrived=true;}
+      if(route==='essay'&&Object.hasOwn(studyStatuses,wanted.get('status')||'')){studyStatusFilter=wanted.get('status');essayFilterKey=filter.chapter;}
     }
   }
   previousHash = location.hash;
@@ -1124,11 +1212,22 @@ async function render() {
     else if (route === 'account') account();
     else main.innerHTML = title('Không tìm thấy trang') + link('home', 'Về tổng quan');
   } catch (error) {
-    if (generation === viewGeneration) main.innerHTML = empty(error.message) + '<div class="actions section"><button id="retry-view">Thử lại</button></div>';
+    if (generation === viewGeneration) main.innerHTML = errorCard(error, route, id);
   } finally {
     clearTimeout(spinner);
-    if(generation===viewGeneration){main.inert=false;main.removeAttribute('aria-busy');}
+    const focusTarget=focusAfterRender;
+    focusAfterRender='';
+    if(generation===viewGeneration){main.inert=false;main.removeAttribute('aria-busy');if(focusTarget)focusInMain(focusTarget);}
   }
+}
+// Error state of a page: the message is announced and its actions sit in the
+// card. A missing item (404) offers the page it belongs to, not "Thử lại".
+function errorCard(error, route = 'home', id = '') {
+  const back = id ? parents[route] || route : 'home';
+  const label = back === 'home' ? 'Về tổng quan' : 'Về trang ' + (links.find(([key]) => key === back)?.[2] || 'trước');
+  const action = error.reload ? '<button type="button" id="reload" class="primary">Tải lại trang</button>'
+    : error.status === 404 ? '' : '<button type="button" id="retry-view">Thử lại</button>';
+  return `<div class="card empty" role="alert"><p>${esc(error.message)}</p><div class="actions">${action}${link(back, label, action ? 'link' : '')}</div></div>`;
 }
 async function refresh() {
   clearStudyCaches();
@@ -1148,8 +1247,11 @@ window.addEventListener('hashchange', async () => {
   await render();
   if(location.hash!==destination)return;
   if(Date.now()-stateLoadedAt>=120000) loadState().catch(error=>toast(error.message));
-  main.focus({preventScroll:true});
+  // A view that placed focus itself (e.g. the essay editor) keeps it.
+  const placed=main.contains(document.activeElement)&&document.activeElement!==main?document.activeElement:null;
+  if(!placed) main.focus({preventScroll:true});
   window.scrollTo(0, 0);
+  placed?.scrollIntoView({block:'nearest'});
 });
 document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();main.focus();});
 const root = document.documentElement;
@@ -1203,7 +1305,7 @@ function updateAppearance() {
   document.querySelector('#smaller').disabled = size <= 14;
   document.querySelector('#larger').disabled = size >= 22;
   const dark = root.dataset.theme === 'dark';
-  document.querySelector('#theme').setAttribute('aria-label', dark ? 'Bật chế độ sáng' : 'Bật chế độ tối');
+  // A toggle keeps one name; aria-pressed says whether dark mode is on.
   document.querySelector('#theme').setAttribute('aria-pressed', String(dark));
   document.querySelector('meta[name="theme-color"]').content = dark ? '#101726' : '#f4f7fc';
 }
@@ -1251,7 +1353,8 @@ window.addEventListener('keydown', event => {
     if (scope && pick >= 0 && !event.shiftKey) {
       const option = scope.querySelectorAll('[data-option], [data-guess-option]')[pick];
       if (option && !option.disabled) { event.preventDefault(); option.click(); }
-    } else if (scope && key === 'Enter' && (!event.target.closest?.('button, a, summary') || event.target.closest('[data-option], [data-guess-option]'))) {
+    } else if (scope && key === 'Enter' && !event.target.closest?.('button, a, summary')) {
+      // Enter on a focused option stays that option's own click (it picks it).
       const action = attemptCard ? main.querySelector('#next') : (main.querySelector('.study-nav [data-reveal]') || main.querySelector('.study-nav [data-key-next]'));
       if (action && !action.disabled) { event.preventDefault(); action.click(); }
     } else if (attemptCard && key === 'm') {
@@ -1316,7 +1419,7 @@ loadState(true).then(render).catch(error => {
       + '<a class="btn primary" target="_top" href="/signin-with-chatgpt?return_to=' + esc(encodeURIComponent('/' + location.hash)) + '">Tiếp tục với ChatGPT →</a></section>';
     return;
   }
-  main.innerHTML = title('Ôn Tập Việt Quiz', error.message) + '<button id="reload">Thử lại</button>';
+  main.innerHTML = title('Ôn Tập Việt Quiz') + `<div class="card empty" role="alert"><p>${esc(error.message)}</p><div class="actions"><button type="button" id="reload" class="primary">Thử lại</button></div></div>`;
 });
 main.addEventListener('click', event => {
   if (event.target.id === 'reload') location.reload();

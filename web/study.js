@@ -1,16 +1,20 @@
-const studyStatuses={unseen:'Chưa học',learning:'Đang học',viewed:'Đã xem đáp án',answered:'Đã tự trả lời',mastered:'Đã thuộc',review:'Cần ôn tập'};
+const studyStatuses={unseen:'Chưa học',learning:'Đang học',viewed:'Đã xem đáp án',answered:'Đã tự trả lời',mastered:'Đã thuộc',review:'Cần ôn lại'};
 let studyStatusFilter='all';
 const inlineStudy=text=>esc(text).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
-function richAnswer(text) {
+// `top` = heading level of "#"–"###" lines; "####" and a **bold** line sit one
+// level below it. Inside an answer block, pass the block's own level so its
+// sub-headings come right under it.
+function richAnswer(text,top=3) {
+  const below=Math.min(6,top+1);
   let code=false;return String(text||'').split('\n').map(line=>{
     if(line.startsWith('```')){code=!code;return code?'<pre><code>':'</code></pre>';}
     if(code)return esc(line)+'\n';
-    const h=line.match(/^(#{1,4})\s+(.+)/);if(h)return '<h'+Math.min(4,Math.max(3,h[1].length))+'>'+inlineStudy(h[2])+'</h'+Math.min(4,Math.max(3,h[1].length))+'>';
+    const h=line.match(/^(#{1,4})\s+(.+)/);if(h){const level=h[1].length===4?below:top;return '<h'+level+'>'+inlineStudy(h[2])+'</h'+level+'>';}
     if(/^\s*[-*]\s/.test(line))return '<p class="answer-bullet">• '+inlineStudy(line.replace(/^\s*[-*]\s/,''))+'</p>';
     const label=line.match(/^(Đáp án đúng|Vì sao đúng|Nguồn đối chiếu):\s*(.*)$/);
     if(label)return '<p class="answer-part"><strong>'+esc(label[1])+':</strong> '+inlineStudy(label[2])+'</p>';
     // A line that is only **bold text** works as a small sub-heading.
-    const sub=line.match(/^\s*\*\*([^*]+)\*\*\s*$/);if(sub)return '<h4 class="answer-subhead">'+esc(sub[1])+'</h4>';
+    const sub=line.match(/^\s*\*\*([^*]+)\*\*\s*$/);if(sub)return '<h'+below+' class="answer-subhead">'+esc(sub[1])+'</h'+below+'>';
     return line.trim()?'<p>'+inlineStudy(line)+'</p>':'';
   }).join('')+(code?'</code></pre>':'');
 }
@@ -20,8 +24,13 @@ function richAnswer(text) {
 // Each section of a model answer becomes a labelled block in its kind's
 // colour: answer → Đáp án, explanation, example, source; unknown headings stay neutral.
 const sectionKinds={main:'answer',explain:'explain',example:'example',source:'source'};
-function studyAnswer(text,level=3) {
-  return answerSections(text).map(section=>contentBlock(sectionKinds[section.kind]||'other',level,section.title?inlineStudy(section.title):'',richAnswer(section.body))).join('');
+// `links` (document buttons) go inside the answer's own "Nguồn" block, so a
+// page never shows a second "Nguồn" block just for them.
+function studyAnswer(text,level=3,links='') {
+  const sections=answerSections(text), tools=links?`<div class="actions source-links">${links}</div>`:'';
+  const home=sections.findIndex(section=>section.kind==='source');
+  const blocks=sections.map((section,i)=>contentBlock(sectionKinds[section.kind]||'other',level,section.title?inlineStudy(section.title):'',richAnswer(section.body,level)+(i===home?tools:''))).join('');
+  return blocks+(tools&&home<0?contentBlock('source',level,'',tools):'');
 }
 function keyPointsBlock(points,level=3) {
   if(!points?.length)return '';
@@ -61,6 +70,8 @@ function essayList() {
     bindFilters();return;
   }
   const chapter=chapterLookup.get(filter.chapter);
+  // A status filter belongs to the chapter it was chosen in.
+  if(essayFilterKey!==filter.chapter){essayFilterKey=filter.chapter;studyStatusFilter='all';}
   // Review queue links count flagged essays across both difficulty levels.
   const reviewQueue = new URLSearchParams(location.hash.split('?')[1]).get('status') === 'review';
   const tier = reviewQueue && filter.tier === 'all' ? 'all' : filter.tier === 'extra' ? 'extra' : 'main';
@@ -75,11 +86,13 @@ function essayList() {
     <div class="actions list-primary">${link('essayanswers/'+filter.chapter,'Xem toàn bộ đáp án chương','primary')}</div></div></section><div id="essay-cards" class="section"></div>`;
   const cards=main.querySelector('#essay-cards'), chips=main.querySelector('#status-chips');
   let limit=20;
+  // Search ignores accents and case ("on tap" finds "Ôn tập"), also in the code.
+  const keys=new Map(), textKey=q=>{if(!keys.has(q.id))keys.set(q.id,searchKey(q.prompt+' '+(q.code||'')));return keys.get(q.id);};
   const row=(q,number)=>{const status=essayStatusOf(q.id), mastered=status==='mastered';
-    return `<div class="list-row essay-row"><a class="row-link is-clamped" href="#essayitem/${esc(q.id)}?mode=question"><strong>${esc(q.prompt)}</strong><small>${esc(q.code||'Câu '+number)} · <span class="status-chip status-${status}">${mastered?'✓ ':''}${studyStatuses[status]}</span></small></a><span class="row-tools"><a href="#essayitem/${esc(q.id)}?mode=answer">Xem đáp án</a><a href="#essayitem/${esc(q.id)}?mode=write">Tự viết</a>${mastered?'':`<button type="button" data-mastered="${esc(q.id)}">Đánh dấu đã thuộc</button>`}</span></div>`;};
+    return `<div class="list-row essay-row" data-question="${esc(q.id)}"><a class="row-link is-clamped" href="#essayitem/${esc(q.id)}?mode=question"><strong>${esc(q.prompt)}</strong><small>${esc(q.code||'Câu '+number)} · <span class="status-chip status-${status}">${mastered?'✓ ':''}${studyStatuses[status]}</span></small></a><span class="row-tools"><a href="#essayitem/${esc(q.id)}?mode=answer">Xem đáp án</a><a href="#essayitem/${esc(q.id)}?mode=write">Tự viết</a>${mastered?'':`<button type="button" data-mastered="${esc(q.id)}">Đánh dấu đã thuộc</button>`}</span></div>`;};
   function update(){
-    const term=filter.search.toLocaleLowerCase('vi');
-    const all=chapterEssays(filter.chapter).filter(q=>tier==='all'||q.tier===tier), found=all.filter(q=>q.prompt.toLocaleLowerCase('vi').includes(term));
+    const term=searchKey(filter.search);
+    const all=chapterEssays(filter.chapter).filter(q=>tier==='all'||q.tier===tier), found=all.filter(q=>textKey(q).includes(term));
     const counts=new Map();for(const q of found){const s=essayStatusOf(q.id);counts.set(s,(counts.get(s)||0)+1);}
     if(studyStatusFilter!=='all'&&!Object.hasOwn(studyStatuses,studyStatusFilter))studyStatusFilter='all';
     // Chips show only statuses that occur (plus "Tất cả" and the current one).
@@ -87,21 +100,45 @@ function essayList() {
     const qs=found.filter(q=>studyStatusFilter==='all'||essayStatusOf(q.id)===studyStatusFilter);
     cards.innerHTML=(qs.length?`<div class="panel">${qs.slice(0,limit).map(q=>row(q,all.indexOf(q)+1)).join('')}</div>`:empty('Chưa có câu hỏi phù hợp với bộ lọc.'))+`<div class="pager"><small>${Math.min(limit,qs.length)}/${qs.length} câu</small>${limit<qs.length?'<button type="button" id="more-study">Xem thêm</button>':''}</div>`;
   }
-  // Delegated: the rows and chips are redrawn, their containers stay.
-  chips.addEventListener('click',event=>{const b=event.target.closest('[data-status-filter]');if(!b)return;studyStatusFilter=b.dataset.statusFilter;limit=20;update();});
+  // Delegated: the rows and chips are redrawn, their containers stay. Each
+  // redraw puts keyboard focus back where the learner was.
+  chips.addEventListener('click',event=>{const b=event.target.closest('[data-status-filter]');if(!b)return;studyStatusFilter=b.dataset.statusFilter;limit=20;update();chips.querySelector('[data-status-filter="'+studyStatusFilter+'"]')?.focus();});
   cards.addEventListener('click',async event=>{
     const b=event.target.closest('button');if(!b||b.disabled)return;
-    if(b.id==='more-study'){limit+=20;update();return;}
+    if(b.id==='more-study'){const shown=limit;limit+=20;update();(cards.querySelectorAll('.essay-row .row-link')[shown]||cards.querySelector('#more-study'))?.focus();return;}
     if(!b.dataset.mastered)return;
     // Update the local copy instead of reloading every subject and question.
+    const id=b.dataset.mastered, at=[...cards.querySelectorAll('.essay-row')].findIndex(r=>r.contains(b));
     b.disabled=true;
-    try{await api('essay/'+b.dataset.mastered,{status:'mastered'});setEssayProgress(b.dataset.mastered,{status:'mastered'});const s=draftSessions.get(b.dataset.mastered);if(s)s.q.status='mastered';update();}
+    try{
+      await markEssayMastered(id);update();
+      // The button is gone: focus the same row, or the row now in its place
+      // when the status filter hides it.
+      const rows=[...cards.querySelectorAll('.essay-row')], same=rows.find(r=>r.dataset.question===id), next=rows[Math.min(at,rows.length-1)];
+      (same?.querySelector('.row-link')||next?.querySelector('[data-mastered]')||next?.querySelector('.row-link')||chips.querySelector('[aria-pressed="true"]'))?.focus();
+    }
     catch(error){b.disabled=false;toast(error.message);}
   });
-  update();bindFilters();on('[data-study-tier]','click',(_,b)=>{filter.tier=b.dataset.studyTier;essayList();});
+  update();bindFilters();on('[data-study-tier]','click',(_,b)=>{filter.tier=b.dataset.studyTier;essayList();main.querySelector('[data-study-tier="'+filter.tier+'"]')?.focus();});
   on('[name=essay-search]','input',(_,el)=>{filter.search=el.value;limit=20;update();});
 }
 const draftSessions=new Map();
+// "Đánh dấu đã thuộc" from the list. An essay with unsaved changes in this tab
+// records it through its own save queue. Otherwise it is posted directly and
+// the cached copy is dropped: that copy still names the old revision, so its
+// next save would be refused as a change from another device.
+async function markEssayMastered(id){
+  const s=draftSessions.get(id);
+  if(s&&(s.saving||Object.keys(s.pending).length)){
+    s.q.status='mastered';s.pending.status='mastered';persistEssayOutbox(s);
+    setEssayProgress(id,{status:'mastered'});flushEssay(s).catch(()=>{});
+    return;
+  }
+  await api('essay/'+id,{status:'mastered'});
+  if(s){clearTimeout(s.timer);draftSessions.delete(id);}
+  essayCache.delete(id);
+  setEssayProgress(id,{status:'mastered'});
+}
 const essayModes={answer:['read',true],question:['read',false],memorize:['memorize',false],write:['write',false],compare:['compare',false]};
 async function loadEssay(id) {
   const owner=state.user.storageId;
@@ -124,28 +161,31 @@ async function essayItem(rawId,generation){
   const [initialMode,initialShown]=essayModes[new URLSearchParams(query).get('mode')]||essayModes.question;
   const session=await loadEssay(id);if(generation!==viewGeneration)return;
   const item=session.q, points=item.key_points||[];
+  // Related documents: inside the answer's "Nguồn" block when the answer is
+  // shown, a plain row of links while it is hidden.
+  const docLinks=sourceLinks(item.sources||[]);
   const siblings=chapterEssays(item.chapter), index=siblings.findIndex(q=>q.id===id);
   const previous=siblings[index-1], next=siblings[index+1];
   let mode=initialMode,shown=initialShown;
   document.body.classList.add('focus-study','reading-page');
   const tabs=[['read','Đáp án'],['memorize','Học từng ý'],['write','Tự viết'],['compare','Đối chiếu']];
   main.innerHTML=`<div class="reading-cols"><div class="essay-view reading-main">
-  <nav class="study-crumbs" aria-label="Vị trí câu hỏi">${link('essay/'+item.chapter,'← Danh sách câu','link')}<span>${esc(chapterName(item.chapter))}${index>=0?' · Câu '+(index+1)+'/'+siblings.length:''}</span>${link('essayanswers/'+item.chapter,'Đáp án cả chương','link')}</nav>
+  <nav class="study-crumbs" aria-label="Vị trí câu hỏi">${link('essay/'+item.chapter,'← Học tự luận','link')}<span>${esc(chapterName(item.chapter))}${index>=0?' · Câu '+(index+1)+'/'+siblings.length:''}</span>${link('essayanswers/'+item.chapter,'Đáp án cả chương','link')}</nav>
   <article class="essay-sheet">
     <div class="question-top"><span class="badge">${esc(item.code||'Tự luận')}</span><small>${tierLabel(item.tier)} · <span id="essay-status-label"></span></small></div>
     <h1 class="question-title" id="essay-title" tabindex="-1">${esc(item.prompt)}</h1>
     ${editorialMarkButton(item)}
     <div class="study-tabs mode-tabs" role="group" aria-label="Cách học câu này">${tabs.map(([value,label])=>`<button type="button" data-study-mode="${value}">${label}</button>`).join('')}</div>
     <div id="answer-gate" class="reveal-box"><p>Tự nhớ hoặc viết dàn ý trước, rồi mở đáp án để đối chiếu.</p><div class="actions"><button type="button" id="toggle-answer" class="primary">Xem đáp án</button></div></div>
-    <div id="model-answer" class="model-answer" hidden>${keyPointsBlock(points,2)}<div class="answer-content answer-body">${studyAnswer(item.explanation,2)}</div>
+    <div id="model-answer" class="model-answer" hidden>${keyPointsBlock(points,2)}<div class="answer-content answer-body">${studyAnswer(item.explanation,2,docLinks)}</div>
       <div class="answer-tools"><button type="button" id="hide-answer" class="link">Ẩn đáp án</button></div></div>
     <div id="recall-points" hidden><p class="muted">Đọc câu hỏi, tự nói lại từng ý rồi chạm để kiểm tra.</p>${points.map((p,i)=>`<details class="recall-point"><summary><span class="kp-num" aria-hidden="true">${i+1}</span> Ý ${i+1} — chạm để hiện</summary><p>${inlineStudy(p)}</p></details>`).join('')||'<p>Chưa có ý chính riêng; hãy dùng đáp án đầy đủ.</p>'}<div class="actions"><button type="button" id="show-all">Hiện tất cả ý</button><button type="button" id="memorize-answer">Xem đáp án đầy đủ</button></div></div>
-    <div id="essay-compare" hidden><p class="muted">Bạn tự đánh dấu từng ý đã có; website không tự chấm theo từ khóa.</p><table class="compare-table"><thead><tr><th>Ý cần đạt</th><th>Bài của bạn</th></tr></thead><tbody>${points.map((p,i)=>`<tr><td><span class="kp-num" aria-hidden="true">${i+1}</span> ${inlineStudy(p)}</td><td><label><input type="checkbox" data-assessment="${i}" ${item.assessment[i]?'checked':''}> Đã có</label></td></tr>`).join('')}</tbody></table><div id="missing-points"></div><div class="compare-columns"><section><h2>Bài làm của bạn</h2><div id="your-answer" class="content"></div></section><section><h2>Đáp án tham khảo</h2><div class="answer-content">${studyAnswer(item.explanation,3)}</div></section></div></div>
+    <div id="essay-compare" hidden><p class="muted">Bạn tự đánh dấu từng ý đã có; website không tự chấm theo từ khóa.</p><table class="compare-table"><thead><tr><th>Ý cần đạt</th><th>Bài của bạn</th></tr></thead><tbody>${points.map((p,i)=>`<tr><td><span class="kp-num" aria-hidden="true">${i+1}</span> ${inlineStudy(p)}</td><td><label><input type="checkbox" data-assessment="${i}" ${item.assessment[i]?'checked':''}> Đã có</label></td></tr>`).join('')}</tbody></table><div id="missing-points"></div><div class="compare-columns"><section><h2>Bài làm của bạn</h2><div id="your-answer" class="content"></div></section><section><h2>Đáp án tham khảo</h2><div class="answer-content">${studyAnswer(item.explanation,3,docLinks)}</div></section></div></div>
     <div id="essay-editor" hidden><div class="write-grid"><div class="write-main"><label>Bài làm của bạn<textarea id="essay-draft" rows="12" maxlength="500000" placeholder="Viết câu trả lời của bạn…">${esc(item.draft)}</textarea></label><p class="word-count" id="word-count"></p></div>${points.length?`<details class="kp-peek"><summary>Xem ý chính (${points.length})</summary><ol class="key-list">${points.map((point,i)=>`<li><span class="kp-num" aria-hidden="true">${i+1}</span><span>${inlineStudy(point)}</span></li>`).join('')}</ol></details>`:''}</div><div class="actions"><button type="button" id="save-essay">Lưu bài làm</button><button type="button" id="go-compare" class="primary">Đối chiếu với đáp án</button></div></div>
     <section class="essay-conflict" id="essay-conflict" hidden aria-label="Chọn bản bài viết"><h2>Bài viết trên thiết bị khác đã thay đổi</h2><p>Bản trên thiết bị này đang ở ô soạn. Đọc phiên bản đồng bộ trước khi chọn.</p><details><summary>Xem bản trên tài khoản</summary><pre data-remote-draft></pre></details><div class="actions"><button type="button" id="essay-use-remote">Dùng bản trên tài khoản</button><button type="button" id="essay-use-local">Giữ thay đổi trên máy này</button></div></section>
     <div class="essay-status-row"><div class="status-toggles" role="group" aria-label="Đánh dấu câu này"><button type="button" data-status-toggle="mastered" aria-pressed="false">✓ Đã thuộc</button><button type="button" data-status-toggle="review" aria-pressed="false">↻ Cần ôn lại</button></div><p class="save-status" id="essay-save" role="status">Bài làm và trạng thái được tự động lưu.</p><button type="button" id="retry-essay" hidden>Thử lưu lại</button>
       <details class="more-tools"><summary>Thêm thao tác</summary><div class="more-panel"><div class="actions"><button type="button" id="copy-answer">Sao chép đáp án</button><button type="button" id="print-answer">In đáp án</button></div>${field('Trạng thái chi tiết',select('study-state',Object.entries(studyStatuses).map(([v,t])=>opt(v,t,item.status)).join('')))}</div></details></div>
-    ${item.sources.length?contentBlock('source',2,'Tài liệu liên quan',`<div class="actions source-links">${item.sources.map(sid=>state.documents.find(d=>d.id===sid)).filter(Boolean).map(d=>`<a class="btn link" target="_blank" rel="noopener" href="#doc/${esc(d.id)}">${esc(docLabel(d))}</a>`).join('')}</div>`):''}
+    ${docLinks?`<div class="actions source-links" id="essay-doc-links" role="group" aria-label="Tài liệu liên quan">${docLinks}</div>`:''}
   </article>
   <nav class="answer-navigation study-nav" aria-label="Chuyển câu tự luận">${previous?`<a class="btn" data-essay-step="${esc(previous.id)}" data-key-prev href="#essayitem/${esc(previous.id)}"><span class="nav-long">← Câu trước</span><span class="nav-short">← Trước</span></a>`:'<span class="btn" aria-disabled="true"><span class="nav-long">← Câu trước</span><span class="nav-short">← Trước</span></span>'}<span class="question-position">${index+1}/${siblings.length}</span>${next?`<a class="btn primary" data-essay-step="${esc(next.id)}" data-key-next href="#essayitem/${esc(next.id)}"><span class="nav-long">Câu tiếp →</span><span class="nav-short">Tiếp →</span></a>`:'<span class="btn" aria-disabled="true"><span class="nav-long">Câu tiếp →</span><span class="nav-short">Tiếp →</span></span>'}</nav></div>
   ${chapterToc(siblings,(q,at,inner)=>`<a class="toc-link" href="#essayitem/${esc(q.id)}" data-essay-step="${esc(q.id)}"${q.id===id?' aria-current="page"':''}>${inner}</a>`)}</div>`;
@@ -177,6 +217,7 @@ async function essayItem(rawId,generation){
     main.querySelector('#essay-editor').hidden=!['write','compare'].includes(mode);
     main.querySelector('#essay-compare').hidden=mode!=='compare';
     const peek=main.querySelector('.kp-peek');if(peek)peek.hidden=mode==='compare';
+    const docs=main.querySelector('#essay-doc-links');if(docs)docs.hidden=(reading&&shown)||mode==='compare';
     main.querySelector('#your-answer').textContent=item.draft||'Bạn chưa viết bài.';
     countWords();
     main.querySelectorAll('.mode-tabs [data-study-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.studyMode===mode)));
@@ -212,7 +253,8 @@ async function essayItem(rawId,generation){
   on('.recall-point,.kp-peek','toggle',(_,d)=>{if(d.open)viewed();});
   draw();
   if(Object.keys(session.pending).length&&!session.remote)flushEssay(session);
-  if(mode==='write')main.querySelector('#essay-draft').focus();
+  // Focused once the page is drawn: `main` is inert while it loads.
+  if(mode==='write')focusAfterRender='#essay-draft';
   tocReveal(main.querySelector('.chapter-toc'),main.querySelector('.chapter-toc [aria-current]'));
   prefetchEssay(next?.id);prefetchEssay(previous?.id);
 }
@@ -229,7 +271,9 @@ function chapterPage(id){
 // Essay progress on the statistics page: one summary line, then a row per chapter.
 function studyStats(){
   const rows=state.essays, count=test=>rows.filter(test).length;
-  const parts=[['đã bắt đầu học',count(e=>e.status!=='unseen'||e.learned)],['đã xem đáp án',count(e=>e.viewed_at)],['đã tự trả lời',count(e=>e.answered_at||e.status==='answered')],['đã thuộc',count(e=>e.learned||e.status==='mastered')],['cần ôn tập',count(e=>e.status==='review')]];
+  const parts=[['đã bắt đầu học',count(e=>e.status!=='unseen'||e.learned)],['đã xem đáp án',count(e=>e.viewed_at)],['đã tự trả lời',count(e=>e.answered_at||e.status==='answered')],['đã thuộc',count(e=>e.learned||e.status==='mastered')],['cần ôn lại',count(e=>e.status==='review')]];
+  // No essay studied yet: one line with the way in instead of a list of zeros.
+  if(!parts[0][1]&&!parts[1][1]&&!parts[2][1])return `<section class="section"><h2>Tiến độ tự luận</h2><p class="muted">Chưa học câu tự luận nào. ${link('essay','Học tự luận','link')}</p></section>`;
   const chapters=state.chapters.map(c=>{const qs=chapterEssays(c.id);if(!qs.length)return '';const learned=qs.filter(q=>essayStatusOf(q.id)==='mastered').length;
     return `<div class="list-row"><a class="row-link" href="#essay/${esc(c.id)}"><strong>${esc(c.title)}</strong><span class="row-progress">${bar(Math.round(learned/qs.length*100))}<small>${learned}/${qs.length} câu đã thuộc</small></span></a></div>`;}).join('');
   return `<section class="section"><h2>Tiến độ tự luận</h2><p class="stats-summary">${parts.map(([label,n])=>n+' câu '+label).join(' · ')}</p>${chapters?`<div class="panel">${chapters}</div>`:''}</section>`;
@@ -266,7 +310,7 @@ function tocReveal(toc,entry){
 async function chapterAnswers(id,generation){
  const chapter=chapterLookup.get(id);if(!chapter){main.innerHTML=empty('Không tìm thấy chương.')+`<div class="actions section">${link('essay','← Học tự luận')}</div>`;return;}
  const questions=await cachedApi(chapterAnswerCache,id,'essay-answers?chapter='+encodeURIComponent(id));if(generation!==viewGeneration)return;
- main.innerHTML=`<nav class="study-crumbs" aria-label="Điều hướng">${link('essay/'+id,'← Danh sách câu hỏi','link')}${link('chapter/'+id,'Tổng quan chương','link')}</nav>`+title('Đáp án tự luận cả chương',chapter.title,'compact-heading');
+ main.innerHTML=`<nav class="study-crumbs" aria-label="Điều hướng">${link('essay/'+id,'← Học tự luận','link')}${link('chapter/'+id,'Tổng quan chương','link')}</nav>`+title('Đáp án tự luận cả chương',chapter.title,'compact-heading');
  if(!questions.length){main.insertAdjacentHTML('beforeend',empty('Chương này chưa có câu tự luận.'));return;}
  document.body.classList.add('focus-study','reading-page');
  const byId=new Map(questions.map(q=>[q.id,q]));
@@ -277,7 +321,7 @@ async function chapterAnswers(id,generation){
  const list=main.querySelector('#chapter-answer-list'), items=[...list.querySelectorAll('.answer-item')], nav=main.querySelector('.study-nav'), jump=nav.querySelector('[data-chapter-jump]');
  const toc=main.querySelector('.chapter-toc'), tocLinks=[...toc.querySelectorAll('[data-toc]')];
  toc.addEventListener('click',event=>{const entry=event.target.closest('[data-toc]');if(entry)goTo(Number(entry.dataset.toc));});
- const fill=details=>{const body=details.querySelector('.full-answer-body');if(body.childElementCount)return;const q=byId.get(details.dataset.answer);const links=sourceLinks(q.sources);body.innerHTML=studyAnswer(q.explanation,4)+(links?contentBlock('source',4,'Tài liệu liên quan',`<div class="actions source-links">${links}</div>`):'');};
+ const fill=details=>{const body=details.querySelector('.full-answer-body');if(body.childElementCount)return;const q=byId.get(details.dataset.answer);body.innerHTML=studyAnswer(q.explanation,4,sourceLinks(q.sources));};
  // `toggle` does not bubble; a capturing listener on the list still sees it.
  list.addEventListener('toggle',event=>{if(event.target.matches('details.full-answer')&&event.target.open)fill(event.target);syncToggle();},true);
  const toggleAll=main.querySelector('#toggle-all-answers');
@@ -330,7 +374,19 @@ const selfTests=new Map();
 async function quizAnswers(rawId,generation){
  const [id,query='']=rawId.split('?');const chapter=chapterLookup.get(id);
  if(!chapter){main.innerHTML=empty('Không tìm thấy chương.')+`<div class="actions section">${link('quiz','← Trắc nghiệm')}</div>`;return;}
- const questions=await cachedApi(quizAnswerCache,id,'quiz-answers?chapter='+encodeURIComponent(id));if(generation!==viewGeneration)return;
+ const crumbs=`<nav class="study-crumbs" aria-label="Điều hướng">${link('quiz/'+id,'← Trắc nghiệm','link')}${link('chapter/'+id,'Tổng quan chương','link')}</nav>`+title('Đáp án trắc nghiệm',chapter.title,'compact-heading');
+ let questions;
+ try{questions=await cachedApi(quizAnswerCache,id,'quiz-answers?chapter='+encodeURIComponent(id));}
+ catch(error){
+  // During an open exam in this chapter the server keeps the keys back (403):
+  // say so plainly and lead back to the exam. A failed request is not cached.
+  if(error.status!==403)throw error;
+  if(generation!==viewGeneration)return;
+  const exam=state.history.find(a=>a.chapter===id&&a.mode==='exam'&&!a.finished&&!attemptExpired(a));
+  main.innerHTML=crumbs+`<div class="card empty" role="status"><p>${esc(error.message)}</p><div class="actions">${exam?link('attempt/'+exam.id,'Tiếp tục bài thi','primary'):''}${link('chapter/'+id,'Về chương')}</div></div>`;
+  return;
+ }
+ if(generation!==viewGeneration)return;
  const params=new URLSearchParams(query), requestedTier=params.get('tier'), focus=params.get('q');
  let tier=['main','extra'].includes(requestedTier)?requestedTier:'all',index=0;
  // Phones default to one question at a time; the last choice is remembered.
@@ -340,7 +396,7 @@ async function quizAnswers(rawId,generation){
  let hideKeys=preference('quiz-answer-hide','0')==='1';const revealed=new Set();
  if(!selfTests.has(id))selfTests.set(id,new Map());
  const guesses=selfTests.get(id), picking=new Map();
- main.innerHTML=`<nav class="study-crumbs" aria-label="Điều hướng">${link('quiz/'+id,'← Luyện trắc nghiệm','link')}${link('chapter/'+id,'Tổng quan chương','link')}</nav>`+title('Đáp án trắc nghiệm',chapter.title,'compact-heading')+`
+ main.innerHTML=crumbs+`
  <section class="card answer-toolbar"><div class="toolbar-row"><div class="segmented" role="group" aria-label="Cách xem đáp án"><button type="button" data-quiz-view="single">Từng câu</button><button type="button" data-quiz-view="all">Cả chương</button></div>
  <label class="toggle"><input type="checkbox" id="hide-keys" ${hideKeys?'checked':''}> Che đáp án để tự kiểm tra</label></div>
  ${questions.some(q=>q.tier==='extra')?`<div class="filters">${field('Nhóm câu hỏi',select('quiz-answer-tier',opt('all','Cả hai nhóm',tier)+opt('main','Câu hỏi chính',tier)+opt('extra','Câu hỏi nâng cao',tier)))}</div>`:''}
@@ -348,6 +404,8 @@ async function quizAnswers(rawId,generation){
  <div id="quiz-answer-list" class="section"></div>`;
  const list=main.querySelector('#quiz-answer-list'), tally=main.querySelector('#self-tally');
  function card(q,i,total){
+  // "Cả chương" groups the cards under an h2 per group, so titles are h3 there.
+  const level=mode==='all'?3:2;
   const guess=guesses.get(q.id), keys=answerIds(q.correct).length;
   const binary=isTrueFalse(q);
   const grouped=hasParts(q);
@@ -361,10 +419,10 @@ async function quizAnswers(rawId,generation){
    return guessing?`<li class="guess-item"><button type="button" class="option ${state}" data-guess-option="${esc(o.id)}" data-question="${esc(q.id)}" aria-pressed="${picked}">${inner}</button></li>`:`<li class="option ${state}">${inner}</li>`;
   }).join('');
   return `<article class="answer-item quiz-answer-card ${shown?'is-revealed':''}" id="qa-${esc(q.id)}" data-row="${i}"><div class="qa-main"><div class="question-top"><span class="badge">Câu ${i+1}/${total}</span>${grouped?`<span class="badge">${groupLabel(q)} · ${q.parts.length} ý</span>`:binary?'<span class="badge">Đúng / Sai</span>':''}${!grouped&&keys>1?`<span class="badge multi-badge">${keys} đáp án đúng</span>`:''}${q.tier==='extra'?'<span class="badge tier-badge">Nâng cao</span>':''}</div>
-  <h2 class="question-title">${esc(q.prompt)}</h2>${grouped?'':editorialMarkButton(q)}${guessing&&!grouped&&keys>1?`<p class="multi-hint">Chọn ${keys} phương án; chọn đủ thì tự kiểm tra.</p>`:''}
+  <h${level} class="question-title">${esc(q.prompt)}</h${level}>${grouped?'':editorialMarkButton(q)}${guessing&&!grouped&&keys>1?`<p class="multi-hint">Chọn ${keys} phương án; chọn đủ thì tự kiểm tra.</p>`:''}
   ${grouped?groupedOptions(q,chosen,shown,!guessing,'study',!!guess):`<ol class="options study-options${binary?' truth-options':''}" aria-label="Các phương án">${options}</ol>`}
   ${shown?'':`<div class="reveal-box">${grouped?`<button type="button" class="primary" data-check-group="${esc(q.id)}" ${isAnswered(q,chosen)?'':'disabled'}>Kiểm tra cả câu</button>`:guessing?'<p>Chạm một phương án để tự kiểm tra, hoặc</p>':''}<button type="button" class="${grouped?'':'primary'}" data-reveal="${esc(q.id)}">Xem đáp án câu này</button></div>${q.sources.length?`<div class="actions source-links">${sourceLinks(q.sources)}</div>`:''}`}</div>
-  ${shown?`<div class="qa-aside">${guess?verdict(q,guess.picked,true):''}${whyBlock(q)}</div>`:''}</article>`;
+  ${shown?`<div class="qa-aside">${guess?verdict(q,guess.picked,true):''}${whyBlock(q,level+1)}</div>`:''}</article>`;
  }
  function drawTally(){
   const results=[...guesses.entries()], right=results.filter(([,g])=>g.correct).length, wrong=results.filter(([,g])=>!g.correct).map(([qid])=>qid);
@@ -381,7 +439,7 @@ async function quizAnswers(rawId,generation){
   if(!rows.length){list.innerHTML=empty('Chưa có câu trắc nghiệm trong nhóm này.');return;}
   if(mode==='single'){
    const current=rows[index], hidden=hideKeys&&!revealed.has(current.id)&&!guesses.has(current.id);
-   list.innerHTML=card(current,index,rows.length)+`<nav class="answer-navigation study-nav" aria-label="Chuyển câu trắc nghiệm"><button type="button" data-answer-step="-1" data-key-prev ${index===0?'disabled':''}><span class="nav-long">← Câu trước</span><span class="nav-short">← Trước</span></button>${hidden?`<button type="button" class="reveal-nav" data-reveal="${esc(current.id)}">Xem đáp án</button>`:`<label class="jump"><span class="sr-only">Chọn câu</span><select data-answer-jump>${rows.map((_,i)=>`<option value="${i}" ${i===index?'selected':''}>Câu ${i+1}/${rows.length}</option>`).join('')}</select></label>`}<button type="button" class="primary" data-answer-step="1" data-key-next ${index===rows.length-1?'disabled':''}><span class="nav-long">Câu tiếp →</span><span class="nav-short">Tiếp →</span></button></nav><p class="kbd-hint">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> đoán (khi che đáp án) · <kbd>Enter</kbd> xem đáp án / câu tiếp · <kbd>←</kbd> <kbd>→</kbd> chuyển câu</p>`;
+   list.innerHTML=card(current,index,rows.length)+`<nav class="answer-navigation study-nav" aria-label="Chuyển câu trắc nghiệm"><button type="button" data-answer-step="-1" data-key-prev ${index===0?'disabled':''}><span class="nav-long">← Câu trước</span><span class="nav-short">← Trước</span></button>${hidden?`<button type="button" class="reveal-nav" data-reveal="${esc(current.id)}">Xem đáp án</button>`:`<label class="jump"><span class="sr-only">Chọn câu</span><select data-answer-jump>${rows.map((_,i)=>`<option value="${i}" ${i===index?'selected':''}>Câu ${i+1}/${rows.length}</option>`).join('')}</select></label>`}<button type="button" class="primary" data-answer-step="1" data-key-next ${index===rows.length-1?'disabled':''}><span class="nav-long">Câu tiếp →</span><span class="nav-short">Tiếp →</span></button></nav><p class="kbd-hint">Phím tắt: <kbd>1</kbd>–<kbd>6</kbd> hoặc <kbd>A</kbd>–<kbd>F</kbd> đoán (khi che đáp án) · <kbd>Enter</kbd> xem đáp án / câu tiếp · <kbd>←</kbd> <kbd>→</kbd> chuyển câu</p>`;
   } else list.innerHTML=['main','extra'].map(t=>{const group=rows.filter(q=>q.tier===t);return group.length?'<section class="answer-group"><h2>'+tierLabel(t)+' · '+group.length+' câu</h2>'+group.map(q=>card(q,rows.indexOf(q),rows.length)).join('')+'</section>':'';}).join('');
  }
  function go(next){index=next;draw();list.querySelector('.quiz-answer-card')?.scrollIntoView({block:'start'});}
@@ -442,7 +500,9 @@ async function quizAnswers(rawId,generation){
   if(button.id==='practice-guesses'){
    const wrong=[...guesses.entries()].filter(([,g])=>!g.correct).map(([qid])=>qid);
    button.disabled=true;
-   try{const result=await api('attempt',{chapter:id,tier:'all',mode:'practice',count:wrong.length,questionIds:wrong});rememberAttempt(result);location.hash='attempt/'+result.id;}
+   // Open the new attempt only if the learner is still on this page.
+   const startHash=location.hash;
+   try{const result=await api('attempt',{chapter:id,tier:'all',mode:'practice',count:wrong.length,questionIds:wrong});rememberAttempt(result);if(location.hash===startHash)location.hash='attempt/'+result.id;}
    catch(error){toast(error.message);button.disabled=false;}
   }
  });

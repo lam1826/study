@@ -50,7 +50,7 @@ function persistEssayOutbox(session){
   const pending={...session.inFlight,...session.pending},prefix=draftOutboxPrefix(session.q.id);
   if(!prefix||session.owner!==state.user.storageId){session.local=false;return;}
   try{
-    session.localKey||=prefix+crypto.randomUUID();
+    session.localKey||=prefix+attemptEditId();
     if(Object.keys(pending).length){
       localStorage.setItem(session.localKey,JSON.stringify({revision:session.revision,pending,at:Date.now()}));
     }else{
@@ -88,7 +88,8 @@ async function flushEssay(session){
         break;
       }
     }
-  })().finally(()=>{session.saving=null;session.notify?.();});
+  // A synced draft also leaves the home page's "Bản nháp trên thiết bị".
+  })().finally(()=>{session.saving=null;session.notify?.();refreshHomeDrafts();});
   session.notify?.();return session.saving;
 }
 async function recheckActiveEssay(){

@@ -117,12 +117,13 @@
     }
   ],
   "questionUpdates": {
-    "revision": "requirements-knowledge-audit-20261210",
+    "revision": "tf-sai-explanations-20261211",
     "chapters": [
+      "history-4",
       "requirements-1",
       "requirements-2",
       "requirements-3"
     ],
-    "reason": "Rà soát toàn bộ 77 câu Phân tích và quản lý yêu cầu; hiệu chỉnh kiến thức và làm rõ câu chữ ngày 10/12/2026."
+    "reason": "Bổ sung lời giải vì sao sai và phát biểu đúng cho các nhận định Sai."
   }
 }

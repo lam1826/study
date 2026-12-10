@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check-source.mjs",
+    "pretest": "node scripts/build.mjs",
     "test": "node tests/quiz.mjs && node tests/ui-helpers.mjs && node tests/added.mjs && node tests/portable-backup.mjs",
     "dev": "node scripts/build.mjs && node scripts/dev.mjs"
   }

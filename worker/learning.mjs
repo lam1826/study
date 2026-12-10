@@ -12,7 +12,15 @@ function availableLesson(chapter, sources) {
   return {summary:authored.summary, cards};
 }
 
-function learningStatus(cards, rows, now) {
+// A card counts as due when it falls due before `dueBefore`: the browser
+// sends the end of the learner's local day, so "due tomorrow" means the
+// calendar day, not the same clock time. Clamped to [now, now + 36 h].
+function dueLimit(value, now) {
+  const limit = Number(value);
+  return Number.isFinite(limit) ? Math.min(now + 36 * 60 * 60 * 1000, Math.max(now, limit)) : now;
+}
+
+function learningStatus(cards, rows, dueBefore) {
   const available = new Set(cards.map(card => card.id));
   const progress = Object.create(null);
   const chapter = {total:cards.length, rated:0, due:0, again:0, lastAt:0, nextDueAt:null};
@@ -21,17 +29,18 @@ function learningStatus(cards, rows, now) {
     progress[row.card] = {rating:row.rating, dueAt:row.due_at, updatedAt:row.updated_at};
     chapter.rated++;
     if (row.rating === 'again') chapter.again++;
-    if (row.due_at <= now) chapter.due++;
+    if (row.due_at <= dueBefore) chapter.due++;
     else if (chapter.nextDueAt === null || row.due_at < chapter.nextDueAt) chapter.nextDueAt = row.due_at;
     chapter.lastAt = Math.max(chapter.lastAt, row.updated_at);
   }
   return {progress, chapter};
 }
 
-function reviewSchedule(old, rating, now) {
+function reviewSchedule(old, rating, now, dueBefore) {
   if (rating === 'again') return {stage:0, due:now};
-  // Practicing early leaves the existing review date in place.
-  if (old?.rating === 'remembered' && old.due_at > now) return {stage:old.stage, due:old.due_at};
+  // Practicing early leaves the existing review date in place (a card due
+  // later today is not early: it is listed as due today).
+  if (old?.rating === 'remembered' && old.due_at > dueBefore) return {stage:old.stage, due:old.due_at};
   const stage = Math.min((old?.stage || 0) + 1, reviewIntervals.length);
   return {stage, due:now + reviewIntervals[stage - 1] * dayMs};
 }
@@ -40,7 +49,7 @@ async function learningApi(request, env, path, owner) {
   const [, id, extra] = path.split('/');
   const method = request.method;
   needed(extra === undefined && (method === 'GET' || (method === 'PATCH' && id)), 'Không tìm thấy hoạt động học.', 404);
-  await ensureCourseContent(env);
+  await ensureCourseContentOrLog(env);
   const sql = (query, ...args) => env.DB.prepare(query).bind(...args);
   const chapterQuery = id ? sql('SELECT id,overview FROM chapters WHERE id=?', id) : sql('SELECT id FROM chapters');
   const progressQuery = id ? sql('SELECT * FROM learning_cards WHERE owner=? AND chapter=?', owner, id)
@@ -50,7 +59,8 @@ async function learningApi(request, env, path, owner) {
     chapterQuery, sql('SELECT id,chapter,kind FROM questions WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(sourceIds)), progressQuery
   ])).map(result => result.results);
   const sources = new Map(sourceRows.map(row => [row.id, row]));
-  const now = Date.now();
+  const now = Date.now(), dueQuery = new URL(request.url).searchParams.get('dueBefore');
+  let dueBefore = dueLimit(dueQuery, now);
   if (!id) {
     const byChapter = new Map();
     for (const row of progressRows) {
@@ -60,17 +70,18 @@ async function learningApi(request, env, path, owner) {
     const chapters = Object.create(null);
     for (const chapter of chapterRows) {
       const lesson = availableLesson(chapter, sources);
-      if (lesson.cards.length) chapters[chapter.id] = learningStatus(lesson.cards, byChapter.get(chapter.id) || [], now).chapter;
+      if (lesson.cards.length) chapters[chapter.id] = learningStatus(lesson.cards, byChapter.get(chapter.id) || [], dueBefore).chapter;
     }
     return json({chapters});
   }
   needed(chapterRows.length, 'Không tìm thấy chương.', 404);
   const lesson = availableLesson(chapterRows[0], sources);
-  if (method === 'GET') return json({lesson, progress:learningStatus(lesson.cards, progressRows, now).progress});
+  if (method === 'GET') return json({lesson, progress:learningStatus(lesson.cards, progressRows, dueBefore).progress});
 
   const data = await request.json().catch(() => null);
   needed(data && typeof data === 'object' && !Array.isArray(data), 'Lần tự đánh giá không hợp lệ.');
   needed(data.account === undefined || data.account === owner, 'Hãy mở lại bài học bằng đúng tài khoản.', 403);
+  if (data.dueBefore !== undefined) dueBefore = dueLimit(data.dueBefore, now);
   needed(lesson.cards.some(card => card.id === data.cardId), 'Thẻ này không thuộc bài học.', 404);
   needed(['again','remembered'].includes(data.rating) && Number.isSafeInteger(data.previousUpdatedAt) && data.previousUpdatedAt >= 0,
     'Lần tự đánh giá không hợp lệ.');
@@ -79,10 +90,10 @@ async function learningApi(request, env, path, owner) {
   if ((old?.updated_at || 0) !== data.previousUpdatedAt) {
     // A repeated request whose reply was lost must not advance the interval twice.
     needed(old && old.previous_updated_at === data.previousUpdatedAt && old.rating === data.rating, conflict, 409);
-    return json(learningStatus(lesson.cards, progressRows, now));
+    return json(learningStatus(lesson.cards, progressRows, dueBefore));
   }
   const stamp = Math.max(now, data.previousUpdatedAt + 1);
-  const {stage, due} = reviewSchedule(old, data.rating, now);
+  const {stage, due} = reviewSchedule(old, data.rating, now, dueBefore);
   const write = old
     ? sql('UPDATE learning_cards SET rating=?,stage=?,due_at=?,updated_at=?,previous_updated_at=? WHERE owner=? AND chapter=? AND card=? AND updated_at=?',
       data.rating,stage,due,stamp,data.previousUpdatedAt,owner,id,data.cardId,data.previousUpdatedAt)
@@ -93,5 +104,5 @@ async function learningApi(request, env, path, owner) {
     const concurrent = latest.results.find(row => row.card === data.cardId);
     needed(concurrent?.rating === data.rating && concurrent.previous_updated_at === data.previousUpdatedAt, conflict, 409);
   }
-  return json(learningStatus(lesson.cards, latest.results, stamp));
+  return json(learningStatus(lesson.cards, latest.results, Math.max(stamp, dueBefore)));
 }

@@ -2,7 +2,12 @@
 // by writing an old copy of a shared outbox. Only confirmed keys are removed.
 function attemptEditId() {
   if(crypto.randomUUID) return crypto.randomUUID();
-  return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  // Plain http (a LAN address) has no randomUUID: build the same 8-4-4-4-12
+  // version-4 shape, which the editorial notes API checks.
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  bytes[6]=bytes[6]&15|64;bytes[8]=bytes[8]&63|128;
+  const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
 }
 const attemptWriter=attemptEditId();
 let attemptOperationIndex=0;
@@ -180,6 +185,9 @@ async function flushAttempt(session) {
         if(location.hash==='#attempt/'+prior.id && activeAttempt?.id===prior.id) {
           activeAttempt=session.attempt;
           if(saved.finished) {
+            // The submit is done: the result view must not draw its review
+            // controls as "still submitting" (disabled until a reload).
+            session.finishing=false;
             drawAttempt(saved);
             main.focus({preventScroll:true});
             window.scrollTo(0,0);

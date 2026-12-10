@@ -1,7 +1,9 @@
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store'}});
 const uid = () => crypto.randomUUID();
 const parse = JSON.parse;
-const selectedIds = value => Array.isArray(value) ? value : !value ? [] : typeof value==='string' && value.startsWith('[') ? parse(value) : [value];
+// A malformed "[..." string from a client is just an unknown option ID.
+const pickList = value => { try { const list = parse(value); return Array.isArray(list) ? list : [value]; } catch { return [value]; } };
+const selectedIds = value => Array.isArray(value) ? value : !value ? [] : typeof value==='string' && value.startsWith('[') ? pickList(value) : [value];
 const matchesAnswer = (answer, correct) => {
   const a=selectedIds(answer), b=selectedIds(correct);
   return a.length===b.length && a.length>0 && a.every(id=>b.includes(id));
@@ -9,6 +11,25 @@ const matchesAnswer = (answer, correct) => {
 const decodedCorrect = value => selectedIds(value).length>1 ? selectedIds(value) : value;
 const needed = (condition, message, status = 400) => { if (!condition) throw Object.assign(new Error(message), {status}); };
 const str = (value, max = 16000) => typeof value === 'string' ? value.trim().slice(0,max) : '';
+// Imported/edited question text is refused, not cut, when it is too long.
+const textWithin = (value, max, label) => {
+  if (typeof value !== 'string') return '';
+  const text = value.trim();
+  needed(text.length <= max, label+' vượt giới hạn '+max+' ký tự; chưa lưu, không cắt bớt.');
+  return text;
+};
+const invalidInput = 'Dữ liệu gửi lên không hợp lệ.';
+// Malformed JSON, null, primitives (and arrays unless allowed) are the
+// client's mistake: 400 with one message, never a 500.
+async function jsonBody(request, allowList = false) {
+  let data;
+  try { data = await request.json(); } catch { needed(false, invalidInput); }
+  needed(data !== null && typeof data === 'object' && (allowList || !Array.isArray(data)), invalidInput);
+  return data;
+}
+async function formBody(request) {
+  try { return await request.formData(); } catch { needed(false, invalidInput); }
+}
 const norm = value => value.normalize('NFC').toLocaleLowerCase('vi').replace(/\s+/g,' ');
 const list = async statement => (await statement.all()).results;
 const shuffle = items => {
@@ -19,11 +40,15 @@ const shuffle = items => {
   }
   return result;
 };
-const seed = [
-  ['history','Lịch sử Đảng Cộng sản Việt Nam',['Chương 1. Đảng Cộng sản Việt Nam ra đời và lãnh đạo đấu tranh giành chính quyền','Chương 2. Lãnh đạo hai cuộc kháng chiến và hoàn thành giải phóng dân tộc','Chương 3. Lãnh đạo xây dựng, bảo vệ Tổ quốc và thực hiện đổi mới']],
-  ['lan','Công nghệ mạng LAN',Array.from({length:9},(_,i)=>'Chương '+(i+1))],
-  ['distributed','Phát triển ứng dụng phân tán',['Chương 1. Tổng quan hệ thống và các mô hình trao đổi thông điệp (MEP)']]
-];
+// "Tất cả": each tier in proportion to its pool (rounded, within what
+// exists), shuffled within the tier, main questions before extra ones.
+function tierPick(questions, count) {
+  const main=shuffle(questions.filter(q=>q.tier==='main')), extra=shuffle(questions.filter(q=>q.tier!=='main'));
+  const total=Math.min(count,questions.length);
+  const mainShare=Math.min(main.length,Math.round(total*main.length/questions.length));
+  const extraShare=Math.min(extra.length,total-mainShare);
+  return [...main.slice(0,total-extraShare),...extra.slice(0,extraShare)];
+}
 // Binary questions use their fixed labels as options, including in saved quizzes.
 function truthPair(options) {
   return options.length === 2 && ['Đúng','Sai'].every(label => options.some(option => option.text === label));
@@ -67,9 +92,11 @@ function requestUser(request,env) {
 async function learnerState(request,env,owner,compact) {
   const db=env.DB, sql=(query,...args)=>db.prepare(query).bind(...args);
   const {email,isAdmin}=requestUser(request,env);
-  await ensureCourseContent(env);
+  // The content import creates the subjects and chapters; a failed import
+  // still serves what is stored (and is retried by the next request).
+  await ensureCourseContentOrLog(env);
   // One D1 batch = one round trip for the whole catalog and learner state.
-  const readState = async () => (await db.batch([
+  const rows = (await db.batch([
     sql('SELECT * FROM subjects ORDER BY rowid'),sql('SELECT * FROM chapters ORDER BY position,rowid'),
     sql(`SELECT id,chapter,kind,tier,prompt,code,
       CASE WHEN json_extract(options,'$.format')='trueFalseGroup' THEN 1 WHEN json_array_length(options)=2
@@ -86,14 +113,6 @@ async function learnerState(request,env,owner,compact) {
       ${progressColumns(compact)} FROM attempts WHERE owner=? ORDER BY created DESC,rowid DESC`,owner),
     sql('SELECT question,learned,status,viewed_at,answered_at,updated_at FROM essays WHERE owner=?',owner),sql('SELECT name FROM profiles WHERE id=?',owner)
   ])).map(result => result.results || []);
-  let rows = await readState();
-  if (!rows[0].some(subject => subject.id === 'lan')) {
-    await db.batch(seed.flatMap(([id,title,chapters]) => [
-      sql('INSERT OR IGNORE INTO subjects (id,title) VALUES (?,?)',id,title),
-      ...chapters.map((name,i) => sql('INSERT OR IGNORE INTO chapters (id,subject,title) VALUES (?,?,?)',id+'-'+(i+1),id,name))
-    ]));
-    rows = await readState();
-  }
   const [subjects,chapters,questions,documents,history,essays,[profile]] = rows;
   let name = request.headers.get('oai-authenticated-user-full-name') || '';
   if (request.headers.get('oai-authenticated-user-full-name-encoding') === 'percent-encoded-utf-8') {
@@ -134,7 +153,7 @@ async function api(request, env, path, owner) {
     if(id && method==='POST') {
       const doc=sourceDocuments().find(d=>d.id===id);
       needed(doc,'Tài liệu này không có trong danh sách tệp nguồn.',404);
-      const file=(await request.formData()).get('file');
+      const file=(await formBody(request)).get('file');
       needed(file instanceof File && file.size>0,'Chọn tệp gốc của tài liệu.');
       const result=await storeSourceDocument(env,doc,await file.arrayBuffer());
       needed(!result.error,result.error,result.status);
@@ -145,7 +164,7 @@ async function api(request, env, path, owner) {
   if(group==='learning') return learningApi(request,env,path,owner);
   const extended=await studyApi(request,env,path,owner,isAdmin);
   if(extended) return extended;
-  const body = () => request.json();
+  const body = () => jsonBody(request);
   const chaptersExist = async chapter => needed(await sql('SELECT id FROM chapters WHERE id=?',chapter).first(),'Chương không tồn tại.',404);
   if (path === 'state' && method === 'GET') {
     const compact=new URL(request.url).searchParams.get('compact')==='1';
@@ -162,7 +181,7 @@ async function api(request, env, path, owner) {
     needed(title,'Hãy nhập tên.');
     if (path === 'subjects') await sql('INSERT INTO subjects (id,title) VALUES (?,?)',uid(),title).run();
     else {
-      needed(await sql('SELECT id FROM subjects WHERE id=?',data.subject).first(),'Môn học không tồn tại.');
+      needed(typeof data.subject==='string' && await sql('SELECT id FROM subjects WHERE id=?',data.subject).first(),'Môn học không tồn tại.');
       await sql('INSERT INTO chapters (id,subject,title,position) VALUES (?,?,?,(SELECT COALESCE(MAX(position),-1)+1 FROM chapters WHERE subject=?))',uid(),data.subject,title,data.subject).run();
     }
     return json({ok:true});
@@ -174,12 +193,21 @@ async function api(request, env, path, owner) {
   if ((path==='bank'||path==='bank/preview')&&method==='POST') return importBankRecords(request,db,path==='bank/preview');
   const [,id] = path.split('/');
   if (group === 'bank' && id && method === 'DELETE') {
-    await sql('DELETE FROM questions WHERE id=?',id).run();
-    return json({ok:true});
+    // One round trip: archive the row in the edit history, leave a marker so
+    // a later content revision does not re-create it, and remove learners'
+    // essay drafts explicitly (D1 would cascade them silently) to count them.
+    const now=Date.now();
+    const [,,drafts,removed]=await db.batch([
+      sql('INSERT INTO question_edits (id,question,created,reason,previous_json) SELECT ?,id,?,?,'+questionArchiveSQL+' FROM questions WHERE id=?',uid(),now,'Chủ trang đã xóa câu hỏi.',id),
+      sql('INSERT OR IGNORE INTO content_imports (revision,imported_at) SELECT ?,? WHERE EXISTS (SELECT 1 FROM questions WHERE id=?)','deleted-question:'+id,now,id),
+      sql('DELETE FROM essays WHERE question=?',id),
+      sql('DELETE FROM questions WHERE id=?',id)
+    ]);
+    return json({ok:true,deleted:removed.meta?.changes||0,learnerRecords:drafts.meta?.changes||0});
   }
   if (path==='attempt' && method==='POST') {
     const data=await body();
-    needed(['practice','exam','review'].includes(data.mode) && ['main','extra','all'].includes(data.tier) && Number.isInteger(data.count) && data.count>=1 && data.count<=100,'Cấu hình bài làm không hợp lệ.');
+    needed(typeof data.chapter==='string' && ['practice','exam','review'].includes(data.mode) && ['main','extra','all'].includes(data.tier) && Number.isInteger(data.count) && data.count>=1 && data.count<=100,'Cấu hình bài làm không hợp lệ.');
     if (data.mode==='exam') needed(Number.isInteger(data.minutes) && data.minutes>=1 && data.minutes<=180,'Thời gian thi từ 1 đến 180 phút.');
     if (Array.isArray(data.ids)) needed(data.previous,'Cần chọn bài để ôn lại.');
     // Optional explicit question list (self-test "Luyện lại các câu đoán sai"):
@@ -206,12 +234,20 @@ async function api(request, env, path, owner) {
       needed(qs.length===wanted.size,'Có câu hỏi không thuộc chương này.');
     } else if (data.tier!=='all') qs=qs.filter(q=>q.tier===data.tier);
     needed(qs.length,'Chương này chưa có câu hỏi phù hợp.');
-    const pick=data.tier==='all'&&!data.ids ? [...shuffle(qs.filter(q=>q.tier==='main')),...shuffle(qs.filter(q=>q.tier==='extra'))] : shuffle(qs);
+    // Explicit lists (wrong answers of a previous attempt, a self-test) keep
+    // a plain shuffle; "Tất cả" mixes tiers in proportion, main first.
+    const ordered=data.tier==='all' && !Array.isArray(data.ids) && !Array.isArray(data.questionIds);
+    const pick=ordered ? tierPick(qs,data.count) : shuffle(qs).slice(0,data.count);
     // Options are shuffled as whole {id,text} objects: the key stays on the option ID.
-    const items=shuffle(pick.slice(0,data.count)).map(q=>({...showChoices(q,true),sources:parse(q.sources)}));
+    const items=pick.map(q=>({...showChoices(q,true),sources:parse(q.sources)}));
     if (previous) {
       const prior=parse(previous.items);
-      if(items.length>1 && items.every((q,i)=>q.id===prior[i]?.id)) items.push(items.shift());
+      if(items.length>1 && items.every((q,i)=>q.id===prior[i]?.id)) {
+        // A repeated order is rotated; "Tất cả" rotates within each tier.
+        const mains=ordered ? items.filter(q=>q.tier==='main').length : items.length;
+        const rotate=(from,to)=>{ if(to-from>1) items.splice(to-1,0,items.splice(from,1)[0]); };
+        rotate(0,mains); rotate(mains,items.length);
+      }
       for(const q of items) {
         const old=prior.find(x=>x.id===q.id);
         if(old && !q.parts && !truthPair(q.options) && q.options.every((o,i)=>o.id===old.options[i]?.id)) q.options.push(q.options.shift());
@@ -220,6 +256,8 @@ async function api(request, env, path, owner) {
     const attempt=uid(), now=Date.now(), deadline=data.mode==='exam'?now+data.minutes*60000:null;
     const grouped=items.filter(q=>q.parts);
     const config=JSON.stringify({chapter:data.chapter,tier:data.tier,mode:data.mode,count:data.count,minutes:data.minutes,
+      // Kept so that "Làm lại bài" can ask for the same questions again.
+      ...(Array.isArray(data.questionIds) ? {questionIds:data.questionIds} : {}),
       ...(grouped.length ? {partCounts:Object.fromEntries(grouped.map(q=>[q.id,q.parts.length]))} : {})});
     await sql('INSERT INTO attempts (id,owner,chapter,created,deadline,config,items) VALUES (?,?,?,?,?,?,?)',attempt,owner,data.chapter,now,deadline,config,JSON.stringify(items)).run();
     // Return the new attempt so the browser can open it without a second request.
@@ -240,7 +278,8 @@ async function api(request, env, path, owner) {
       }
       const changes=Array.isArray(payload.changes)?payload.changes:[payload];
       needed(changes.length>0 && changes.length<=100,'Mỗi lượt lưu tối đa 100 câu.');
-      const items=parse(entry.items), updates=[];
+      needed(changes.every(change=>change && typeof change==='object'),invalidInput);
+      const items=parse(entry.items), updates=[], stored=parse(entry.answers);
       for(const {question,option,flag,checked} of changes) {
         const q=items.find(q=>q.id===question);
         needed(q,'Câu hỏi không thuộc bài làm.');
@@ -257,7 +296,14 @@ async function api(request, env, path, owner) {
               '$."'+question+'"',JSON.stringify(selected),...(checked?[checkPath]:[]),id,owner,Date.now(),checkPath));
             if (checked || parse(entry.config).checked?.[question]) fullResponse=true;
           } else {
-            updates.push(sql('UPDATE attempts SET answers=json_set(answers,?,json(?)) WHERE id=? AND owner=? AND finished IS NULL AND (deadline IS NULL OR deadline>?)','$."'+question+'"',JSON.stringify(option),id,owner,Date.now()));
+            // Practice: the first answer to a single-answer question is final,
+            // as in the sync path; the guard also covers another tab's answer.
+            const lockable=parse(entry.config).mode!=='exam' && selectedIds(q.correct).length===1;
+            const answerPath='$."'+question+'"';
+            if (lockable && selectedIds(stored[question]).length) {
+              if (!comparePicks(stored[question],option)) fullResponse=true;
+            } else updates.push(sql('UPDATE attempts SET answers=json_set(answers,?,json(?)) WHERE id=? AND owner=? AND finished IS NULL AND (deadline IS NULL OR deadline>?)'+(lockable ? " AND COALESCE(json_extract(answers,?),'') IN ('','[]')" : ''),
+              answerPath,JSON.stringify(option),id,owner,Date.now(),...(lockable ? [answerPath] : [])));
           }
         }
         if (typeof flag==='boolean') {
@@ -297,7 +343,8 @@ async function api(request, env, path, owner) {
     return json(publicAttempt(entry));
   }
   if (path==='documents' && method==='POST') {
-    const form=await request.formData(), file=form.get('file'), chapter=form.get('chapter'), title=str(form.get('title'),180), existing=form.get('id');
+    const form=await formBody(request), file=form.get('file'), chapter=form.get('chapter'), title=str(form.get('title'),180), existing=form.get('id');
+    needed(typeof chapter==='string' && (existing===null || typeof existing==='string'),invalidInput);
     await chaptersExist(chapter);
     const ext=file?.name?.split('.').pop().toLowerCase();
     needed(title && file instanceof File && file.size>0 && file.size<=15*1024*1024 && Object.hasOwn(fileKinds,ext),'Chọn tài liệu hợp lệ, tối đa 15 MB.');
@@ -376,6 +423,8 @@ export default {async fetch(request,env,ctx) {
     return new Response('Không tìm thấy trang.',{status:404});
   } catch(error) {
     if(error.status) return json({error:error.message},error.status);
+    // JSON.parse of something the client sent (the body or a JSON string field).
+    if(error instanceof SyntaxError) return json({error:invalidInput},400);
     if(String(error).includes('UNIQUE constraint')) return json({error:'Tên hoặc câu hỏi này đã có trong cùng nhóm.'},409);
     console.error(error);
     return json({error:'Không thể lưu hoặc tải dữ liệu. Hãy thử lại.'},500);

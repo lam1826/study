@@ -1,6 +1,7 @@
 // Checks the pure display helpers in web/answer-key.js against the real course
 // content: answer letters after shuffling, explanation splitting, and essay
-// sections that must not lose any text.
+// sections that must not lose any text. Also the DOM-free helpers of the
+// learner views (retry requests, search keys, IDs, learning days, headings).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -137,3 +138,63 @@ same(noteParts('Lý do chính. Lưu ý: đây là ghi chú.'), [{kind:'text', te
 same(noteParts('Lưu ý: chỉ có ghi chú.'), [{kind:'note', text:'Lưu ý: chỉ có ghi chú.'}]);
 same(noteParts('Không lưu ý gì ở đây: chữ thường.'), [{kind:'text', text:'Không lưu ý gì ở đây: chữ thường.'}]);
 console.log('PASS: "Lưu ý" notes split from ' + quizParagraphs + ' paragraphs of 191 quiz explanations (9 notes: 2 "Lưu ý:" + 7 question-bank warnings) and ' + essayParagraphs + ' paragraphs of 228 essay answers without losing text.');
+
+// 5. Repeating a finished attempt ("Làm lại bài", "Luyện lại câu chưa đúng").
+const {retryRequest, searchKey, attemptExpired} = helpers;
+const items = ['q1', 'q2', 'q3'].map(id => ({id, correct:id + '-a', options:[{id:id + '-a'}, {id:id + '-b'}]}));
+const finished = (config, answers = {q1:'q1-a', q2:'q2-b'}) => ({id:'old', chapter:'lan-1', items, answers, config});
+// A review attempt (even a perfect one) repeats its own questions as practice.
+same(retryRequest(finished({mode:'review', tier:'main', count:20}), false),
+  {chapter:'lan-1', tier:'main', previous:'old', mode:'practice', count:3, questionIds:['q1', 'q2', 'q3']});
+// A drill of listed questions repeats the same list; deleted questions are left out.
+same(retryRequest(finished({mode:'practice', tier:'all', count:3, questionIds:['q1', 'q2', 'q3']}), false, id => id !== 'q2'),
+  {chapter:'lan-1', tier:'all', previous:'old', mode:'practice', count:2, questionIds:['q1', 'q3']});
+// Ordinary practice and exams draw again from the chapter with the same settings.
+same(retryRequest(finished({mode:'practice', tier:'extra', count:20}), false), {chapter:'lan-1', tier:'extra', previous:'old', mode:'practice', count:20});
+same(retryRequest(finished({mode:'exam', tier:'all', count:10, minutes:15}), false), {chapter:'lan-1', tier:'all', previous:'old', mode:'exam', count:10, minutes:15});
+// Missed questions (wrong or unanswered) become an explicit list, so repeating
+// that drill keeps them; an unknown (retired) ID lets the server map old IDs.
+same(retryRequest(finished({mode:'exam', tier:'all', count:3, minutes:5}), true), {chapter:'lan-1', tier:'all', previous:'old', mode:'practice', count:2, questionIds:['q2', 'q3']});
+same(retryRequest(finished({mode:'practice', tier:'all', count:3}), true, id => id !== 'q3'), {chapter:'lan-1', tier:'all', previous:'old', mode:'practice', ids:[], count:3});
+// Every request stays within the server's rules: no review with a list, count = list size.
+for (const config of [{mode:'review', tier:'all', count:5}, {mode:'practice', tier:'all', count:3, questionIds:['q1']}])
+  for (const wrong of [false, true]) {
+    const body = retryRequest(finished(config), wrong);
+    assert.notEqual(body.mode, 'review');
+    if (body.questionIds) { assert.equal(body.count, body.questionIds.length); assert.ok(!body.ids); }
+  }
+console.log('PASS: retrying a review or a listed drill repeats its questions as practice; other attempts keep their settings.');
+
+// 6. Search ignores accents and case in both Unicode forms; expired exams.
+assert.ok(searchKey('Phân tán dữ liệu'.normalize('NFD')).includes(searchKey('phan tan')));
+assert.ok(searchKey('Đảng'.normalize('NFC')).includes(searchKey('dang')));
+assert.equal(searchKey('Ôn TẬP'), searchKey('on tap'));
+assert.ok(attemptExpired({finished:null, deadline:1000}, 1000));
+assert.ok(!attemptExpired({finished:null, deadline:2000}, 1000));
+assert.ok(!attemptExpired({finished:900, deadline:1000}, 5000));
+assert.ok(!attemptExpired({finished:null, deadline:null}, 5000));
+console.log('PASS: accent-free search keys (NFC and NFD) and expired-exam detection.');
+
+// 7. IDs without crypto.randomUUID (plain http on a LAN) keep the UUID shape
+// the editorial API requires; learning reviews follow the local calendar day.
+const sync = {crypto:{getRandomValues:array => globalThis.crypto.getRandomValues(array)}};
+vm.createContext(sync);
+vm.runInContext(readFileSync('web/attempt-sync.js', 'utf8'), sync);
+for (let i = 0; i < 50; i++) assert.match(sync.attemptEditId(), /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);
+const learn = {};
+vm.createContext(learn);
+vm.runInContext(readFileSync('web/learn.js', 'utf8'), learn);
+const afternoon = new Date(2026, 11, 10, 15, 30).getTime();
+assert.equal(learn.learnDayEnd(afternoon), new Date(2026, 11, 10, 23, 59, 59, 999).getTime());
+assert.equal(learn.learnDayEnd(new Date(2026, 11, 31, 0, 0).getTime()), new Date(2027, 0, 1).getTime() - 1);
+console.log('PASS: fallback IDs match the UUID format; "due today" ends at the local midnight.');
+
+// 8. Answer sub-headings sit one level below the block they are in.
+const study = {esc:value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]))};
+vm.createContext(study);
+vm.runInContext(readFileSync('web/study.js', 'utf8'), study);
+assert.match(study.richAnswer('**Ý chính**\nNội dung'), /^<h4 class="answer-subhead">Ý chính<\/h4><p>Nội dung<\/p>$/);
+assert.match(study.richAnswer('**Ý chính**', 2), /^<h3 class="answer-subhead">/);
+assert.match(study.richAnswer('### Mục\n#### Ý nhỏ', 4), /^<h4>Mục<\/h4><h5>Ý nhỏ<\/h5>$/);
+assert.equal(vm.runInContext('studyStatuses.review', study), 'Cần ôn lại');
+console.log('PASS: answer sub-headings follow their block level.');

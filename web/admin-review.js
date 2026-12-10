@@ -1,9 +1,9 @@
 function mountImportPreview(){
-  const form=main.querySelector('#import'),output=form.querySelector('.import-preview'),confirm=form.querySelector('[data-apply-import]');
+  const form=main.querySelector('#import'),output=form.querySelector('.import-preview'),applyButton=form.querySelector('[data-apply-import]');
   let run=0,ready=null,page=0;
-  function reset(){run++;ready=null;page=0;confirm.hidden=true;output.replaceChildren();}
+  function reset(){run++;ready=null;page=0;applyButton.hidden=true;output.replaceChildren();}
   form.addEventListener('change',event=>{if(event.target.name==='chapter'||event.target.name==='file')reset();});
-  function render(){
+  function drawPreview(){
     const {records,rows}=ready;
     const count=status=>rows.filter(row=>row.status===status).length;
     output.innerHTML='<p role="status"><strong>'+records.length+' câu gốc · '+records.reduce((sum,q)=>sum+(Array.isArray(q?.parts)?q.parts.length:0),0)+' ý trong nhóm</strong><br>'+count('ready')+' câu sẽ thêm · '+count('duplicate')+' câu trùng · '+count('invalid')+' câu cần sửa.</p>';
@@ -32,17 +32,18 @@ function mountImportPreview(){
       const pager=document.createElement('div');pager.className='pager';
       for(const [label,change] of [['Trang trước',-1],['Trang sau',1]]){
         const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=page+change<0||(page+change)*20>=rows.length;
-        b.onclick=()=>{page+=change;render();};pager.append(b);
+        b.onclick=()=>{page+=change;drawPreview();};pager.append(b);
       }
       output.append(pager);
     }
-    confirm.hidden=count('ready')===0||count('invalid')>0;
-    confirm.textContent='Xác nhận nhập '+count('ready')+' câu';
+    // Valid rows can be imported while the rows that need fixing are skipped.
+    applyButton.hidden=count('ready')===0;
+    applyButton.textContent=count('invalid')?'Nhập '+count('ready')+' câu hợp lệ, bỏ qua '+count('invalid')+' câu cần sửa':'Xác nhận nhập '+count('ready')+' câu';
   }
   async function preview(records){
     const generation=++run;
     if(!Array.isArray(records)||!records.length)throw new Error('Tệp JSON cần chứa danh sách câu hỏi.');
-    ready=null;confirm.hidden=true;output.textContent='Đang kiểm tra câu hỏi…';
+    ready=null;applyButton.hidden=true;output.textContent='Đang kiểm tra câu hỏi…';
     const rows=[],seen=new Set();
     for(let i=0;i<records.length;i+=100){
       const response=await api('bank/preview',records.slice(i,i+100));if(generation!==run)return;
@@ -51,23 +52,26 @@ function mountImportPreview(){
         if(row.key)seen.add(row.key);rows.push(row);
       }
     }
-    ready={rows,records};page=Math.min(page,Math.floor((records.length-1)/20));render();
+    ready={rows,records};page=Math.min(page,Math.floor((records.length-1)/20));drawPreview();
   }
+  // Errors show in the preview box, where the owner is looking, not in a toast.
+  const showError=message=>{const p=document.createElement('p');p.setAttribute('role','alert');p.className='form-error';p.textContent=message;output.replaceChildren(p);};
   submit('#import',async data=>{
     let records;
-    try{records=JSON.parse(await data.get('file').text());}catch{throw new Error('Tệp JSON không hợp lệ.');}
+    try{records=JSON.parse(await data.get('file').text());}catch(error){reset();showError('Tệp JSON không hợp lệ: '+error.message);return;}
     if(data.get('chapter')&&Array.isArray(records))records=records.map(q=>q&&typeof q==='object'?{...q,chapter:data.get('chapter'),sources:q.chapter===data.get('chapter')?q.sources:[]}:q);
-    try{await preview(records);}catch(error){output.textContent=error.message;throw error;}
+    try{await preview(records);}catch(error){showError(error.message);}
   });
-  confirm.addEventListener('click',async()=>{
-    if(!ready||confirm.disabled||ready.rows.some(r=>r.status==='invalid'))return;
+  applyButton.addEventListener('click',async()=>{
+    if(!ready||applyButton.disabled)return;
     const data=ready.records.filter((_,i)=>ready.rows[i].status==='ready');
     const controls=[...form.querySelectorAll('button,input,select,textarea')];
     const disabled=controls.map(el=>el.disabled);controls.forEach(el=>el.disabled=true);
-    let saved=0;
+    let saved=0,duplicates=0;
     try{
-      for(let i=0;i<data.length;i+=100)saved+=(await api('bank',data.slice(i,i+100))).saved;
-      await refresh();toast('Đã thêm '+saved+' câu hỏi.');
+      for(let i=0;i<data.length;i+=100){const result=await api('bank',data.slice(i,i+100));saved+=Number(result.saved)||0;duplicates+=Number(result.duplicates)||0;}
+      const skipped=ready.rows.filter(r=>r.status==='invalid').length;
+      await refresh();toast('Đã nhập '+saved+' câu'+(duplicates?', bỏ qua '+duplicates+' câu trùng':'')+(skipped?', bỏ qua '+skipped+' câu cần sửa':'')+'.');
     }catch(error){output.insertAdjacentHTML('afterbegin','<p role="alert">'+esc(error.message)+' Các câu đã nhập sẽ được bỏ qua khi thử lại.</p>');}
     finally{controls.forEach((el,i)=>el.disabled=disabled[i]);}
   });

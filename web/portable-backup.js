@@ -89,6 +89,29 @@ async function importPortableBackup(file,status){
   }
   return api('backups/portable/import',{data,created,files:checks.files});
 }
+// A restore creates a checkpoint backup before its batch, so the list is
+// reloaded after success and after failure. Records the server skipped
+// (duplicates of existing content, or rows whose parent is missing) are listed.
+const restoreTables={subjects:'Môn học',chapters:'Chương',questions:'Câu hỏi',documents:'Tài liệu',attempts:'Bài làm',essays:'Bài tự luận',learning_cards:'Thẻ học',profiles:'Hồ sơ',question_edits:'Lịch sử sửa câu',editorial_flags:'Ghi chú kiểm tra'};
+async function restoreBackup(id){
+  let result,failure;
+  try{result=await api('backups/'+encodeURIComponent(id)+'/restore',{});}catch(error){failure=error;}
+  try{await refresh();}catch{}
+  const skipped=Number(result?.skipped)||0, rows=Array.isArray(result?.skippedRows)?result.skippedRows:[];
+  const message=failure?'Chưa khôi phục được: '+failure.message+' Danh sách bản sao đã được tải lại.':'Đã khôi phục dữ liệu'+(skipped?'; bỏ qua '+skipped+' bản ghi trùng hoặc thiếu mục cha.':'.');
+  const anchor=main.querySelector('#make-backup');
+  if(!anchor){toast(message);return;}
+  const box=document.createElement('div');box.className='restore-result';box.setAttribute('role',failure?'alert':'status');
+  const line=document.createElement('p');line.textContent=message;box.append(line);
+  if(rows.length){
+    const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
+    summary.textContent='Xem các bản ghi bị bỏ qua';
+    for(const row of rows){const item=document.createElement('li');item.textContent=(restoreTables[row?.table]||row?.table||'Bản ghi')+' · '+(row?.id??'')+' · '+(row?.reason==='parent'?'thiếu mục cha':'trùng với mục đang có');list.append(item);}
+    if(skipped>rows.length){const item=document.createElement('li');item.textContent='… và '+(skipped-rows.length)+' bản ghi khác.';list.append(item);}
+    details.append(summary,list);box.append(details);
+  }
+  anchor.after(box);
+}
 function bindPortableBackup(){
   const section=main.querySelector('#portable-backup-controls');
   const output=section.querySelector('[role=status]');
@@ -97,12 +120,22 @@ function bindPortableBackup(){
   const run=async task=>{
     if(busy)return;
     busy=true;
-    const controls=[...main.querySelectorAll('[data-portable],#choose-portable')];
+    const controls=[...main.querySelectorAll('[data-portable],#choose-portable,[data-restore],#make-backup')];
     controls.forEach(el=>el.disabled=true);
     try{await task();}catch(error){status(error.message||'Chưa hoàn tất. Hãy thử lại.');}
     finally{busy=false;controls.forEach(el=>el.disabled=false);}
   };
   for(const button of main.querySelectorAll('[data-portable]'))button.addEventListener('click',()=>run(()=>downloadPortableBackup(button.dataset.portable,status)));
+  // "Khôi phục" is handled only here (settingsPage loads this file for the owner):
+  // it shows skipped records and refreshes the backup list after success or failure.
+  section.closest('section')?.addEventListener('click',event=>{
+    const button=event.target.closest('[data-restore]');
+    if(!button)return;
+    event.stopPropagation();
+    if(busy||!confirm('Khôi phục dữ liệu trong bản sao? Hệ thống tạo điểm khôi phục trước khi thực hiện. Bản ghi trùng ID được thay bằng bản sao, trừ tiến độ học mới hơn; bản ghi trùng nội dung được bỏ qua.'))return;
+    main.querySelector('.restore-result')?.remove();
+    run(()=>restoreBackup(button.dataset.restore));
+  },true);
   const input=section.querySelector('input');
   section.querySelector('button').addEventListener('click',()=>input.click());
   input.addEventListener('change',()=>{const file=input.files[0];input.value='';if(file)run(async()=>{

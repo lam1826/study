@@ -176,9 +176,11 @@ assert.equal(Object.keys(manifest.files).length,catalog.documents.length+added.d
 assert.equal(manifest.data.questions.length,TOTAL);
 await call('api/essay/'+essay.id,'POST',{draft:'bị thay đổi',status:'learning'});
 await call('api/chapters/distributed-1','PATCH',{title:'Đổi sau sao lưu',overview:''});
-await call('api/backups/'+backup.id+'/restore','POST',{});
+const restoredNow=await call('api/backups/'+backup.id+'/restore','POST',{});
+assert.equal(restoredNow.skipped,0);
 assert.equal((await call('api/learning','GET',undefined,'learning-fixture')).chapters['requirements-1'].again,1);
-assert.equal((await call('api/essay/'+essay.id)).draft,longDraft.trim());
+// Learner work never moves backwards: the draft written after the backup stays.
+assert.equal((await call('api/essay/'+essay.id)).draft,'bị thay đổi');
 assert.equal((await call('api/state')).chapters.find(c=>c.id==='distributed-1').title,'Chương QA');
 const restoredDoc=sqlite.prepare('SELECT storage_key FROM documents WHERE id=?').get(source.documents[0].id);
 assert.equal(files.get(restoredDoc.storage_key),'original-file-'+source.documents[0].id);
@@ -516,3 +518,7 @@ await checkAttemptSync(call,binaryItem.id,matchItem.id);
 
 const {checkStudyEdits}=await import('./study-edits.mjs');
 await checkStudyEdits(call,await call('api/bank'));
+
+// Round 5 server fixes run on their own databases (foreign keys on, as in D1).
+const {checkRound5}=await import('./worker-round5.mjs');
+await checkRound5();

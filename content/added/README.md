@@ -38,6 +38,15 @@ Khi một chương có câu nâng cao, trang Trắc nghiệm tự hiện lựa c
    - `from`: ghi chú nơi lấy câu (không hiển thị).
 4. Chạy `npm run build`, `npm run check`, `npm test`, `npm run build`. `tests/added.mjs` báo lỗi nếu: sai chương, sai `tier`, phương án trùng, `correct` sai vị trí, thiếu lời giải hoặc dòng nguồn, hoặc **đề trùng với câu đã có trong chương** (website sẽ bỏ qua câu trùng).
 5. Triển khai. Lần chạy đầu sau triển khai, website tự nhập các câu mới **một lần** (mã phiên bản tính từ nội dung các tệp). Câu đã có cùng đề trong chương không bị ghi đè; muốn sửa câu đã nhập thì sửa trong trang Quản trị.
+6. Nếu có **tệp nguồn mới** (xem mục dưới): sau khi triển khai, chủ trang mở **Quản trị → Tài liệu → Tệp nguồn chờ tải lên** và chọn các tệp gốc. Tệp chưa tải lên thì chưa hiện trong thư viện; câu hỏi vẫn dùng được.
+
+## Tệp nguồn (tệp đề DOCX/PDF của chương)
+
+- Đặt tệp vào `content/source-documents/` và khai báo trong `index.json` → `documents`: `{"id": "lms-lan-4-20261202", "chapter": "lan-4", "filename": "<tên tệp>", "title": "…", "sha256": "<SHA-256 của tệp>"}`. Chỉ nhận `.docx` và `.pdf`.
+- `npm run build` kiểm tra tệp có đúng SHA-256, rồi chỉ đưa **dung lượng, SHA-256 và loại tệp** vào worker, **không** nhúng nội dung tệp. Nhờ vậy worker nhẹ (khoảng 2,5 MB thay vì hơn 5 MB) và không chạm giới hạn dung lượng khi thêm tài liệu.
+- Sau khi triển khai, website liệt kê các tệp đã khai báo mà chưa có tại **Quản trị → Tài liệu → Tệp nguồn chờ tải lên**. Chủ trang chọn tệp gốc (chọn nhiều tệp cùng lúc được, tên tệp không cần giống). Website chỉ lưu tệp có đúng dung lượng và SHA-256. Dịch vụ có `CONTENT_IMPORT_TOKEN` cũng có thể gửi tệp qua `PUT /api/content-import?id=<id>`.
+- Không đổi `sha256` của một `id` đã tải lên; tài liệu mới thì dùng `id` mới.
+- Chạy thử trên máy: `npm run dev` tự đăng ký các tệp này. Thêm `--pending-sources --admin` để thử màn tải lên.
 
 ## Lưu ý
 

@@ -125,6 +125,23 @@ async function api(request, env, path, owner) {
   const managesContent = group === 'bank' || (['subjects', 'chapters', 'documents'].includes(group) && method !== 'GET');
   if (managesContent) needed(isAdmin, 'Chỉ chủ website có quyền quản lý nội dung.', 403);
   if (method !== 'GET') needed(request.headers.get('Origin') === new URL(request.url).origin,'Yêu cầu phải đến từ trang ôn tập.',403);
+  if(group==='source-documents') {
+    // Owner-only: list the content's source files not on the site yet, or
+    // store one of them after checking its size and SHA-256.
+    needed(isAdmin,'Chỉ chủ website có quyền quản lý nội dung.',403);
+    const id=decodeURIComponent(path.split('/')[1]||'');
+    if(!id && method==='GET') return json({pending:await pendingSourceDocuments(env)});
+    if(id && method==='POST') {
+      const doc=sourceDocuments().find(d=>d.id===id);
+      needed(doc,'Tài liệu này không có trong danh sách tệp nguồn.',404);
+      const file=(await request.formData()).get('file');
+      needed(file instanceof File && file.size>0,'Chọn tệp gốc của tài liệu.');
+      const result=await storeSourceDocument(env,doc,await file.arrayBuffer());
+      needed(!result.error,result.error,result.status);
+      return json(result);
+    }
+    return json({error:'Không tìm thấy chức năng.'},404);
+  }
   if(group==='learning') return learningApi(request,env,path,owner);
   const extended=await studyApi(request,env,path,owner,isAdmin);
   if(extended) return extended;

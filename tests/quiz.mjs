@@ -61,12 +61,12 @@ const multi=bank.filter(q=>Array.isArray(q.correct));
 assert.equal(multi.length,MULTI);
 assert.equal(courseBank.filter(q=>q.kind==='quiz' && q.options.length===3).length,1);
 assert.ok(courseBank.every(q=>q.explanation && (q.sources.length || /Nguồn(?: đối chiếu)?: .+\.docx, câu \d+\./.test(q.explanation))));
-// Four import markers: course, reviewed explanations, essay guides, added questions.
-assert.equal(sqlite.prepare('SELECT count(*) AS n FROM content_imports').get().n,4+added.documents.length+1);
-for (const doc of added.documents) {
-  assert.ok(state.documents.some(row=>row.id===doc.id && row.chapter===doc.chapter));
-  assert.deepEqual(Buffer.from(files.get('sources/'+doc.sha256)),readFileSync('content/source-documents/'+doc.filename));
-}
+// Import markers: course, reviewed explanations, essay guides, added questions
+// and the source-question update. Source files have none: they are uploaded.
+assert.equal(sqlite.prepare('SELECT count(*) AS n FROM content_imports').get().n,4+1);
+const {checkSourceFiles}=await import('./source-files.mjs');
+await checkSourceFiles({call,worker,env:{DB:db,BUCKET:bucket,QUIZ_OWNER_EMAIL:'owner@example.test'},files,trips:()=>trips,added,course:catalog});
+console.log('PASS: '+added.documents.length+' source files stay out of the worker bundle (<3 MiB) and are stored only after an owner or token upload with matching size and SHA-256; the pending list costs one D1 round trip.');
 await call('api/state');
 assert.equal(sqlite.prepare('SELECT count(*) AS n FROM questions').get().n,TOTAL);
 // A complete chapter includes all seven types of saved option IDs regardless of order.
@@ -288,9 +288,14 @@ assert.deepEqual(JSON.parse(signedOutPage.match(/id="initial-state">(.*?)<\/scri
 for(const asset of [css,js,adminScript]){
   const res=await worker.fetch(new Request('https://example.test'+asset),{DB:db,BUCKET:bucket});
   assert.equal(res.status,200);assert.match(res.headers.get('cache-control'),/immutable/);
-  assert.ok((await res.text()).length>1000);
+  const text=await res.text();
+  assert.ok(text.length>1000);
+  assert.ok(!text.includes('\r'),'assets are built with LF line endings, so their names do not depend on the checkout');
 }
-console.log('PASS: the page streams its shell with immutable hashed CSS/JS and embeds the private state without answer keys.');
+assert.ok(!page.includes('\r'));
+// Only the hashed names are served (the page is never cached).
+for(const old of ['/app.js','/style.css']) assert.equal((await worker.fetch(new Request('https://example.test'+old),{DB:db,BUCKET:bucket})).status,404);
+console.log('PASS: the page streams its shell with immutable hashed CSS/JS (LF, hashed names only) and embeds the private state without answer keys.');
 // A fresh isolate checks all content revisions in one query before the state batch.
 const coldWorker=(await import('../dist/server/index.js?cold-isolate')).default;
 const coldBefore=trips;

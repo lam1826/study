@@ -41,28 +41,19 @@ async function importAddedQuestions(env) {
   }
   if (addedQuestions.chapters.length) await env.DB.batch(addedQuestions.chapters.map(c=>sql('INSERT OR IGNORE INTO chapters (id,subject,title) VALUES (?,?,?)',c.id,c.subject,c.title)));
   const chapters = new Set((await sql('SELECT id FROM chapters').all()).results.map(row=>row.id));
-  for (const doc of addedQuestions.documents || []) {
-    const marker = 'document-' + doc.id;
-    if (!chapters.has(doc.chapter) || await sql('SELECT revision FROM content_imports WHERE revision=?',marker).first()) continue;
-    const mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-    const key = 'sources/' + doc.sha256;
-    await env.BUCKET.put(key, Uint8Array.from(atob(doc.base64), letter => letter.charCodeAt(0)), {httpMetadata:{contentType:mime}});
-    await env.DB.batch([
-      sql('INSERT OR IGNORE INTO documents (id,chapter,title,filename,mime,storage_key) VALUES (?,?,?,?,?,?)',doc.id,doc.chapter,doc.title,doc.filename,mime,key),
-      sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',marker,Date.now())
-    ]);
-  }
-  // Source document IDs are kept as written: on a new database the files are
-  // imported after the content, and the pages skip IDs they cannot find.
+  // Source files are not part of the bundle (see sourceDocuments). Questions
+  // keep their source IDs as written: the pages skip IDs not uploaded yet.
   const statements = addedQuestions.questions.filter(q=>chapters.has(q.chapter)).map(q=>sql('INSERT INTO questions (id,chapter,kind,tier,prompt,normalized,explanation,options,correct,sources) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',
     q.id,q.chapter,q.kind,q.tier,q.prompt,q.normalized,q.explanation,JSON.stringify(q.parts ? {format:q.format,parts:q.parts,options:q.options} : q.options),Array.isArray(q.correct)?JSON.stringify(q.correct):q.correct,JSON.stringify(q.sources)));
   for(let start=0;start<statements.length;start+=50) await env.DB.batch(statements.slice(start,start+50));
   await applySourceQuestionUpdates(env);
-  // Correct known previous text only; preserve explanations edited by the owner.
-  for (const {id, previous} of addedQuestions.explanationCorrections) {
-    await sql('UPDATE questions SET explanation=? WHERE id=? AND explanation=?',courseExplanations[id],id,previous).run();
-  }
-  await sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',revision,Date.now()).run();
+  // Correct known previous text only; preserve explanations edited by the
+  // owner. All corrections and the revision marker share one round trip.
+  await env.DB.batch([
+    ...addedQuestions.explanationCorrections.filter(({id}) => Object.hasOwn(courseExplanations,id))
+      .map(({id, previous}) => sql('UPDATE questions SET explanation=? WHERE id=? AND explanation=?',courseExplanations[id],id,previous)),
+    sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',revision,Date.now())
+  ]);
 }
 async function applySourceQuestionUpdates(env) {
   const update = addedQuestions.questionUpdates;
@@ -91,6 +82,40 @@ async function applySourceQuestionUpdates(env) {
   statements.push(sql('INSERT OR IGNORE INTO content_imports VALUES (?,?)',marker,Date.now()));
   await env.DB.batch(statements);
 }
+// Source files named by the content (course.json and content/added/index.json).
+// The worker carries only their fingerprints: each file is uploaded once, by
+// the owner in Quản trị → Tài liệu or with the import token below, and stored
+// only if its size and SHA-256 match. Files from content/added keep the R2 key
+// the earlier bundled import used, so files already on the site still match.
+export function sourceDocuments() {
+  return [...courseContent.documents, ...(addedQuestions.documents || []).map(doc => ({...doc, storage_key:'sources/'+doc.sha256}))];
+}
+// Listed files whose chapter exists but which are not on the site yet.
+// One D1 round trip after the content import check.
+export async function pendingSourceDocuments(env) {
+  await ensureCourseContent(env);
+  const [present, chapters] = (await env.DB.batch([
+    env.DB.prepare('SELECT id FROM documents').bind(), env.DB.prepare('SELECT id,title FROM chapters').bind()
+  ])).map(result => result.results || []);
+  const stored = new Set(present.map(row => row.id)), titles = new Map(chapters.map(row => [row.id, row.title]));
+  return sourceDocuments().filter(doc => !stored.has(doc.id) && titles.has(doc.chapter))
+    .map(({id, chapter, title, filename, size, sha256}) => ({id, chapter, chapterTitle:titles.get(chapter), title, filename, size, sha256}));
+}
+// Returns {ok, id} or {error, status}; never stores a file that does not match.
+export async function storeSourceDocument(env, doc, bytes) {
+  if (bytes.byteLength !== doc.size) return {error:'Kích thước tệp không đúng.', status:400};
+  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
+  if (hash !== doc.sha256) return {error:'Nội dung tệp không khớp nguồn.', status:400};
+  await ensureCourseContent(env);
+  const [present, chapter] = (await env.DB.batch([
+    env.DB.prepare('SELECT id FROM documents WHERE id=?').bind(doc.id), env.DB.prepare('SELECT id FROM chapters WHERE id=?').bind(doc.chapter)
+  ])).map(result => result.results || []);
+  if (present.length) return {ok:true, id:doc.id, alreadyImported:true};
+  if (!chapter.length) return {error:'Chương của tài liệu chưa có trên website.', status:404};
+  await env.BUCKET.put(doc.storage_key, bytes, {httpMetadata:{contentType:doc.mime}});
+  await env.DB.prepare('INSERT OR IGNORE INTO documents (id,chapter,title,filename,mime,storage_key) VALUES (?,?,?,?,?,?)').bind(doc.id,doc.chapter,doc.title,doc.filename,doc.mime,doc.storage_key).run();
+  return {ok:true, id:doc.id, sha256:hash};
+}
 export async function importSourceDocument(request,env) {
   // No visitor impersonation: a dedicated service secret only authorizes these
   // exact source files, checked against their SHA-256 fingerprints.
@@ -101,19 +126,12 @@ export async function importSourceDocument(request,env) {
   for(let i=0;i<expected.length;i++) mismatch |= header.charCodeAt(i)^expected.charCodeAt(i);
   if(mismatch) return Response.json({error:'Không được phép.'},{status:403});
   const id = new URL(request.url).searchParams.get('id');
-  const doc = courseContent.documents.find(d=>d.id===id);
+  const doc = sourceDocuments().find(d=>d.id===id);
   if(!doc || request.method!=='PUT') return Response.json({error:'Tài liệu không hợp lệ.'},{status:400});
   const length = Number(request.headers.get('Content-Length'));
   if(length!==doc.size) return Response.json({error:'Kích thước tệp không đúng.'},{status:400});
-  const bytes = await request.arrayBuffer();
-  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
-  if(hash!==doc.sha256) return Response.json({error:'Nội dung tệp không khớp nguồn.'},{status:400});
-  await ensureCourseContent(env);
-  const present = await env.DB.prepare('SELECT id FROM documents WHERE id=?').bind(doc.id).first();
-  if(present) return Response.json({ok:true,id:doc.id,alreadyImported:true});
-  await env.BUCKET.put(doc.storage_key,bytes,{httpMetadata:{contentType:doc.mime}});
-  await env.DB.prepare('INSERT OR IGNORE INTO documents VALUES (?,?,?,?,?,?)').bind(doc.id,doc.chapter,doc.title,doc.filename,doc.mime,doc.storage_key).run();
-  return Response.json({ok:true,id:doc.id,sha256:hash});
+  const result = await storeSourceDocument(env, doc, await request.arrayBuffer());
+  return Response.json(result.error ? {error:result.error} : result, {status:result.status || 200});
 }
 
 async function updateExplanations(env) {

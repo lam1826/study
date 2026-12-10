@@ -5,6 +5,8 @@
 //   DEV_ADMIN=1 npm run dev          owner (admin) account
 //   DEV_DB_LATENCY_MS=120 npm run dev  add latency to every D1 round trip
 //   node scripts/dev.mjs --port=8788 --latency=120 --admin --db=.dev/x.sqlite
+//   --pending-sources leaves the content/added source files un-uploaded
+//   (try Quản trị → Tài liệu → Tệp nguồn chờ tải lên with --admin).
 //   --host=0.0.0.0 opens it to the local network (phone testing). Anyone on
 //   that network then acts as the test account; the default is this machine only.
 import http from 'node:http';
@@ -92,6 +94,19 @@ const course = JSON.parse(readFileSync('content/course.json', 'utf8'));
 for (const doc of course.documents) {
   sqlite.prepare('INSERT OR IGNORE INTO documents VALUES (?,?,?,?,?,?)').run(doc.id, doc.chapter, doc.title, doc.filename, doc.mime, doc.storage_key);
   if (!files.has(doc.storage_key)) files.set(doc.storage_key, 'Bản local không có tệp gốc: ' + doc.filename);
+}
+// Source files of content/added are committed, so register the real files
+// (the hosted site gets them from the owner in Quản trị → Tài liệu).
+// --pending-sources (or DEV_PENDING_SOURCES=1) leaves them waiting instead,
+// to try that upload screen with DEV_ADMIN=1.
+if (!process.argv.includes('--pending-sources') && process.env.DEV_PENDING_SOURCES !== '1') {
+  const sourceTypes = {docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', pdf:'application/pdf'};
+  for (const doc of JSON.parse(readFileSync('content/added/index.json', 'utf8')).documents || []) {
+    const key = 'sources/' + doc.sha256;
+    if (!sqlite.prepare('SELECT 1 FROM chapters WHERE id=?').get(doc.chapter)) continue;
+    sqlite.prepare('INSERT OR IGNORE INTO documents VALUES (?,?,?,?,?,?)').run(doc.id, doc.chapter, doc.title, doc.filename, sourceTypes[doc.filename.split('.').pop().toLowerCase()], key);
+    if (!files.has(key)) files.set(key, new Uint8Array(readFileSync('content/source-documents/' + doc.filename)));
+  }
 }
 
 http.createServer(async (req, res) => {

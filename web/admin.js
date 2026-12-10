@@ -51,6 +51,56 @@ function editGroupedQuestion(q) {
     toast('Đã lưu câu hỏi.');
   });
 }
+// Source files named by the content but not on the site yet: the worker only
+// knows each file's size and SHA-256. The owner picks the original files
+// (several at once); each is matched by its SHA-256 and uploaded to its entry.
+// The outcome of the last upload survives the re-render that follows it.
+let sourceUploadLines=[];
+function mountSourceUploads(box) {
+  let loaded=false;
+  const sizeText=bytes=>bytes>=1048576?(bytes/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(bytes/1024))+' KB';
+  const fingerprint=async file=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');
+  const results=()=>sourceUploadLines.map(([name,text,ok])=>`<li class="${ok?'is-saved':'is-refused'}"><strong>${esc(name)}</strong>: ${esc(text)}</li>`).join('');
+  return async function load() {
+    if(loaded) return;
+    loaded=true;
+    let pending;
+    try {({pending}=await api('source-documents'));}
+    catch(error) {loaded=false;box.hidden=false;box.innerHTML=`<p class="muted">${esc(error.message)}</p>`;return;}
+    if(!box.isConnected) return;
+    // Show the last upload's outcome once (it may come from before a refresh).
+    const previous=results();
+    sourceUploadLines=[];
+    box.hidden=!pending.length && !previous;
+    box.innerHTML=(pending.length?`<h3>Tệp nguồn chờ tải lên <span class="badge">${pending.length}</span></h3>
+      <p class="muted">Nội dung đã khai báo các tệp này nhưng website chưa có tệp. Chọn các tệp gốc, có thể chọn nhiều tệp cùng lúc. Website chỉ lưu tệp có đúng dung lượng và mã SHA-256.</p>
+      <ul class="source-pending-list">${pending.map(d=>`<li><strong>${esc(d.filename)}</strong><small>${esc(d.chapterTitle)} · ${sizeText(d.size)}</small></li>`).join('')}</ul>
+      ${field('Tệp gốc',`<input type="file" multiple data-source-files accept=".docx,.pdf">`)}`
+      :'<h3>Tệp nguồn</h3><p class="muted">Website đã có đủ tệp nguồn của nội dung.</p>')
+      +`<ul class="source-results" aria-live="polite">${previous}</ul>`;
+    const picker=box.querySelector('[data-source-files]');
+    picker?.addEventListener('change',async()=>{
+      const waiting=new Map(pending.map(d=>[d.sha256,d])), list=box.querySelector('.source-results');
+      let saved=0;
+      sourceUploadLines=[];
+      picker.disabled=true;
+      for(const file of picker.files) {
+        const doc=waiting.get(await fingerprint(file));
+        if(!doc) {sourceUploadLines.push([file.name,'không khớp tệp nào đang chờ (khác nội dung hoặc đã có trên website).',false]);list.innerHTML=results();continue;}
+        sourceUploadLines.push([file.name,'đang tải lên…',true]);list.innerHTML=results();
+        try {
+          const form=new FormData();form.append('file',file);
+          await api('source-documents/'+encodeURIComponent(doc.id),form);
+          waiting.delete(doc.sha256);saved++;
+          sourceUploadLines[sourceUploadLines.length-1]=[file.name,'đã lưu vào '+doc.title+'.',true];
+        } catch(error) {sourceUploadLines[sourceUploadLines.length-1]=[file.name,error.message,false];}
+        list.innerHTML=results();
+      }
+      picker.disabled=false;picker.value='';
+      if(saved) {toast('Đã lưu '+saved+' tệp nguồn.');await refresh();}
+    });
+  };
+}
 async function admin(id,generation,initial) {
   if (!state.user.isAdmin) {
     main.innerHTML = empty('Chỉ chủ website có quyền quản lý nội dung.');
@@ -82,7 +132,7 @@ async function admin(id,generation,initial) {
   ${field('Tệp JSON',input('file','','file','accept=".json,application/json" required'))}<div><button type="submit">Xem trước</button></div><div class="import-preview" aria-live="polite"></div><button type="button" data-apply-import class="primary" hidden>Xác nhận nhập</button></form></details>
   <div class="section">${field('Tìm câu hỏi',input('findq','','search','placeholder="Nhập nội dung câu hỏi"'))}</div><div id="bank-list" class="list section"></div></section>
   <section class="card section"><h2>Môn học và chương</h2><div class="split"><form id="new-subject">${field('Tên môn học',input('title','','text','required maxlength="180"'))}<div><button>Thêm môn</button></div></form><form id="new-chapter">${field('Môn học',select('subject',state.subjects.map(s=>opt(s.id,s.title)).join('')))}${field('Tên chương',input('title','','text','required maxlength="180"'))}<div><button>Thêm chương</button></div></form></div></section>
-  <section class="card section"><h2>Quản lý tài liệu</h2><form id="upload">
+  <section class="card section"><h2>Quản lý tài liệu</h2><div class="source-pending" data-source-pending hidden></div><form id="upload">
   <div class="filters">${field('Tệp cần thay thế',select('id',opt('','Thêm tài liệu mới')+state.documents.map(d=>opt(d.id,d.title)).join('')))}
   ${field('Chương',select('chapter',chapterOptions('')))}${field('Tiêu đề',input('title','','text','required maxlength="180"'))}</div>
   ${field('Tệp (tối đa 15 MB)',input('file','','file',`accept="${fileFormats}" required`))}<div><button class="primary">Lưu tài liệu</button></div></form>
@@ -96,6 +146,7 @@ async function admin(id,generation,initial) {
     panel.setAttribute('aria-labelledby','admin-tab-' + index);
   });
   const loadEditorial=mountEditorialQueue(panels[4]);
+  const loadSourceUploads=mountSourceUploads(panels[3].querySelector('[data-source-pending]'));
   let bankLoaded=false;
   function selectAdminPanel(index, focus = false) {
     adminPanel = index;
@@ -106,6 +157,7 @@ async function admin(id,generation,initial) {
       if (focus && i === index) button.focus();
     });
     if(index===1 && !bankLoaded) renderBank();
+    if(index===3)loadSourceUploads();
     if(index===4)loadEditorial();
   }
   on('[data-admin-tab]','click',(_,button)=>selectAdminPanel(Number(button.dataset.adminTab)));

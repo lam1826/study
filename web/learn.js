@@ -2,6 +2,13 @@ function learnRoute(id, review = false) {
   return 'learn/' + encodeURIComponent(id) + (review ? '?mode=review' : '');
 }
 
+// Cards due at any time today count as due now: reviews follow calendar days
+// (in the learner's own time zone), not the clock time of the last rating.
+function learnDayEnd(now = Date.now()) {
+  const day = new Date(now);
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1).getTime() - 1;
+}
+
 function learnDate(stamp) {
   return new Date(stamp).toLocaleDateString('vi-VN', {day:'numeric',month:'numeric',year:'numeric'});
 }
@@ -88,7 +95,7 @@ async function learnPage(rawId, generation) {
   const account = state.user.storageId;
   const [urlId, query = ''] = (rawId || '').split('?');
   if (!urlId || urlId === 'review') {
-    const {chapters} = await api('learning');
+    const {chapters} = await api('learning?dueBefore=' + learnDayEnd());
     if (generation === viewGeneration && account === state.user.storageId) learnHub(chapters, urlId === 'review');
     return;
   }
@@ -99,7 +106,7 @@ async function learnPage(rawId, generation) {
     return;
   }
   const path = 'learning/' + encodeURIComponent(id);
-  const detail = await api(path);
+  const detail = await api(path + '?dueBefore=' + learnDayEnd());
   if (generation !== viewGeneration || account !== state.user.storageId) return;
   learnChapter(chapter, detail, new URLSearchParams(query).get('mode') === 'review', path, generation, account);
 }
@@ -108,10 +115,10 @@ function learnChapter(chapter, detail, review, path, generation, account) {
   const {lesson} = detail;
   let progress = detail.progress;
   let session = [], index = 0, phase = 'overview', remembered = 0, again = 0, busy = false;
-  const back = link(review ? 'learn/review' : 'learn', review ? '← Củng cố kiến thức' : '← Học bài mới', 'link');
+  const back = link(review ? 'learn/review' : 'learn', review ? '← Củng cố kiến thức' : '← Học và củng cố', 'link');
   const crumb = `<nav class="study-crumbs" aria-label="Điều hướng">${back}</nav>`;
   const header = `<header class="heading"><h1>${esc(chapter.title)}</h1><p class="muted">${esc(subjectName(chapter.subject))}</p></header>`;
-  const isDue = card => progress[card.id] && progress[card.id].dueAt <= Date.now();
+  const isDue = card => progress[card.id] && progress[card.id].dueAt <= learnDayEnd();
   const flaggedSources = new Set([...state.progress.unresolved, ...state.essays.filter(item => item.status === 'review' && !item.learned).map(item => item.question)]);
   const needsPractice = card => isDue(card) || flaggedSources.has(card.questionId);
   const rated = () => lesson.cards.filter(card => progress[card.id]);
@@ -119,7 +126,7 @@ function learnChapter(chapter, detail, review, path, generation, account) {
   function overview() {
     const priority = lesson.cards.filter(needsPractice);
     const seen = rated().length;
-    const dates = rated().map(card => progress[card.id].dueAt).filter(time => time > Date.now());
+    const dates = rated().map(card => progress[card.id].dueAt).filter(time => time > learnDayEnd());
     const next = dates.length ? Math.min(...dates) : null;
     const note = review
       ? priority.length ? `Ưu tiên ${priority.length} ý từ lịch ôn hoặc các câu bạn cần luyện lại.`
@@ -151,14 +158,14 @@ function learnChapter(chapter, detail, review, path, generation, account) {
     } else {
       body = `<h2 id="learn-stage" class="learn-prompt" tabindex="-1">${inlineStudy(card.prompt)}</h2>${answered
         ? `<section class="learn-answer" aria-labelledby="learn-key"><h3 id="learn-key" tabindex="-1">Gợi ý trả lời</h3><p>${inlineStudy(card.answer)}</p></section>
-          <p class="learn-memory">Bạn nhớ được ý này đến đâu?</p><div class="actions"><button class="primary" data-learn-rate="remembered">Đã nhớ</button><button data-learn-rate="again">Cần ôn lại</button></div>
+          <p class="learn-memory">Bạn nhớ được ý này đến đâu?</p><div class="actions"><button class="primary" data-learn-rate="remembered">Đã thuộc</button><button data-learn-rate="again">Cần ôn lại</button></div>
           <p class="learn-message" role="alert"></p>${learnSource(card, chapter.id)}`
         : '<p class="muted">Thử nói câu trả lời bằng lời của bạn trước khi đối chiếu.</p><div class="actions"><button class="primary" type="button" data-learn-reveal>Xem gợi ý trả lời</button></div>'}`;
     }
     const outline = session.map((item, i) => {
       const active = i === index ? ' aria-current="step"' : '';
       const name = teaching ? inlineStudy(item.title) : 'Ý ' + (i + 1);
-      const status = i === index ? 'Đang học' : i > index ? 'Chưa đến' : progress[item.id]?.rating === 'again' ? 'Cần ôn lại' : 'Đã nhớ';
+      const status = i === index ? 'Đang học' : i > index ? 'Chưa đến' : progress[item.id]?.rating === 'again' ? 'Cần ôn lại' : 'Đã thuộc';
       return `<li${active}><strong>${name}</strong><small>${status}</small></li>`;
     }).join('');
     return `<div class="learn-split"><section class="card learn-card learn-reader"><div class="learn-step-line"><p>${teaching ? 'Học từng ý' : 'Tự nhớ lại'}</p><p>${position}</p></div>${body}</section>
@@ -166,7 +173,7 @@ function learnChapter(chapter, detail, review, path, generation, account) {
   }
 
   function recap() {
-    const phrases = [remembered && `Đã nhớ ${remembered} ý`, again && `${again} ý cần ôn lại`].filter(Boolean);
+    const phrases = [remembered && `Đã thuộc ${remembered} ý`, again && `${again} ý cần ôn lại`].filter(Boolean);
     const notes = again
       ? 'Các ý bạn đánh dấu cần ôn lại đã vào danh sách củng cố hôm nay.'
       : 'Bạn có thể xem lịch ôn ở mục Củng cố kiến thức.';
@@ -206,7 +213,7 @@ function learnChapter(chapter, detail, review, path, generation, account) {
     const message = main.querySelector('.learn-message');
     message.textContent = 'Đang lưu…';
     try {
-      const saved = await api(path, {account,cardId:card.id,rating,previousUpdatedAt:progress[card.id]?.updatedAt || 0}, 'PATCH');
+      const saved = await api(path, {account,cardId:card.id,rating,previousUpdatedAt:progress[card.id]?.updatedAt || 0,dueBefore:learnDayEnd()}, 'PATCH');
       if (generation !== viewGeneration) return;
       progress = saved.progress;
       if (rating === 'remembered') remembered++; else again++;
@@ -217,10 +224,10 @@ function learnChapter(chapter, detail, review, path, generation, account) {
       if (generation !== viewGeneration) return;
       if (error.status === 409) {
         try {
-          const fresh = await api(path);
+          const fresh = await api(path + '?dueBefore=' + learnDayEnd());
           progress = fresh.progress;
           const latest = progress[card.id];
-          const current = latest?.rating === 'remembered' ? 'Đã nhớ' : latest?.rating === 'again' ? 'Cần ôn lại' : 'Chưa tự kiểm tra';
+          const current = latest?.rating === 'remembered' ? 'Đã thuộc' : latest?.rating === 'again' ? 'Cần ôn lại' : 'Chưa tự kiểm tra';
           message.textContent = 'Tiến độ đã thay đổi trên thiết bị khác (' + current + '). Chọn lại mức độ bạn muốn lưu.';
         } catch (reloadError) {
           message.textContent = reloadError.message;

@@ -59,6 +59,36 @@ function joinLetters(letters) {
 function plainKey(value) {
   return String(value || '').normalize('NFC').toLocaleLowerCase('vi').replace(/[\s.,;:()"“”]+/g, ' ').trim();
 }
+// Search text without accents or case: "phan tan" finds "Phân tán" whether the
+// text was typed as composed (NFC) or decomposed (NFD) Unicode.
+function searchKey(value) {
+  return String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ', 'd').trim();
+}
+// An unfinished exam past its deadline is not "in progress": opening it shows
+// the graded result.
+function attemptExpired(entry, now = Date.now()) {
+  return !entry.finished && !!entry.deadline && entry.deadline <= now;
+}
+// Body of the request that repeats a finished attempt. A review ("Ôn câu sai")
+// or a drill of listed questions repeats its own questions as practice (review
+// would refuse questions that are no longer wrong); "Luyện lại câu chưa đúng"
+// lists the missed ones, so repeating that drill keeps the same questions.
+// `known(id)` = the question still exists in the chapter: deleted ones are
+// left out of a repeat; old attempts with retired IDs let the server pick.
+function retryRequest(attempt, wrong, known = () => true) {
+  const config = attempt.config || {};
+  const base = {chapter:attempt.chapter, tier:config.tier || 'all', previous:attempt.id};
+  const timed = mode => mode === 'exam' ? {minutes:config.minutes} : {};
+  if (wrong) {
+    const missed = attempt.items.filter(q => !answerMatches(attempt.answers?.[q.id], q.correct)).map(q => q.id);
+    return missed.length && missed.every(known) ? {...base, mode:'practice', count:missed.length, questionIds:missed}
+      : {...base, mode:'practice', ids:[], count:attempt.items.length};
+  }
+  const mode = config.mode === 'review' ? 'practice' : config.mode || 'practice';
+  const ids = config.mode === 'review' || Array.isArray(config.questionIds) ? attempt.items.map(q => q.id).filter(known) : [];
+  if (ids.length) return {...base, mode, count:ids.length, questionIds:ids, ...timed(mode)};
+  return {...base, mode, count:Math.min(100, config.count || attempt.items.length || 1), ...timed(mode)};
+}
 // Splits a quiz explanation into the reasoning and its source. A line
 // "Đáp án đúng: …" is left out only when it restates every stored key text;
 // otherwise it stays visible so a mismatch is never hidden.

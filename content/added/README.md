@@ -11,10 +11,11 @@ Khi một chương có câu nâng cao, trang Trắc nghiệm tự hiện lựa c
 
 ## Cách thêm
 
-1. Mỗi chương một tệp `content/added/<mã-chương>.json` (ví dụ `lan-2.json`). Mã chương có trong `content/course.json` (`lan-1`…`lan-9`, `history-1`, `history-2`, `distributed-1`…`distributed-9`).
-2. Chương chưa có trong `content/course.json` (ví dụ Bài 3 Lịch sử Đảng) phải khai báo trong `index.json`:
+1. Mỗi chương một tệp `content/added/<mã-chương>.json` (ví dụ `lan-2.json`). Mã chương có trong `content/course.json` (`history-1`…`history-3`, `lan-1`…`lan-9`, `distributed-1`…`distributed-9`) hoặc đã khai báo trong `index.json` (`history-4`, `history-5`, `requirements-1`…`requirements-3`).
+2. Chương chưa có ở hai nơi trên (ví dụ Bài 6 Lịch sử Đảng) phải khai báo trong `index.json` → `chapters`; môn mới khai báo trong `index.json` → `subjects` (như môn `requirements`):
    ```json
-   {"chapters": [{"id": "history-3", "subject": "history", "title": "Bài 3. …"}]}
+   {"subjects": [{"id": "requirements", "title": "Phân tích và quản lý yêu cầu", "description": "…"}],
+    "chapters": [{"id": "history-6", "subject": "history", "title": "Bài 6. …"}]}
    ```
    Nếu chương đó đã được tạo trên website với cùng mã, tên trên website được giữ nguyên. Nếu trùng tên với một chương khác mã, chương không được tạo và câu của nó bị bỏ qua (không làm hỏng website).
 3. Mỗi tệp là một mảng câu:
@@ -36,7 +37,8 @@ Khi một chương có câu nâng cao, trang Trắc nghiệm tự hiện lựa c
    - `explanation`: phần giải thích, dòng cuối bắt buộc dạng `Nguồn đối chiếu: <tài liệu>, trang …`. Nếu đáp án trong file đề có điểm chưa khớp giáo trình, giữ đáp án đó và thêm một câu "Lưu ý: …" (website tô màu cam).
    - `sources`: mã tài liệu của **cùng chương** (xem `content/course.json` → `documents`); để `[]` nếu chưa có.
    - `from`: ghi chú nơi lấy câu (không hiển thị).
-4. Chạy `npm run build`, `npm run check`, `npm test`, `npm run build`. `tests/added.mjs` báo lỗi nếu: sai chương, sai `tier`, phương án trùng, `correct` sai vị trí, thiếu lời giải hoặc dòng nguồn, hoặc **đề trùng với câu đã có trong chương** (website sẽ bỏ qua câu trùng).
+   - Câu nhóm (xem `requirements-1.json`): thay `options`/`correct` bằng `"format": "trueFalseGroup"` (mỗi ý chọn Đúng hoặc Sai, `options` là `["Đúng", "Sai"]`) hoặc `"format": "matching"` (ghép nối), và `"parts"`: ít nhất 2 ý, mỗi ý `{"text", "options", "correct", "explanation"}` với `correct` là vị trí đáp án của ý đó.
+4. Chạy `npm run check` và `npm test` (`npm test` tự dựng lại `dist/` trước khi kiểm tra). `tests/added.mjs` báo lỗi nếu: sai chương, sai `tier`, phương án trùng, `correct` sai vị trí, thiếu lời giải hoặc dòng nguồn, hoặc **đề trùng với câu đã có trong chương** (website sẽ bỏ qua câu trùng).
 5. Triển khai. Lần chạy đầu sau triển khai, website tự nhập các câu mới **một lần** (mã phiên bản tính từ nội dung các tệp). Câu đã có cùng đề trong chương không bị ghi đè; muốn sửa câu đã nhập thì sửa trong trang Quản trị.
 6. Nếu có **tệp nguồn mới** (xem mục dưới): sau khi triển khai, chủ trang mở **Quản trị → Tài liệu → Tệp nguồn chờ tải lên** và chọn các tệp gốc. Tệp chưa tải lên thì chưa hiện trong thư viện; câu hỏi vẫn dùng được.
 
@@ -46,7 +48,7 @@ Khi một chương có câu nâng cao, trang Trắc nghiệm tự hiện lựa c
 - `npm run build` kiểm tra tệp có đúng SHA-256, rồi chỉ đưa **dung lượng, SHA-256 và loại tệp** vào worker, **không** nhúng nội dung tệp. Nhờ vậy worker nhẹ (khoảng 2,5 MB thay vì hơn 5 MB) và không chạm giới hạn dung lượng khi thêm tài liệu.
 - Sau khi triển khai, website liệt kê các tệp đã khai báo mà chưa có tại **Quản trị → Tài liệu → Tệp nguồn chờ tải lên**. Chủ trang chọn tệp gốc (chọn nhiều tệp cùng lúc được, tên tệp không cần giống). Website chỉ lưu tệp có đúng dung lượng và SHA-256. Dịch vụ có `CONTENT_IMPORT_TOKEN` cũng có thể gửi tệp qua `PUT /api/content-import?id=<id>`.
 - Không đổi `sha256` của một `id` đã tải lên; tài liệu mới thì dùng `id` mới.
-- Chạy thử trên máy: `npm run dev` tự đăng ký các tệp này. Thêm `--pending-sources --admin` để thử màn tải lên.
+- Chạy thử trên máy: `npm run dev` tự đăng ký các tệp này. Chạy `npm run dev -- --pending-sources --admin` để thử màn tải lên (tham số của bản local đặt sau `--`).
 
 ## Lưu ý
 

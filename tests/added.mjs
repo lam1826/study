@@ -4,7 +4,7 @@
 // 2. Checks the loader (stable IDs, content-based revision).
 // 3. Runs the real worker import against fixtures (tests/fixtures/added).
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
@@ -17,6 +17,11 @@ vm.createContext(helpers);
 vm.runInContext(readFileSync('web/answer-key.js', 'utf8'), helpers);
 const {explanationParts, noteParts} = helpers;
 const course = JSON.parse(readFileSync('content/course.json', 'utf8'));
+// A temporary folder for fn, removed afterwards even when an assertion fails.
+async function withTempDir(prefix, fn) {
+  const path = mkdtempSync(join(tmpdir(), prefix));
+  try { return await fn(path); } finally { rmSync(path, {recursive:true, force:true}); }
+}
 
 // 1. Real content.
 const added = await loadAddedQuestions();
@@ -81,10 +86,11 @@ assert.equal(new Set(a.questions.map(q => q.id)).size, a.questions.length);
 const multi = a.questions.find(q => q.chapter === 'history-99');
 assert.deepEqual(multi.correct, [multi.options[0].id, multi.options[2].id]);
 assert.equal(typeof a.questions.find(q => q.tier === 'extra').correct, 'string');
-const changed = mkdtempSync(join(tmpdir(), 'added-'));
-cpSync(fixtures, changed, {recursive:true});
-writeFileSync(join(changed, 'lan-2.json'), JSON.stringify([{tier:'extra', prompt:'Một câu mới?', options:['A', 'B'], correct:0, explanation:'x'.repeat(50) + '\n\nNguồn đối chiếu: y.'}]));
-const c = await loadAddedQuestions(changed);
+const c = await withTempDir('added-', changed => {
+  cpSync(fixtures, changed, {recursive:true});
+  writeFileSync(join(changed, 'lan-2.json'), JSON.stringify([{tier:'extra', prompt:'Một câu mới?', options:['A', 'B'], correct:0, explanation:'x'.repeat(50) + '\n\nNguồn đối chiếu: y.'}]));
+  return loadAddedQuestions(changed);
+});
 assert.notEqual(c.revision, a.revision, 'adding a file changes the revision');
 assert.equal(c.questions.find(q => q.chapter === 'lan-1' && q.tier === 'extra').id, a.questions.find(q => q.chapter === 'lan-1' && q.tier === 'extra').id, 'existing IDs stay the same');
 console.log('PASS: added-question IDs are stable and the revision follows the content.');
@@ -94,11 +100,16 @@ const bundle = readFileSync('dist/server/index.js', 'utf8');
 const marker = /^const addedQuestions = .*;$/m;
 assert.ok(marker.test(bundle), 'dist/server/index.js carries the added questions');
 const fixtureSet = {...a, questions:a.questions.map(({from, ...q}) => q)};
-const dir = mkdtempSync(join(tmpdir(), 'worker-'));
-const file = join(dir, 'index.mjs');
-writeFileSync(file, bundle.replace(marker, 'const addedQuestions = ' + JSON.stringify(fixtureSet) + ';'));
+// Two instances of the module act as two worker isolates; both are loaded
+// before the temporary folder is removed.
+const [worker, fresh] = await withTempDir('worker-', async dir => {
+  const url = pathToFileURL(join(dir, 'index.mjs'));
+  writeFileSync(url, bundle.replace(marker, 'const addedQuestions = ' + JSON.stringify(fixtureSet) + ';'));
+  return [(await import(url.href)).default, (await import(url.href + '?fresh')).default];
+});
 const sqlite = new DatabaseSync(':memory:');
-for (const migration of ['0000_quiz', '0001_content_imports', '0002_study_workspace']) sqlite.exec(readFileSync('drizzle/' + migration + '.sql', 'utf8'));
+// Every migration, as deployed (drizzle/meta/_journal.json lists them in order).
+for (const {tag} of JSON.parse(readFileSync('drizzle/meta/_journal.json', 'utf8')).entries) sqlite.exec(readFileSync('drizzle/' + tag + '.sql', 'utf8'));
 let trips = 0;
 const db = {prepare(query) { return {bind(...params) {
   const s = sqlite.prepare(query);
@@ -114,7 +125,6 @@ const state = async worker => {
   assert.equal(res.status, 200);
   return res.json();
 };
-const worker = (await import(pathToFileURL(file).href)).default;
 const first = await state(worker);
 assert.equal(first.questions.length, course.questions.length + 2, 'one new extra question in lan-1 and one main question in the new chapter');
 assert.ok(first.chapters.some(ch => ch.id === 'history-99' && ch.title === 'Bài 3. Chương thử nghiệm'));
@@ -129,7 +139,6 @@ assert.ok(sqlite.prepare('SELECT 1 FROM content_imports WHERE revision=?').get(f
 const kept = sqlite.prepare("SELECT explanation FROM questions WHERE chapter='lan-1' AND normalized=?").get(normalize('Loại băng thông nào được đề cập đến trong Ethernet 10BASE-T?'));
 assert.ok(!kept.explanation.includes('tệp thử nghiệm'), 'the existing question keeps its own explanation');
 // Imported once: a fresh isolate on the same database checks revisions in one query.
-const fresh = (await import(pathToFileURL(file).href + '?fresh')).default;
 const before = trips;
 const again = await state(fresh);
 assert.equal(again.questions.length, first.questions.length);

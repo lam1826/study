@@ -40,10 +40,9 @@ const windowNames = new Set(`window self document name location history navigati
   MutationObserver IntersectionObserver ResizeObserver TextEncoder TextDecoder DOMParser XMLHttpRequest
   BroadcastChannel MessageChannel CSS Animation Crypto Performance`.split(/\s+/));
 const handlerName = /^on[a-z]+$/;
-// Known clashes whose fix is in another change. TODO(round 5, owner C):
-// web/app.js renames `function history()`, which replaces window.history;
-// delete this entry once that rename is merged.
-const allowedClashes = new Set(['history']);
+// Known clashes whose fix is still pending in another change (none now:
+// `function history()` in web/app.js was renamed to gradedAttempts()).
+const allowedClashes = new Set([]);
 
 const problems = [];
 const jsGlobals = new Set(vm.runInContext('Object.getOwnPropertyNames(globalThis)', vm.createContext()));

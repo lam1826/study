@@ -1,6 +1,59 @@
 const backupTables = ['profiles','subjects','chapters','documents','questions','attempts','essays','content_imports','editorial_flags','question_edits','learning_cards'];
 const legacyBackupTables = backupTables.slice(0,8);
 const digestHex = /^[a-f0-9]{64}$/;
+// Learner progress only moves forward: a restore re-creates missing rows and
+// completes an attempt that is still open here, but never replaces newer
+// work (essays and learning cards compare updated_at). Profiles keep the
+// current name and a closed editorial note is not reopened. Content tables
+// take the backup's version.
+const restoreGuards = {
+  profiles:'',
+  attempts:'attempts.finished IS NULL AND excluded.finished IS NOT NULL',
+  essays:'excluded.updated_at>essays.updated_at',
+  learning_cards:'excluded.updated_at>learning_cards.updated_at',
+  editorial_flags:'editorial_flags.closed IS NULL AND excluded.closed IS NOT NULL'
+};
+const backupRows = (data,table) => data[table] ?? [];
+const sha256Hex = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+const r2Exists = async (env,key) => !!(env.BUCKET.head ? await env.BUCKET.head(key) : await env.BUCKET.get(key));
+// Keys written after a SHA-256 check name their digest; other files are read.
+async function storedSha256(env,key){
+  const named=/^(?:sources\/(?:[^/]+\/)?|portable\/sha256\/|restored\/sha256\/)([a-f0-9]{64})$/.exec(key);
+  if(named)return named[1];
+  const object=await env.BUCKET.get(key);
+  return object ? sha256Hex(await new Response(object.body).arrayBuffer()) : null;
+}
+const validBackupTables = data => !!data && typeof data==='object' && Object.values(data).every(rows => Array.isArray(rows) && rows.every(row => row && typeof row==='object' && !Array.isArray(row)));
+
+// A row whose natural key (subject title, chapter title in its subject,
+// prompt in its chapter) now belongs to another row, or whose parent row is
+// missing, is skipped and reported instead of failing the whole restore.
+// Rows are checked in the order the batch applies them.
+function restorePlan(data,current){
+  const skipped=[], kept={...data}, present={};
+  const skip=(table,id,reason)=>{skipped.push({table,id,reason});return false;};
+  const unique=(table,naturalKey,parentOk)=>{
+    const rows=current[table] || [];
+    const holder=new Map(rows.map(row=>[naturalKey(row),row.id])), keyOf=new Map(rows.map(row=>[row.id,naturalKey(row)]));
+    present[table]=new Set(rows.map(row=>row.id));
+    kept[table]=backupRows(data,table).filter(row=>{
+      if(parentOk && !parentOk(row))return skip(table,row.id,'parent');
+      const key=naturalKey(row), other=holder.get(key);
+      if(other!==undefined && other!==row.id)return skip(table,row.id,'duplicate');
+      if(holder.get(keyOf.get(row.id))===row.id)holder.delete(keyOf.get(row.id));
+      holder.set(key,row.id);keyOf.set(row.id,key);present[table].add(row.id);
+      return true;
+    });
+  };
+  unique('subjects',row=>row.title);
+  unique('chapters',row=>JSON.stringify([row.subject,row.title]),row=>present.subjects.has(row.subject));
+  // Document storage keys are assigned when the files are copied.
+  unique('documents',row=>row.id,row=>present.chapters.has(row.chapter));
+  unique('questions',row=>JSON.stringify([row.chapter,row.kind,row.normalized]),row=>present.chapters.has(row.chapter));
+  kept.attempts=backupRows(data,'attempts').filter(row=>present.chapters.has(row.chapter) || skip('attempts',row.id,'parent'));
+  kept.essays=backupRows(data,'essays').filter(row=>present.questions.has(row.question) || skip('essays',row.owner+'/'+row.question,'parent'));
+  return {data:kept,skipped};
+}
 
 // Pack rows with the same columns into bounded INSERT statements, including
 // legacy snapshots that omit newer columns. One D1 batch applies all tables.
@@ -17,8 +70,8 @@ function restoreStatements(sql,table,info,rows){
   for(const {cols,rows:group} of layouts.values()){
     const maxRows=Math.max(1,Math.floor(100/cols.length));
     const pattern='('+cols.map(()=>'?').join(',')+')';
-    const updates=cols.filter(col=>!keys.includes(col));
-    const action=updates.length?'DO UPDATE SET '+updates.map(col=>col+'=excluded.'+col).join(','):'DO NOTHING';
+    const updates=cols.filter(col=>!keys.includes(col)), guard=restoreGuards[table];
+    const action=updates.length && guard!=='' ? 'DO UPDATE SET '+updates.map(col=>col+'=excluded.'+col).join(',')+(guard ? ' WHERE '+guard : '') : 'DO NOTHING';
     for(let i=0;i<group.length;i+=maxRows){
       const block=group.slice(i,i+maxRows);
       result.push(sql('INSERT INTO '+table+' ('+cols.join(',')+') VALUES '+block.map(()=>pattern).join(',')+' ON CONFLICT('+keys.join(',')+') '+action,
@@ -42,17 +95,16 @@ async function portableBackupApi(request,env,path,owner) {
     return json({ok:true});
   }
   if (path === 'backups/portable/import' && request.method === 'POST') {
-    const {data,files,created} = await request.json();
+    const {data,files,created} = await jsonBody(request);
     needed(data && typeof data==='object' && files && typeof files==='object' && Number.isSafeInteger(created),'Gói sao lưu thiếu thông tin.');
-    needed(legacyBackupTables.every(t=>Array.isArray(data[t])) && Object.keys(data).every(t=>backupTables.includes(t) && Array.isArray(data[t])),'Các bảng trong bản sao không hợp lệ.');
+    needed(legacyBackupTables.every(t=>Array.isArray(data[t])) && Object.keys(data).every(t=>backupTables.includes(t) && Array.isArray(data[t])) && validBackupTables(data),'Các bảng trong bản sao không hợp lệ.');
     const docs = data.documents;
     needed(new Set(docs.map(d=>d.id)).size===docs.length && docs.length===Object.keys(files).length,'Danh sách tài liệu không khớp.');
     const refs=Object.create(null);
     for(const doc of docs) {
       needed(typeof doc.id==='string' && Object.hasOwn(files,doc.id) && digestHex.test(files[doc.id]),'Tài liệu thiếu mã kiểm tra.');
       const key='portable/sha256/'+files[doc.id];
-      const stored=env.BUCKET.head ? await env.BUCKET.head(key) : await env.BUCKET.get(key);
-      needed(stored,'Thiếu nội dung tệp '+doc.filename,409);
+      needed(await r2Exists(env,key),'Thiếu nội dung tệp '+doc.filename,409);
       refs[doc.id]=key;
     }
     const signature=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({created,data,files})));

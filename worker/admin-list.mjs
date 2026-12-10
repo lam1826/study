@@ -12,10 +12,11 @@ async function readBankView(request,db,path) {
   const query=new URL(request.url).searchParams;
   const tier=query.get('tier') || 'main', chapter=query.get('chapter'), kind=query.get('kind');
   const page=Number(query.get('page') || 0), pageSize=20;
-  needed(Number.isSafeInteger(page) && page>=0 && page<=100000 && ['main','extra'].includes(tier) && (!kind || ['quiz','essay','truth','matching'].includes(kind)),'Bộ lọc không hợp lệ.');
+  needed(Number.isSafeInteger(page) && page>=0 && page<=100000 && ['main','extra','all'].includes(tier) && (!kind || ['quiz','essay','truth','matching'].includes(kind)),'Bộ lọc không hợp lệ.');
   const term=norm((query.get('q')||'').trim());
-  const args=[tier,JSON.stringify([...retiredParts.keys()])];
-  const where=['tier=?','id NOT IN (SELECT value FROM json_each(?))'];
+  // tier=all lists both tiers ("Tất cả" in the bank filter).
+  const args=[...(tier==='all' ? [] : [tier]),JSON.stringify([...retiredParts.keys()])];
+  const where=[...(tier==='all' ? [] : ['tier=?']),'id NOT IN (SELECT value FROM json_each(?))'];
   if (chapter) {where.push('chapter=?');args.push(chapter);}
   // Group types are explicit. Older binary records use two ordinary options.
   const format=`CASE WHEN json_extract(options,'$.format')='trueFalseGroup' THEN 'truth'

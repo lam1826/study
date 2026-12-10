@@ -64,16 +64,18 @@ function studyProgress(attempts) {
 
 // Validate the public bank representation so a JSON export can be imported
 // and edited without losing group boundaries or cross-linking two answers.
-function bankGroup(q) {
+// Over-long texts are refused with their limit (never cut).
+function bankGroup(q, label='') {
   needed(['trueFalseGroup','matching'].includes(q.format) && q.kind==='quiz' && Array.isArray(q.parts) && q.parts.length>=2 && q.parts.length<=30 && Array.isArray(q.options) && Array.isArray(q.correct),'Cấu trúc câu nhóm không hợp lệ.');
-  const options=q.options.map(o=>({id:str(o?.id,100),text:str(o?.text,3000)}));
+  const options=q.options.map((o,k)=>({id:textWithin(o?.id,100,label+'mã phương án '+(k+1)),text:textWithin(o?.text,3000,label+'phương án '+(k+1))}));
   const ids=new Set(options.map(o=>o.id)), keys=new Set(q.correct);
   needed(options.every(o=>o.id && o.text) && ids.size===options.length && keys.size===q.parts.length && keys.size===q.correct.length,'Phương án hoặc đáp án nhóm không hợp lệ.');
-  const parts=q.parts.map(part=>{
-    needed(Array.isArray(part?.optionIds) && part.optionIds.length>=2 && part.optionIds.length<=6 && str(part.text) && part.optionIds.every(id=>ids.has(id)) && part.optionIds.filter(id=>keys.has(id)).length===1,'Mỗi ý cần nội dung và một đáp án đúng.');
+  const parts=q.parts.map((part,k)=>{
+    const text=textWithin(part?.text,16000,label+'ý '+(k+1));
+    needed(Array.isArray(part?.optionIds) && part.optionIds.length>=2 && part.optionIds.length<=6 && text && part.optionIds.every(id=>ids.has(id)) && part.optionIds.filter(id=>keys.has(id)).length===1,'Mỗi ý cần nội dung và một đáp án đúng.');
     const labels=part.optionIds.map(id=>options.find(o=>o.id===id).text);
     needed(new Set(labels).size===labels.length && (q.format!=='trueFalseGroup' || (labels.length===2 && labels[0]==='Đúng' && labels[1]==='Sai')),'Kiểm tra các lựa chọn của từng ý.');
-    return {text:str(part.text),optionIds:part.optionIds,explanation:longText(part.explanation || '')};
+    return {text,optionIds:part.optionIds,explanation:longText(part.explanation || '')};
   });
   const all=parts.flatMap(part=>part.optionIds);
   needed(all.length===ids.size && new Set(all).size===ids.size,'Mỗi phương án phải thuộc đúng một ý.');

@@ -19,19 +19,19 @@ export function stageSourceUpdate(sqlite) {
 export async function checkSourceUpdate(call,sqlite,env,previous) {
   const firstChapter = await call('api/quiz-answers?chapter=requirements-1');
   const furps = firstChapter.find(q=>q.prompt.startsWith('Mô hình FURPS+'));
-  assert.equal(furps.options.find(option=>option.id===furps.correct).text,'4 loại');
+  assert.equal(furps.options.find(option=>option.id===furps.correct).text,'5 loại');
   const sdlc = firstChapter.find(q=>q.prompt.startsWith('Câu 18.'));
-  assert.equal(sdlc.options.find(o=>o.id===sdlc.correct[3]).text,'Sai');
+  assert.equal(sdlc.options.find(o=>o.id===sdlc.correct[3]).text,'Đúng');
   const thirdChapter = await call('api/quiz-answers?chapter=requirements-3');
   const flow = thirdChapter.find(q=>q.prompt.startsWith('Câu 26.'));
   assert.deepEqual(flow.correct.map(id=>flow.options.find(option=>option.id===id).text),['Activity','Gateway','Event']);
   const boundary = thirdChapter.find(q=>q.prompt.startsWith('Sequence Flow trong BPMN'));
-  assert.deepEqual(boundary.correct.map(id=>boundary.options.find(o=>o.id===id).text),['Sub-process','Pool']);
+  assert.equal(boundary.options.find(o=>o.id===boundary.correct).text,'Pool');
   const plan = thirdChapter.find(q=>q.prompt.startsWith('Câu 4.'));
-  assert.equal(plan.options.find(o=>o.id===plan.correct[0]).text,'Sai');
+  assert.equal(plan.options.find(o=>o.id===plan.correct[0]).text,'Đúng');
   const rows = await call('api/quiz-answers?chapter=requirements-2');
   const need = rows.find(q=>q.prompt.startsWith('Câu 4.'));
-  assert.equal(need.options.find(o=>o.id===need.correct[1]).text,'Sai');
+  assert.equal(need.options.find(o=>o.id===need.correct[1]).text,'Đúng');
   const current = rows.find(q=>q.id===previous.id);
   assert.ok(current);
   assert.equal(current.prompt,previous.prompt);

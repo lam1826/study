@@ -146,11 +146,11 @@
           "Đúng",
           "Sai"
         ],
-        "correct": 1,
-        "explanation": "Theo mô hình của bài, NEED mô tả vấn đề hoặc kết quả stakeholder cần, như biết đơn đang ở đâu và giảm bất an khi chờ. “Theo dõi đơn hàng theo thời gian thực” là khả năng cụ thể của sản phẩm, tức FEAT. Việc phát hiện từ dữ liệu không biến FEAT thành NEED. Khóa Đúng trong Word đã được sửa."
+        "correct": 0,
+        "explanation": "Lưu ý: CẦN XEM LẠI — Đáp án Đúng theo Word. Bài giảng 2 Thu thập, phân tích xác định các yêu cầu ban đầu (NEEDs).pdf, trang PDF 28, ví dụ mục 2.5.2 gọi theo dõi đơn hàng theo thời gian thực là NEED khám phá từ dữ liệu. Tuy nhiên trang 2–3 phân biệt NEED mô tả vấn đề/mục tiêu với FEAT mô tả khả năng sản phẩm; cần hỏi giảng viên cách phân loại ví dụ này."
       }
     ],
-    "explanation": "Phân biệt nguồn phát hiện với cấp độ yêu cầu. Cả NEED và FEAT đều có thể được gợi ý từ bình luận, nhưng nhu cầu và tính năng có ý nghĩa khác nhau. Hai ý trong câu này đều Sai. Ví dụ của chính Bài 2 ở Câu 1 và Câu 16 cũng phân biệt NEED với FEAT theo cách này.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 4.",
+    "explanation": "Khóa theo Word là Sai, Đúng. Tình huống dùng dữ liệu đánh giá ứng dụng; không nêu phỏng vấn hay ngưỡng thanh toán 1,5 giây. Ví dụ trong bài giảng gọi theo dõi đơn hàng là NEED khám phá từ dữ liệu.\n\nLưu ý: CẦN XEM LẠI — Ý 2 được khôi phục từ Sai về Đúng theo Word và ví dụ trang 28. Ví dụ này chưa thống nhất với định nghĩa NEED/FEAT ở trang 2–3; cần phân biệt cách chấm theo ví dụ của môn và phân loại khái niệm.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-2.docx, câu 4; Bài giảng 2 Thu thập, phân tích xác định các yêu cầu ban đầu (NEEDs).pdf, trang PDF 2–3, mục 2.1.2 và trang PDF 28, ví dụ mục 2.5.2.",
     "sources": [
       "lms-requirements-2-20261210"
     ],

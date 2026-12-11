@@ -90,11 +90,11 @@
           "Đúng",
           "Sai"
         ],
-        "correct": 1,
-        "explanation": "CMMI-DEV v1.3 đặt Requirements Management ở maturity level 2 và đề cập việc lập kế hoạch, nhưng không bắt buộc mọi dự án phải có một tệp riêng mang tên RMP. Phát biểu đang gộp hai yêu cầu khác nhau nên là Sai. Khóa Đúng trong Word đã được sửa. Nguồn SEI: https://insights.sei.cmu.edu/documents/853/2010_005_001_15287.pdf"
+        "correct": 0,
+        "explanation": "Lưu ý: CẦN XEM LẠI — Giữ Đúng theo Word. Bài giảng 9 Ôn tập, tổng kết và xu hướng tương lai của Kỹ nghệ yêu cầu.pdf, trang PDF 8 chỉ xác nhận quản lý yêu cầu là Process Area bắt buộc ở mức 2. Chưa có đoạn trong bài giảng 3 chứng minh mọi dự án phải có tệp RMP riêng. Cần hỏi giảng viên cách hiểu phát biểu; không tự chốt Sai bằng cách thêm điều kiện tài liệu độc lập."
       },
       {
-        "text": "Với dự án Agile nhỏ, RMP có thể được trình bày gọn khoảng 2–3 trang theo ví dụ của bài, tập trung vào DoR, DoD, công cụ và nhịp sự kiện RE.",
+        "text": "RMP cho dự án Agile 5–9 người thường chỉ dài 2–3 trang, tập trung vào DoR, DoD, công cụ, nhịp sự kiện RE.",
         "options": [
           "Đúng",
           "Sai"
@@ -125,7 +125,7 @@
     "sources": [
       "lms-requirements-3-20261210"
     ],
-    "explanation": "RMP mô tả cách tổ chức và kiểm soát công việc với yêu cầu. Độ dài và cách lưu kế hoạch phụ thuộc dự án. CMMI-DEV v1.3 không quy định một tệp RMP riêng cho mọi trường hợp. Khóa sau rà soát là Sai, Đúng, Sai, Sai.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 4."
+    "explanation": "Khóa theo Word là Đúng, Đúng, Sai, Sai. RMP mô tả cách tổ chức và kiểm soát RE, khác với đặc tả chức năng/phi chức năng. RMP cần được cập nhật; bài giảng minh họa kế hoạch gọn cho nhóm Agile.\n\nLưu ý: CẦN XEM LẠI — Ý 1 CMMI/RMP được khôi phục về Đúng theo Word vì căn cứ bài giảng chưa đủ để tự đảo khóa. Bài giảng 9 trang 8 chỉ nêu quản lý yêu cầu là Process Area mức 2, chưa chứng minh yêu cầu có tệp RMP riêng. Cần hỏi giảng viên. Ý 2 đã trả về nguyên văn Word; độ dài 2–3 trang là ví dụ theo bối cảnh.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 4; Bài giảng 3 Mô hình hóa nghiệp vụ với chuẩn BPMN và Lập kế hoạch quản lý yêu cầu.pdf, trang PDF 2, 6, 10; Bài giảng 9 Ôn tập, tổng kết và xu hướng tương lai của Kỹ nghệ yêu cầu.pdf, trang PDF 8."
   },
   {
     "tier": "main",
@@ -571,18 +571,15 @@
   },
   {
     "tier": "main",
-    "prompt": "Sequence Flow trong BPMN không được cắt qua ranh giới của thành phần nào? (Chọn tất cả đáp án đúng)",
+    "prompt": "Sequence Flow trong BPMN không được cắt qua ranh giới của thành phần nào?",
     "options": [
       "Annotation",
       "Lane",
       "Sub-process",
       "Pool"
     ],
-    "correct": [
-      2,
-      3
-    ],
-    "explanation": "Chọn cả Sub-process và Pool. Sequence Flow không nối trực tiếp đối tượng bên trong Sub-process với đối tượng bên ngoài, cũng không vượt qua ranh giới Pool. Luồng có thể đi qua Lane trong cùng Process. Word chỉ đánh dấu Pool; trang đã bổ sung đáp án Sub-process và đổi câu thành chọn nhiều. Nguồn OMG: https://www.omg.org/bpmn/Samples/Elements/SequenceFlowRules.htm\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 23.",
+    "correct": 3,
+    "explanation": "Đáp án theo Word là Pool. Bài giảng nêu Sequence Flow thể hiện trình tự trong cùng Pool; trao đổi giữa hai Pool dùng Message Flow. Sequence Flow có thể đi giữa các Lane trong cùng Pool.\n\nLưu ý: CẦN XEM LẠI — Đã bỏ yêu cầu chọn tất cả đáp án và khôi phục khóa Pool. Lựa chọn Sub-process từng được thêm dựa trên quy tắc chuyên môn ngoài nội dung bài giảng; bộ bài hiện có chưa đủ để bắt chọn thêm phương án này. Cần hỏi giảng viên nếu học mở rộng về ranh giới Sub-process.\n\nNguồn đối chiếu: Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx, câu 23; Bài giảng 3 Mô hình hóa nghiệp vụ với chuẩn BPMN và Lập kế hoạch quản lý yêu cầu.pdf, trang PDF 16–17, mục 3.3.2 và trang PDF 19, Lỗi thường gặp.",
     "sources": [
       "lms-requirements-3-20261210"
     ],

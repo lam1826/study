@@ -153,3 +153,10 @@ function answerSections(text) {
   close();
   return sections.map(section => ({title:section.title, kind:section.kind, body:section.lines.join('\n').trim()}));
 }
+// Shared by answer-selection and question-navigation shortcuts. A settings
+// popup owns the keyboard until it closes; form editing and other overlays do too.
+function quizShortcutsAllowed(event, {menuOpen=false, appearanceOpen=false, dialogOpen=false}={}) {
+  return !event.defaultPrevented && !event.altKey && !event.ctrlKey && !event.metaKey
+    && !menuOpen && !appearanceOpen && !dialogOpen
+    && !event.target.closest?.('input, textarea, select, [contenteditable="true"]');
+}

@@ -117,13 +117,12 @@
     }
   ],
   "questionUpdates": {
-    "revision": "tf-sai-explanations-20261211",
+    "revision": "requirements-docx-review-20261211",
     "chapters": [
-      "history-4",
       "requirements-1",
       "requirements-2",
       "requirements-3"
     ],
-    "reason": "Bổ sung lời giải vì sao sai và phát biểu đúng cho các nhận định Sai."
+    "reason": "Khôi phục các câu đã nêu theo Word gốc, giữ nguyên Bài 3 câu 26; thêm nhãn CẦN XEM LẠI và nguồn giáo trình."
   }
 }

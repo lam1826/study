@@ -555,11 +555,11 @@
           "Đúng",
           "Sai"
         ],
-        "correct": 1,
-        "explanation": "Trong Waterfall, việc thu thập và đặc tả yêu cầu được tập trung sớm. Tuy nhiên RE còn gồm quản lý yêu cầu và kiểm soát thay đổi trong suốt vòng đời. Vì có từ “toàn bộ”, phát biểu này là Sai. Khóa Đúng trong Word đã được sửa. Đối chiếu IREB: https://re-magazine.ireb.org/articles/are-requirements-still-needed"
+        "correct": 0,
+        "explanation": "Lưu ý: CẦN XEM LẠI — Đáp án Đúng theo Word. Bài giảng 1 Tổng quan về phần tích và quản lý yêu cầu.pdf, trang PDF 2, mục 1.1.2 mô tả pha RE trong Waterfall thực hiện toàn bộ ở đầu dự án. Cần phân biệt mô tả pha này với quản lý và kiểm soát thay đổi yêu cầu trong vòng đời, được nêu ở trang 1–2."
       }
     ],
-    "explanation": "Thời điểm xác định và kiểm chứng yêu cầu phụ thuộc mô hình phát triển. Các cách tiếp cận lặp cho phép điều chỉnh yêu cầu qua từng chu kỳ.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 18.",
+    "explanation": "Khóa theo file Word là Đúng, Sai, Đúng, Đúng. DevOps kiểm chứng liên tục; RUP tập trung RE ở Elaboration; Agile khám phá yêu cầu qua sprint; Waterfall được bài giảng mô tả là thực hiện pha RE từ đầu dự án.\n\nLưu ý: CẦN XEM LẠI — Ý 4 đã được khôi phục từ Sai về Đúng theo Word và cách diễn đạt của học phần. Hỏi giảng viên cách phân biệt pha RE ban đầu với hoạt động quản lý thay đổi xuyên vòng đời.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 18; Bài giảng 1 Tổng quan về phần tích và quản lý yêu cầu.pdf, trang PDF 1–3, mục 1.1.1–1.1.2.",
     "sources": [
       "lms-requirements-1-20261210"
     ],
@@ -584,7 +584,7 @@
   {
     "tier": "main",
     "prompt": "Mô hình FURPS+ nhóm các yêu cầu phi chức năng thành bao nhiêu loại chính (không tính dấu \"+\")?",
-    "explanation": "Câu hỏi yêu cầu đếm các nhóm phi chức năng và bỏ phần “+”. Đáp án là bốn nhóm URPS: Usability, Reliability, Performance và Supportability. Functionality là nhóm chức năng. Bản Word tô “5 loại” và thiếu “4 loại”; trang đã bổ sung phương án đúng và sửa khóa chấm. Nguồn chuyên môn: phần FURPS+ trong Software Requirements Specification của TACHOnet, European Commission.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 20.",
+    "explanation": "Theo cách phân loại trong học phần, FURPS gồm năm nhóm F, U, R, P, S; dấu cộng chỉ các ràng buộc bổ sung. Đáp án Word là 5 loại.\n\nLưu ý: CẦN XEM LẠI — Đã bỏ phương án 4 loại từng tự bổ sung và khôi phục khóa Word. Bài giảng giải thích F là thuộc tính chất lượng của chức năng. Khi học, cần phân biệt cách dùng FURPS trong môn với cách tách Functionality và bốn nhóm URPS ở các tài liệu khác.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 20; Bài giảng 1 Tổng quan về phần tích và quản lý yêu cầu.pdf, trang PDF 6–7, mục 1.2.3.",
     "sources": [
       "lms-requirements-1-20261210"
     ],
@@ -593,10 +593,9 @@
       "5 loại",
       "6 loại",
       "3 loại",
-      "7 loại",
-      "4 loại"
+      "7 loại"
     ],
-    "correct": 4
+    "correct": 0
   },
   {
     "tier": "main",
@@ -793,10 +792,10 @@
           "Sai"
         ],
         "correct": 0,
-        "explanation": "AI có thể trợ giúp phân loại, tổng hợp và quản lý yêu cầu. Người làm RE cần giao tiếp với stakeholder, kiểm chứng đầu ra và ra quyết định nghiệp vụ dựa trên bối cảnh thực tế."
+        "explanation": "Lưu ý: CẦN XEM LẠI — Giữ đáp án Đúng và nguyên văn tư duy phát triển theo Word. Bài giảng 1 Tổng quan về phần tích và quản lý yêu cầu.pdf, trang PDF 12–13, mục 1.3.6 và Tổng kết chương nêu tư duy phản biện. Cần hỏi giảng viên đây có phải lỗi dùng từ trong đề hay không; chưa tự đổi nhận định hoặc đáp án."
       }
     ],
-    "explanation": "Bốn phát biểu tổng hợp vai trò đầu tư cho RE, cách tổ chức và quản lý yêu cầu, hai mảng hoạt động chính cùng vai trò của AI. Hãy đánh giá từng ý theo nội dung và khóa đánh dấu trong bản đầy đủ.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 28.",
+    "explanation": "Khóa theo Word được giữ là Sai, Đúng, Đúng, Đúng. Nhóm câu tổng hợp chi phí lỗi yêu cầu, cách phân loại yêu cầu, hai mảng RE và vai trò của BA/RE trong kỷ nguyên AI.\n\nLưu ý: CẦN XEM LẠI — Ý 4 trong Word dùng tư duy phát triển, trong khi bài giảng dùng tư duy phản biện. Giữ khóa nguồn và đánh dấu để hỏi thêm, không coi hai thuật ngữ là đồng nghĩa.\n\nNguồn đối chiếu: Phân-tích-Yêu-Cầu-Bài-1-bản-đầy-đủ.docx, câu 28; Bài giảng 1 Tổng quan về phần tích và quản lý yêu cầu.pdf, trang PDF 12–13, mục 1.3.6 và Tổng kết chương.",
     "sources": [
       "lms-requirements-1-20261210"
     ],

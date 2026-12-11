@@ -1336,16 +1336,20 @@ document.addEventListener('click', event => {
   if (!event.target.closest('#appearance')) document.querySelector('#appearance').open = false;
 });
 window.addEventListener('keydown', event => {
+  const appearance = document.querySelector('#appearance');
+  const shortcutsAllowed = quizShortcutsAllowed(event, {
+    menuOpen: document.body.classList.contains('open'),
+    appearanceOpen: appearance.open,
+    dialogOpen: !!document.querySelector('dialog[open]')
+  });
   // ← / → move between questions when focus is not in a form field.
-  if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
-    && !event.target.closest?.('input, textarea, select, [contenteditable="true"]') && !document.body.classList.contains('open') && !document.querySelector('dialog[open]')) {
+  if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && shortcutsAllowed && !event.shiftKey) {
     const control = main.querySelector(event.key === 'ArrowLeft' ? '[data-key-prev]' : '[data-key-next]');
     if (control && !control.disabled && !control.hasAttribute('aria-disabled')) { event.preventDefault(); control.click(); }
   }
   // Desktop shortcuts on question screens: 1–6 or A–F pick an option, Enter
   // presses the main button (check / next / submit / reveal), M flags.
-  if (!event.target.closest?.('input, textarea, select, [contenteditable="true"]') && !event.altKey && !event.ctrlKey && !event.metaKey
-    && !document.body.classList.contains('open') && !document.querySelector('dialog[open]')) {
+  if (shortcutsAllowed) {
     const attemptCard = main.querySelector('#question-card');
     const scope = attemptCard || (main.querySelector('#quiz-answer-list[data-mode="single"]') && main.querySelector('.quiz-answer-card'));
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
@@ -1364,7 +1368,11 @@ window.addEventListener('keydown', event => {
   }
   if (event.key === 'Escape') {
     setMenu(false);
-    document.querySelector('#appearance').open = false;
+    if (appearance.open) {
+      const restoreFocus = appearance.contains(document.activeElement);
+      appearance.open = false;
+      if (restoreFocus) appearance.querySelector('summary').focus();
+    }
   }
   if (event.key !== 'Tab' || !document.body.classList.contains('open')) return;
   const controls = [...sidebar.querySelectorAll('a, button:not(:disabled)')];

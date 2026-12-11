@@ -12,6 +12,20 @@ const helpers = {};
 vm.createContext(helpers);
 vm.runInContext(readFileSync('web/answer-key.js', 'utf8'), helpers);
 const {answerIds, answerMatches, lettered, keyLetters, chosenLetters, joinLetters, explanationParts, answerSections, noteParts} = helpers;
+// A background quiz must not consume keys while the learner adjusts settings.
+// Keep the ordinary shortcuts available after closing the overlay.
+{
+  const event = {target:{closest:()=>null}};
+  assert.equal(helpers.quizShortcutsAllowed(event), true);
+  for (const overlay of ['menuOpen', 'appearanceOpen', 'dialogOpen']) {
+    assert.equal(helpers.quizShortcutsAllowed(event, {[overlay]:true}), false, overlay);
+    assert.equal(helpers.quizShortcutsAllowed(event, {[overlay]:false}), true, overlay);
+  }
+  for (const modifier of ['defaultPrevented', 'altKey', 'ctrlKey', 'metaKey'])
+    assert.equal(helpers.quizShortcutsAllowed({...event, [modifier]:true}), false, modifier);
+  assert.equal(helpers.quizShortcutsAllowed({target:{closest:()=>({})}}), false, 'form editing');
+  console.log('PASS: quiz shortcuts pause for appearance, menu, dialogs, form editing and consumed/modified keys; resume when closed.');
+}
 const course = JSON.parse(readFileSync('content/course.json', 'utf8'));
 const explanations = JSON.parse(readFileSync('content/explanations.json', 'utf8'));
 const guides = JSON.parse(readFileSync('content/essay-guides.json', 'utf8'));

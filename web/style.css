@@ -251,7 +251,9 @@ details { min-width: 0; }
   #mobile-nav a, #mobile-nav button { font-size: .59rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+  .spinner { animation: none; }
+  #sidebar { transition: none; }
 }
 /* scroll-padding on html already keeps the top bar clear; margins add only the gap. */
 .question-card { scroll-margin-top: calc(95px - .75rem); }

@@ -12,6 +12,15 @@ const helpers = {};
 vm.createContext(helpers);
 vm.runInContext(readFileSync('web/answer-key.js', 'utf8'), helpers);
 const {answerIds, answerMatches, lettered, keyLetters, chosenLetters, joinLetters, explanationParts, answerSections, noteParts} = helpers;
+{
+  assert.equal(helpers.partFeedbackStatus('sai','sai',true).kind,'good','selecting the source answer Sai is a correct learner response');
+  assert.equal(helpers.partFeedbackStatus('dung','sai',true).kind,'bad');
+  assert.equal(helpers.partFeedbackStatus(undefined,'sai',true).kind,'neutral');
+  assert.equal(helpers.partFeedbackStatus(undefined,'sai',false).kind,'answer','showing a source key alone must not claim the learner answered correctly');
+  assert.equal(helpers.partFeedbackStatus('sai','sai',true).label,'BẠN TRẢ LỜI ĐÚNG');
+  assert.ok(helpers.quizUiIcon('quiz').includes('aria-hidden="true"'));
+  console.log('PASS: graded statement labels distinguish learner correctness from the literal Đúng/Sai key and unanswered/key-only states.');
+}
 // A background quiz must not consume keys while the learner adjusts settings.
 // Keep the ordinary shortcuts available after closing the overlay.
 {

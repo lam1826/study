@@ -31,7 +31,7 @@
 .learn-surface .muted { line-height: 1.6; }
 .learn-surface h1 { max-width: 32ch; text-wrap: balance; }
 .learn-surface p, .learn-surface li { max-width: 73ch; }
-.learn-side { padding: .4rem 0 .8rem 1.25rem; border-inline-start: 1px solid var(--line); }
+.learn-side { padding: .4rem 0 .8rem 1.25rem; border-inline-start: 0; }
 .learn-side h2 { font-size: 1.05rem; }
 .learn-side p { margin-bottom: .65rem; }
 .learn-side a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -1,6 +1,29 @@
 // Pure helpers shared by the quiz, answer and essay views. No DOM access:
 // tests/ui-helpers.mjs loads this file in a Node vm to check them.
 const optionLetters = 'ABCDEF';
+function quizUiIcon(name) {
+  const paths = {
+    home:'<path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/>',
+    subjects:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    learn:'<path d="M3 4h6c2 0 3 2 3 2s1-2 3-2h6v15h-6c-2 0-3 2-3 2s-1-2-3-2H3ZM12 6v15"/>',
+    quiz:'<circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/>',
+    essay:'<path d="m15 4 5 5M4 20l5-1L21 7l-4-4L5 15z"/>',
+    docs:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/>',
+    stats:'<path d="M4 3v18h17M8 17v-5M13 17V8M18 17V4"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3z"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    close:'<path d="m6 6 12 12M18 6 6 18"/>',
+    menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'
+  };
+  return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name==='admin'?'settings':name] || paths.learn)+'</svg>';
+}
+// The verdict describes the learner's answer, independently of whether the
+// correct source option is literally named “Đúng” or “Sai”.
+function partFeedbackStatus(picked, key, reviewPick) {
+  if (!reviewPick) return {kind:'answer', label:'ĐÁP ÁN ĐÚNG'};
+  if (!picked) return {kind:'neutral', label:'CHƯA TRẢ LỜI'};
+  return picked === key ? {kind:'good', label:'BẠN TRẢ LỜI ĐÚNG'} : {kind:'bad', label:'BẠN TRẢ LỜI SAI'};
+}
 function answerIds(value) {
   return Array.isArray(value) ? value : value ? [value] : [];
 }

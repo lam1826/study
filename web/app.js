@@ -548,13 +548,16 @@ function groupedOptions(question, value, revealed, locked, context, reviewPick) 
     const buttons = options.map(option => {
       const selected = picked === option.id;
       const state = revealed && option.id === key ? 'is-key' : revealed && selected ? 'is-wrong' : selected ? 'is-chosen' : '';
-      return `<label class="part-choice ${state}"><input type="radio" name="${name}" value="${esc(option.id)}" data-part-choice data-question="${esc(question.id)}" ${selected?'checked':''} ${locked?'disabled':''}><span>${esc(option.text)}</span></label>`;
+      const status = !revealed ? '' : option.id === key ? 'Đáp án đúng' + (selected && reviewPick ? ' · Bạn chọn' : '') : selected ? 'Bạn chọn · Sai' : '';
+      return `<label class="part-choice ${state}"><input type="radio" name="${name}" value="${esc(option.id)}" data-part-choice data-question="${esc(question.id)}" ${selected?'checked':''} ${locked?'disabled':''}><span>${esc(option.text)}${status?`<small class="part-choice-status">${status}</small>`:''}</span></label>`;
     }).join('');
     const keyText = options.find(option => option.id === key)?.text;
-    const result = !reviewPick ? '' : !picked ? 'Chưa trả lời. ' : picked === key ? '✓ Chính xác. ' : '✕ Chưa đúng. ';
-    return `<fieldset class="quiz-part" data-part-number="${i}" tabindex="-1"><legend><span class="part-number">${String.fromCharCode(97+i)}.</span> ${esc(part.text)}</legend>
+    const feedback = partFeedbackStatus(picked,key,reviewPick);
+    const pickedText = options.find(option=>option.id===picked)?.text;
+    const explanation = part.explanation ? noteParts(part.explanation).map(note=>`<p class="part-explanation${note.kind==='note'?' part-note':''}">${esc(note.text)}</p>`).join('') : '';
+    return `<fieldset class="quiz-part${revealed?' is-reviewed':''}" data-part-number="${i}" tabindex="-1"><legend><span class="part-number">${String.fromCharCode(97+i)}</span><span class="part-text">${esc(part.text)}</span></legend>
       <div class="part-choices ${truth?'binary':''}">${buttons}</div>
-      ${revealed && keyText ? `<p class="part-result"><strong>${result}Đáp án: ${esc(keyText)}.</strong>${part.explanation?`<span>${esc(part.explanation)}</span>`:''}</p>`:''}${editorialMarkButton(question,part.index ?? i)}</fieldset>`;
+      ${revealed && keyText ? `<div class="part-result"><div class="part-verdict ${feedback.kind}"><strong>${quizUiIcon(feedback.kind==='bad'?'close':'check')}${feedback.label}</strong><div class="part-verdict-detail">${reviewPick?`<span>Bạn chọn: <b>${esc(pickedText || 'Chưa trả lời')}</b></span>`:''}<span>Đáp án đúng: <b>${esc(keyText)}</b></span></div></div>${explanation}</div>`:''}${editorialMarkButton(question,part.index ?? i)}</fieldset>`;
   }).join('') + '</div>';
 }
 function focusQuizPart(card,index) {
@@ -612,13 +615,13 @@ function verdict(question, value, completed) {
     const rows = groupRows(question, value);
     const right = rows.filter(row => row.picked && row.picked === row.key).length;
     const missed = rows.map((row,index)=>row.picked===row.key&&row.picked ? '' : `<button type="button" class="part-link" data-review-part="${index}">Ý ${String.fromCharCode(97+index)}</button>`).join('');
-    return `<div class="verdict ${right===rows.length?'good':'neutral'}"><p role="status"><strong>Đúng ${right}/${rows.length} ý</strong><span>Điểm câu này ${right===rows.length?1:0}/1.</span></p>${missed?`<div class="part-links"><span>Xem lại</span>${missed}</div>`:''}</div>`;
+    return `<div class="verdict ${right===rows.length?'good':'neutral'}"><p role="status"><strong>Đúng ${right}/${rows.length} ý</strong> <span>Điểm câu này ${right===rows.length?1:0}/1.</span></p>${missed?`<div class="part-links"><span>Xem lại</span>${missed}</div>`:''}</div>`;
   }
   const picked = chosenLetters(question, value), key = joinLetters(keyLetters(question));
   if (!picked.length) return `<div class="verdict neutral" role="status"><strong>— Chưa trả lời</strong><span>Đáp án đúng: ${key}.</span></div>`;
   return answerMatches(value, question.correct)
-    ? `<div class="verdict good" role="status"><strong>✓ Chính xác</strong><span>Bạn chọn ${joinLetters(picked)}${completed ? '' : ' — đúng đáp án'}.</span></div>`
-    : `<div class="verdict bad" role="status"><strong>✕ Chưa đúng</strong><span>Bạn chọn ${joinLetters(picked)}; đáp án đúng: ${key}.</span></div>`;
+    ? `<div class="verdict good" role="status"><strong>${quizUiIcon('check')}BẠN TRẢ LỜI ĐÚNG</strong><span>Bạn chọn: ${joinLetters(picked)}. Đáp án đúng: ${key}.</span></div>`
+    : `<div class="verdict bad" role="status"><strong>${quizUiIcon('close')}BẠN TRẢ LỜI SAI</strong><span>Bạn chọn: ${joinLetters(picked)}. Đáp án đúng: ${key}.</span></div>`;
 }
 function drawAttempt(attempt) {
   clearInterval(tick);
@@ -1145,10 +1148,10 @@ function renderNavigation(group) {
   document.querySelector('#profile').textContent = state.user.name === 'bạn' ? 'Hồ sơ cá nhân' : state.user.name;
   document.querySelector('#avatar').textContent = (state.user.name || 'V').charAt(0).toUpperCase();
   const visibleLinks = links.filter(([key]) => key !== 'admin' || state.user.isAdmin);
-  nav.innerHTML = visibleLinks.map(([key, icon, label]) => `<a href="#${key}" ${group === key ? 'aria-current="page"' : ''}><b aria-hidden="true">${icon}</b>${label}</a>`).join('');
+  nav.innerHTML = visibleLinks.map(([key, icon, label]) => `<a href="#${key}" ${group === key ? 'aria-current="page"' : ''}><b aria-hidden="true">${quizUiIcon(key)}</b>${label}</a>`).join('');
   mobileNav.innerHTML = links.filter(([key]) => ['home','subjects','quiz','essay'].includes(key)).map(([key, icon, label]) =>
-    `<a href="#${key}" ${group === key ? 'aria-current="page"' : ''}><b aria-hidden="true">${icon}</b>${label}</a>`).join('')
-    + '<button id="more-menu" aria-label="Mở tất cả chức năng" aria-controls="sidebar" aria-expanded="false"><b aria-hidden="true">☰</b>Thêm</button>';
+    `<a href="#${key}" ${group === key ? 'aria-current="page"' : ''}><b aria-hidden="true">${quizUiIcon(key)}</b>${label}</a>`).join('')
+    + '<button id="more-menu" aria-label="Mở tất cả chức năng" aria-controls="sidebar" aria-expanded="false"><b aria-hidden="true">'+quizUiIcon('menu')+'</b>Thêm</button>';
   document.querySelector('#more-menu').onclick = () => setMenu(true);
 }
 function loading() {
@@ -1307,7 +1310,7 @@ function updateAppearance() {
   const dark = root.dataset.theme === 'dark';
   // A toggle keeps one name; aria-pressed says whether dark mode is on.
   document.querySelector('#theme').setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#101726' : '#f4f7fc';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#181d25' : '#f1f4f7';
 }
 updateAppearance();
 const desktopMenu=document.querySelector('#desktop-menu');

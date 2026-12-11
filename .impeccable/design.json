@@ -1,0 +1,917 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T03:50:58.400Z",
+  "title": "Design System: Ôn Tập Việt Quiz",
+  "extensions": {
+    "colorMeta": {
+      "course-blue": {
+        "role": "primary",
+        "displayName": "course blue",
+        "canonical": "#28547d",
+        "tonalRamp": [
+          "oklch(15% 0.0210 248.86)",
+          "oklch(27% 0.0503 248.86)",
+          "oklch(39% 0.0712 248.86)",
+          "oklch(51% 0.0838 248.86)",
+          "oklch(63% 0.0838 248.86)",
+          "oklch(75% 0.0671 248.86)",
+          "oklch(87% 0.0419 248.86)",
+          "oklch(95% 0.0168 248.86)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "primary hover",
+        "canonical": "#1d4266",
+        "tonalRamp": [
+          "oklch(15% 0.0188 250.01)",
+          "oklch(27% 0.0452 250.01)",
+          "oklch(39% 0.0640 250.01)",
+          "oklch(51% 0.0753 250.01)",
+          "oklch(63% 0.0753 250.01)",
+          "oklch(75% 0.0603 250.01)",
+          "oklch(87% 0.0377 250.01)",
+          "oklch(95% 0.0151 250.01)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "canvas",
+        "canonical": "#f1f4f7",
+        "tonalRamp": [
+          "oklch(15% 0.0013 247.88)",
+          "oklch(27% 0.0031 247.88)",
+          "oklch(39% 0.0044 247.88)",
+          "oklch(51% 0.0051 247.88)",
+          "oklch(63% 0.0051 247.88)",
+          "oklch(75% 0.0041 247.88)",
+          "oklch(87% 0.0026 247.88)",
+          "oklch(95% 0.0010 247.88)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(27% 0.0000 89.88)",
+          "oklch(39% 0.0000 89.88)",
+          "oklch(51% 0.0000 89.88)",
+          "oklch(63% 0.0000 89.88)",
+          "oklch(75% 0.0000 89.88)",
+          "oklch(87% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "canonical": "#243447",
+        "tonalRamp": [
+          "oklch(15% 0.0101 253.23)",
+          "oklch(27% 0.0241 253.23)",
+          "oklch(39% 0.0342 253.23)",
+          "oklch(51% 0.0402 253.23)",
+          "oklch(63% 0.0402 253.23)",
+          "oklch(75% 0.0322 253.23)",
+          "oklch(87% 0.0201 253.23)",
+          "oklch(95% 0.0080 253.23)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted",
+        "canonical": "#586b7e",
+        "tonalRamp": [
+          "oklch(15% 0.0095 248.56)",
+          "oklch(27% 0.0227 248.56)",
+          "oklch(39% 0.0322 248.56)",
+          "oklch(51% 0.0378 248.56)",
+          "oklch(63% 0.0378 248.56)",
+          "oklch(75% 0.0303 248.56)",
+          "oklch(87% 0.0189 248.56)",
+          "oklch(95% 0.0076 248.56)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line",
+        "canonical": "#ccd6e1",
+        "tonalRamp": [
+          "oklch(15% 0.0047 250.61)",
+          "oklch(27% 0.0112 250.61)",
+          "oklch(39% 0.0159 250.61)",
+          "oklch(51% 0.0187 250.61)",
+          "oklch(63% 0.0187 250.61)",
+          "oklch(75% 0.0150 250.61)",
+          "oklch(87% 0.0093 250.61)",
+          "oklch(95% 0.0037 250.61)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "focus",
+        "canonical": "#2d6397",
+        "tonalRamp": [
+          "oklch(15% 0.0254 249.93)",
+          "oklch(27% 0.0609 249.93)",
+          "oklch(39% 0.0863 249.93)",
+          "oklch(51% 0.1016 249.93)",
+          "oklch(63% 0.1016 249.93)",
+          "oklch(75% 0.0812 249.93)",
+          "oklch(87% 0.0508 249.93)",
+          "oklch(95% 0.0203 249.93)"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "field edge",
+        "canonical": "#6b7d91",
+        "tonalRamp": [
+          "oklch(15% 0.0094 251.20)",
+          "oklch(27% 0.0225 251.20)",
+          "oklch(39% 0.0318 251.20)",
+          "oklch(51% 0.0374 251.20)",
+          "oklch(63% 0.0374 251.20)",
+          "oklch(75% 0.0299 251.20)",
+          "oklch(87% 0.0187 251.20)",
+          "oklch(95% 0.0075 251.20)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "selected",
+        "canonical": "#e4edf6",
+        "tonalRamp": [
+          "oklch(15% 0.0039 247.99)",
+          "oklch(27% 0.0093 247.99)",
+          "oklch(39% 0.0132 247.99)",
+          "oklch(51% 0.0155 247.99)",
+          "oklch(63% 0.0155 247.99)",
+          "oklch(75% 0.0124 247.99)",
+          "oklch(87% 0.0078 247.99)",
+          "oklch(95% 0.0031 247.99)"
+        ]
+      },
+      "selected-edge": {
+        "role": "primary",
+        "displayName": "selected edge",
+        "canonical": "#577da3",
+        "tonalRamp": [
+          "oklch(15% 0.0182 249.19)",
+          "oklch(27% 0.0437 249.19)",
+          "oklch(39% 0.0619 249.19)",
+          "oklch(51% 0.0729 249.19)",
+          "oklch(63% 0.0729 249.19)",
+          "oklch(75% 0.0583 249.19)",
+          "oklch(87% 0.0364 249.19)",
+          "oklch(95% 0.0146 249.19)"
+        ]
+      },
+      "rail": {
+        "role": "primary",
+        "displayName": "rail",
+        "canonical": "#244b70",
+        "tonalRamp": [
+          "oklch(15% 0.0192 249.18)",
+          "oklch(27% 0.0461 249.18)",
+          "oklch(39% 0.0653 249.18)",
+          "oklch(51% 0.0768 249.18)",
+          "oklch(63% 0.0768 249.18)",
+          "oklch(75% 0.0615 249.18)",
+          "oklch(87% 0.0384 249.18)",
+          "oklch(95% 0.0154 249.18)"
+        ]
+      },
+      "rail-ink": {
+        "role": "neutral",
+        "displayName": "rail ink",
+        "canonical": "#f1f6fb",
+        "tonalRamp": [
+          "oklch(15% 0.0021 247.91)",
+          "oklch(27% 0.0051 247.91)",
+          "oklch(39% 0.0073 247.91)",
+          "oklch(51% 0.0086 247.91)",
+          "oklch(63% 0.0086 247.91)",
+          "oklch(75% 0.0068 247.91)",
+          "oklch(87% 0.0043 247.91)",
+          "oklch(95% 0.0017 247.91)"
+        ]
+      },
+      "correct": {
+        "role": "semantic",
+        "displayName": "correct",
+        "canonical": "#20613f",
+        "tonalRamp": [
+          "oklch(15% 0.0217 156.90)",
+          "oklch(27% 0.0521 156.90)",
+          "oklch(39% 0.0738 156.90)",
+          "oklch(51% 0.0868 156.90)",
+          "oklch(63% 0.0868 156.90)",
+          "oklch(75% 0.0694 156.90)",
+          "oklch(87% 0.0434 156.90)",
+          "oklch(95% 0.0174 156.90)"
+        ]
+      },
+      "correct-bg": {
+        "role": "semantic",
+        "displayName": "correct bg",
+        "canonical": "#e8f3ec",
+        "tonalRamp": [
+          "oklch(15% 0.0037 158.25)",
+          "oklch(27% 0.0089 158.25)",
+          "oklch(39% 0.0126 158.25)",
+          "oklch(51% 0.0149 158.25)",
+          "oklch(63% 0.0149 158.25)",
+          "oklch(75% 0.0119 158.25)",
+          "oklch(87% 0.0074 158.25)",
+          "oklch(95% 0.0030 158.25)"
+        ]
+      },
+      "correct-edge": {
+        "role": "semantic",
+        "displayName": "correct edge",
+        "canonical": "#629a78",
+        "tonalRamp": [
+          "oklch(15% 0.0196 156.68)",
+          "oklch(27% 0.0471 156.68)",
+          "oklch(39% 0.0668 156.68)",
+          "oklch(51% 0.0785 156.68)",
+          "oklch(63% 0.0785 156.68)",
+          "oklch(75% 0.0628 156.68)",
+          "oklch(87% 0.0393 156.68)",
+          "oklch(95% 0.0157 156.68)"
+        ]
+      },
+      "incorrect": {
+        "role": "semantic",
+        "displayName": "incorrect",
+        "canonical": "#a52d44",
+        "tonalRamp": [
+          "oklch(15% 0.0389 14.22)",
+          "oklch(27% 0.0933 14.22)",
+          "oklch(39% 0.1322 14.22)",
+          "oklch(51% 0.1555 14.22)",
+          "oklch(63% 0.1555 14.22)",
+          "oklch(75% 0.1244 14.22)",
+          "oklch(87% 0.0777 14.22)",
+          "oklch(95% 0.0311 14.22)"
+        ]
+      },
+      "incorrect-bg": {
+        "role": "semantic",
+        "displayName": "incorrect bg",
+        "canonical": "#fbecef",
+        "tonalRamp": [
+          "oklch(15% 0.0042 3.65)",
+          "oklch(27% 0.0100 3.65)",
+          "oklch(39% 0.0142 3.65)",
+          "oklch(51% 0.0167 3.65)",
+          "oklch(63% 0.0167 3.65)",
+          "oklch(75% 0.0134 3.65)",
+          "oklch(87% 0.0083 3.65)",
+          "oklch(95% 0.0033 3.65)"
+        ]
+      },
+      "incorrect-edge": {
+        "role": "semantic",
+        "displayName": "incorrect edge",
+        "canonical": "#c97789",
+        "tonalRamp": [
+          "oklch(15% 0.0261 6.15)",
+          "oklch(27% 0.0626 6.15)",
+          "oklch(39% 0.0887 6.15)",
+          "oklch(51% 0.1044 6.15)",
+          "oklch(63% 0.1044 6.15)",
+          "oklch(75% 0.0835 6.15)",
+          "oklch(87% 0.0522 6.15)",
+          "oklch(95% 0.0209 6.15)"
+        ]
+      },
+      "note": {
+        "role": "semantic",
+        "displayName": "note",
+        "canonical": "#79500f",
+        "tonalRamp": [
+          "oklch(15% 0.0232 72.53)",
+          "oklch(27% 0.0557 72.53)",
+          "oklch(39% 0.0790 72.53)",
+          "oklch(51% 0.0929 72.53)",
+          "oklch(63% 0.0929 72.53)",
+          "oklch(75% 0.0743 72.53)",
+          "oklch(87% 0.0465 72.53)",
+          "oklch(95% 0.0186 72.53)"
+        ]
+      },
+      "note-bg": {
+        "role": "semantic",
+        "displayName": "note bg",
+        "canonical": "#fff4da",
+        "tonalRamp": [
+          "oklch(15% 0.0090 87.79)",
+          "oklch(27% 0.0216 87.79)",
+          "oklch(39% 0.0306 87.79)",
+          "oklch(51% 0.0360 87.79)",
+          "oklch(63% 0.0360 87.79)",
+          "oklch(75% 0.0288 87.79)",
+          "oklch(87% 0.0180 87.79)",
+          "oklch(95% 0.0072 87.79)"
+        ]
+      },
+      "note-edge": {
+        "role": "semantic",
+        "displayName": "note edge",
+        "canonical": "#b98b38",
+        "tonalRamp": [
+          "oklch(15% 0.0284 79.15)",
+          "oklch(27% 0.0681 79.15)",
+          "oklch(39% 0.0965 79.15)",
+          "oklch(51% 0.1135 79.15)",
+          "oklch(63% 0.1135 79.15)",
+          "oklch(75% 0.0908 79.15)",
+          "oklch(87% 0.0568 79.15)",
+          "oklch(95% 0.0227 79.15)"
+        ]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "dark canvas",
+        "canonical": "#181d25",
+        "tonalRamp": [
+          "oklch(15% 0.0043 259.75)",
+          "oklch(27% 0.0104 259.75)",
+          "oklch(39% 0.0147 259.75)",
+          "oklch(51% 0.0173 259.75)",
+          "oklch(63% 0.0173 259.75)",
+          "oklch(75% 0.0138 259.75)",
+          "oklch(87% 0.0086 259.75)",
+          "oklch(95% 0.0035 259.75)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "dark paper",
+        "canonical": "#202731",
+        "tonalRamp": [
+          "oklch(15% 0.0053 257.28)",
+          "oklch(27% 0.0127 257.28)",
+          "oklch(39% 0.0180 257.28)",
+          "oklch(51% 0.0212 257.28)",
+          "oklch(63% 0.0212 257.28)",
+          "oklch(75% 0.0170 257.28)",
+          "oklch(87% 0.0106 257.28)",
+          "oklch(95% 0.0042 257.28)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "dark ink",
+        "canonical": "#e1e7ef",
+        "tonalRamp": [
+          "oklch(15% 0.0032 255.51)",
+          "oklch(27% 0.0076 255.51)",
+          "oklch(39% 0.0107 255.51)",
+          "oklch(51% 0.0126 255.51)",
+          "oklch(63% 0.0126 255.51)",
+          "oklch(75% 0.0101 255.51)",
+          "oklch(87% 0.0063 255.51)",
+          "oklch(95% 0.0025 255.51)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "dark muted",
+        "canonical": "#b0bbc9",
+        "tonalRamp": [
+          "oklch(15% 0.0058 254.42)",
+          "oklch(27% 0.0140 254.42)",
+          "oklch(39% 0.0198 254.42)",
+          "oklch(51% 0.0233 254.42)",
+          "oklch(63% 0.0233 254.42)",
+          "oklch(75% 0.0187 254.42)",
+          "oklch(87% 0.0117 254.42)",
+          "oklch(95% 0.0047 254.42)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "dark line",
+        "canonical": "#46515f",
+        "tonalRamp": [
+          "oklch(15% 0.0068 254.56)",
+          "oklch(27% 0.0163 254.56)",
+          "oklch(39% 0.0231 254.56)",
+          "oklch(51% 0.0272 254.56)",
+          "oklch(63% 0.0272 254.56)",
+          "oklch(75% 0.0217 254.56)",
+          "oklch(87% 0.0136 254.56)",
+          "oklch(95% 0.0054 254.56)"
+        ]
+      },
+      "dark-blue": {
+        "role": "primary",
+        "displayName": "dark blue",
+        "canonical": "#a6c6e8",
+        "tonalRamp": [
+          "oklch(15% 0.0148 250.12)",
+          "oklch(27% 0.0356 250.12)",
+          "oklch(39% 0.0504 250.12)",
+          "oklch(51% 0.0593 250.12)",
+          "oklch(63% 0.0593 250.12)",
+          "oklch(75% 0.0474 250.12)",
+          "oklch(87% 0.0296 250.12)",
+          "oklch(95% 0.0119 250.12)"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "dark primary",
+        "canonical": "#9ebddf",
+        "tonalRamp": [
+          "oklch(15% 0.0148 250.95)",
+          "oklch(27% 0.0355 250.95)",
+          "oklch(39% 0.0503 250.95)",
+          "oklch(51% 0.0592 250.95)",
+          "oklch(63% 0.0592 250.95)",
+          "oklch(75% 0.0474 250.95)",
+          "oklch(87% 0.0296 250.95)",
+          "oklch(95% 0.0118 250.95)"
+        ]
+      },
+      "dark-primary-hover": {
+        "role": "primary",
+        "displayName": "dark primary hover",
+        "canonical": "#b2cce7",
+        "tonalRamp": [
+          "oklch(15% 0.0118 249.39)",
+          "oklch(27% 0.0283 249.39)",
+          "oklch(39% 0.0402 249.39)",
+          "oklch(51% 0.0472 249.39)",
+          "oklch(63% 0.0472 249.39)",
+          "oklch(75% 0.0378 249.39)",
+          "oklch(87% 0.0236 249.39)",
+          "oklch(95% 0.0094 249.39)"
+        ]
+      },
+      "dark-primary-ink": {
+        "role": "neutral",
+        "displayName": "dark primary ink",
+        "canonical": "#172a3f",
+        "tonalRamp": [
+          "oklch(15% 0.0116 252.00)",
+          "oklch(27% 0.0278 252.00)",
+          "oklch(39% 0.0394 252.00)",
+          "oklch(51% 0.0464 252.00)",
+          "oklch(63% 0.0464 252.00)",
+          "oklch(75% 0.0371 252.00)",
+          "oklch(87% 0.0232 252.00)",
+          "oklch(95% 0.0093 252.00)"
+        ]
+      },
+      "dark-focus": {
+        "role": "primary",
+        "displayName": "dark focus",
+        "canonical": "#b4d2f0",
+        "tonalRamp": [
+          "oklch(15% 0.0132 248.45)",
+          "oklch(27% 0.0317 248.45)",
+          "oklch(39% 0.0450 248.45)",
+          "oklch(51% 0.0529 248.45)",
+          "oklch(63% 0.0529 248.45)",
+          "oklch(75% 0.0423 248.45)",
+          "oklch(87% 0.0264 248.45)",
+          "oklch(95% 0.0106 248.45)"
+        ]
+      },
+      "dark-field-edge": {
+        "role": "neutral",
+        "displayName": "dark field edge",
+        "canonical": "#8293a8",
+        "tonalRamp": [
+          "oklch(15% 0.0092 253.80)",
+          "oklch(27% 0.0222 253.80)",
+          "oklch(39% 0.0314 253.80)",
+          "oklch(51% 0.0370 253.80)",
+          "oklch(63% 0.0370 253.80)",
+          "oklch(75% 0.0296 253.80)",
+          "oklch(87% 0.0185 253.80)",
+          "oklch(95% 0.0074 253.80)"
+        ]
+      },
+      "dark-selected": {
+        "role": "primary",
+        "displayName": "dark selected",
+        "canonical": "#2a3c50",
+        "tonalRamp": [
+          "oklch(15% 0.0105 251.65)",
+          "oklch(27% 0.0253 251.65)",
+          "oklch(39% 0.0359 251.65)",
+          "oklch(51% 0.0422 251.65)",
+          "oklch(63% 0.0422 251.65)",
+          "oklch(75% 0.0337 251.65)",
+          "oklch(87% 0.0211 251.65)",
+          "oklch(95% 0.0084 251.65)"
+        ]
+      },
+      "dark-selected-edge": {
+        "role": "primary",
+        "displayName": "dark selected edge",
+        "canonical": "#8eafd2",
+        "tonalRamp": [
+          "oklch(15% 0.0156 250.18)",
+          "oklch(27% 0.0375 250.18)",
+          "oklch(39% 0.0531 250.18)",
+          "oklch(51% 0.0624 250.18)",
+          "oklch(63% 0.0624 250.18)",
+          "oklch(75% 0.0499 250.18)",
+          "oklch(87% 0.0312 250.18)",
+          "oklch(95% 0.0125 250.18)"
+        ]
+      },
+      "dark-rail": {
+        "role": "primary",
+        "displayName": "dark rail",
+        "canonical": "#1e2c3d",
+        "tonalRamp": [
+          "oklch(15% 0.0092 253.75)",
+          "oklch(27% 0.0220 253.75)",
+          "oklch(39% 0.0312 253.75)",
+          "oklch(51% 0.0367 253.75)",
+          "oklch(63% 0.0367 253.75)",
+          "oklch(75% 0.0294 253.75)",
+          "oklch(87% 0.0184 253.75)",
+          "oklch(95% 0.0073 253.75)"
+        ]
+      },
+      "dark-rail-ink": {
+        "role": "neutral",
+        "displayName": "dark rail ink",
+        "canonical": "#e5edf6",
+        "tonalRamp": [
+          "oklch(15% 0.0037 251.16)",
+          "oklch(27% 0.0089 251.16)",
+          "oklch(39% 0.0126 251.16)",
+          "oklch(51% 0.0149 251.16)",
+          "oklch(63% 0.0149 251.16)",
+          "oklch(75% 0.0119 251.16)",
+          "oklch(87% 0.0074 251.16)",
+          "oklch(95% 0.0030 251.16)"
+        ]
+      },
+      "dark-correct": {
+        "role": "semantic",
+        "displayName": "dark correct",
+        "canonical": "#b2dfc2",
+        "tonalRamp": [
+          "oklch(15% 0.0154 156.61)",
+          "oklch(27% 0.0370 156.61)",
+          "oklch(39% 0.0524 156.61)",
+          "oklch(51% 0.0616 156.61)",
+          "oklch(63% 0.0616 156.61)",
+          "oklch(75% 0.0493 156.61)",
+          "oklch(87% 0.0308 156.61)",
+          "oklch(95% 0.0123 156.61)"
+        ]
+      },
+      "dark-correct-bg": {
+        "role": "semantic",
+        "displayName": "dark correct bg",
+        "canonical": "#20382c",
+        "tonalRamp": [
+          "oklch(15% 0.0093 161.52)",
+          "oklch(27% 0.0223 161.52)",
+          "oklch(39% 0.0316 161.52)",
+          "oklch(51% 0.0372 161.52)",
+          "oklch(63% 0.0372 161.52)",
+          "oklch(75% 0.0298 161.52)",
+          "oklch(87% 0.0186 161.52)",
+          "oklch(95% 0.0074 161.52)"
+        ]
+      },
+      "dark-correct-edge": {
+        "role": "semantic",
+        "displayName": "dark correct edge",
+        "canonical": "#719b80",
+        "tonalRamp": [
+          "oklch(15% 0.0153 156.10)",
+          "oklch(27% 0.0366 156.10)",
+          "oklch(39% 0.0519 156.10)",
+          "oklch(51% 0.0611 156.10)",
+          "oklch(63% 0.0611 156.10)",
+          "oklch(75% 0.0489 156.10)",
+          "oklch(87% 0.0305 156.10)",
+          "oklch(95% 0.0122 156.10)"
+        ]
+      },
+      "dark-incorrect": {
+        "role": "semantic",
+        "displayName": "dark incorrect",
+        "canonical": "#f2b3bf",
+        "tonalRamp": [
+          "oklch(15% 0.0187 6.19)",
+          "oklch(27% 0.0448 6.19)",
+          "oklch(39% 0.0635 6.19)",
+          "oklch(51% 0.0747 6.19)",
+          "oklch(63% 0.0747 6.19)",
+          "oklch(75% 0.0598 6.19)",
+          "oklch(87% 0.0374 6.19)",
+          "oklch(95% 0.0149 6.19)"
+        ]
+      },
+      "dark-incorrect-bg": {
+        "role": "semantic",
+        "displayName": "dark incorrect bg",
+        "canonical": "#3c2830",
+        "tonalRamp": [
+          "oklch(15% 0.0081 353.48)",
+          "oklch(27% 0.0195 353.48)",
+          "oklch(39% 0.0277 353.48)",
+          "oklch(51% 0.0325 353.48)",
+          "oklch(63% 0.0325 353.48)",
+          "oklch(75% 0.0260 353.48)",
+          "oklch(87% 0.0163 353.48)",
+          "oklch(95% 0.0065 353.48)"
+        ]
+      },
+      "dark-incorrect-edge": {
+        "role": "semantic",
+        "displayName": "dark incorrect edge",
+        "canonical": "#b97c8b",
+        "tonalRamp": [
+          "oklch(15% 0.0195 3.39)",
+          "oklch(27% 0.0469 3.39)",
+          "oklch(39% 0.0664 3.39)",
+          "oklch(51% 0.0782 3.39)",
+          "oklch(63% 0.0782 3.39)",
+          "oklch(75% 0.0625 3.39)",
+          "oklch(87% 0.0391 3.39)",
+          "oklch(95% 0.0156 3.39)"
+        ]
+      },
+      "dark-note": {
+        "role": "semantic",
+        "displayName": "dark note",
+        "canonical": "#e8ce9d",
+        "tonalRamp": [
+          "oklch(15% 0.0176 83.08)",
+          "oklch(27% 0.0422 83.08)",
+          "oklch(39% 0.0597 83.08)",
+          "oklch(51% 0.0703 83.08)",
+          "oklch(63% 0.0703 83.08)",
+          "oklch(75% 0.0562 83.08)",
+          "oklch(87% 0.0351 83.08)",
+          "oklch(95% 0.0141 83.08)"
+        ]
+      },
+      "dark-note-bg": {
+        "role": "semantic",
+        "displayName": "dark note bg",
+        "canonical": "#332c20",
+        "tonalRamp": [
+          "oklch(15% 0.0057 80.97)",
+          "oklch(27% 0.0138 80.97)",
+          "oklch(39% 0.0195 80.97)",
+          "oklch(51% 0.0229 80.97)",
+          "oklch(63% 0.0229 80.97)",
+          "oklch(75% 0.0184 80.97)",
+          "oklch(87% 0.0115 80.97)",
+          "oklch(95% 0.0046 80.97)"
+        ]
+      },
+      "dark-note-edge": {
+        "role": "semantic",
+        "displayName": "dark note edge",
+        "canonical": "#aa8a51",
+        "tonalRamp": [
+          "oklch(15% 0.0211 80.84)",
+          "oklch(27% 0.0507 80.84)",
+          "oklch(39% 0.0719 80.84)",
+          "oklch(51% 0.0846 80.84)",
+          "oklch(63% 0.0846 80.84)",
+          "oklch(75% 0.0676 80.84)",
+          "oklch(87% 0.0423 80.84)",
+          "oklch(95% 0.0169 80.84)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "body",
+        "purpose": "Default Vietnamese interface and reading text."
+      },
+      "headline": {
+        "displayName": "headline",
+        "purpose": "Page titles."
+      },
+      "section": {
+        "displayName": "section",
+        "purpose": "Section headings."
+      },
+      "question": {
+        "displayName": "question",
+        "purpose": "Parent question."
+      },
+      "statement": {
+        "displayName": "statement",
+        "purpose": "Grouped statement legends."
+      },
+      "explanation": {
+        "displayName": "explanation",
+        "purpose": "Reasoning below reviewed statements."
+      },
+      "verdict": {
+        "displayName": "verdict",
+        "purpose": "Learner verdict headings."
+      },
+      "badge": {
+        "displayName": "badge",
+        "purpose": "Context labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover-light",
+        "value": "0 8px 24px #162c4218",
+        "purpose": "Appearance panel and transient feedback in light mode."
+      },
+      {
+        "name": "popover-dark",
+        "value": "0 8px 24px #0004",
+        "purpose": "Appearance panel and transient feedback in dark mode."
+      },
+      {
+        "name": "drawer",
+        "value": "10px 0 40px #102a4920",
+        "purpose": "Open mobile navigation drawer."
+      },
+      {
+        "name": "segment-active",
+        "value": "0 1px 4px #0000001f",
+        "purpose": "Selected segmented control."
+      },
+      {
+        "name": "current-map-tile",
+        "value": "inset 0 0 0 2px var(--blue)",
+        "purpose": "Current position without replacing the outer focus outline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "drawer",
+        "value": "transform 0.2s ease",
+        "purpose": "Mobile drawer; removed for reduced motion."
+      },
+      {
+        "name": "loading",
+        "value": "spin 0.75s linear infinite",
+        "purpose": "Spinner; removed for reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "scroll-behavior: auto; animation: none; transition: none",
+        "purpose": "Scrolling, spinner and drawer respectively under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "680px"
+      },
+      {
+        "name": "navigation-drawer",
+        "value": "900px"
+      },
+      {
+        "name": "learning-single-column",
+        "value": "930px"
+      },
+      {
+        "name": "reading-question-list",
+        "value": "1200px"
+      }
+    ],
+    "accessibility": {
+      "focus": "3px solid var(--focus); outline-offset: 3px; rail uses var(--rail-ink)",
+      "targetHeights": {
+        "standardControls": "44px",
+        "fieldsAndGroupedChoices": "46px",
+        "phoneQuestionActions": "48px"
+      },
+      "rootFontPreference": "14px–22px, default 16px",
+      "target": "WCAG 2.2 AA; evaluated states do not imply blanket conformance."
+    },
+    "rampUsage": "Synthesized OKLCH ramps support palette inspection only; canonical source values and semantic CSS variables define the application."
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main study action; disabled state retains native semantics.",
+      "html": "<button class=\"ds-primary\">Kiểm tra</button>",
+      "css": ".ds-primary{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;min-height:44px;border:1px solid var(--line,#ccd6e1);border-radius:8px;padding:.6rem .95rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:600;line-height:1.4;cursor:pointer;background:var(--solid,#28547d);border-color:var(--solid,#28547d);color:#fff}.ds-primary:hover,.ds-primary:active{background:var(--solid-hover,#1d4266);border-color:var(--solid-hover,#1d4266)}.ds-primary:focus-visible{outline:3px solid var(--focus,#2d6397);outline-offset:3px;}.ds-primary:disabled{opacity:.5;cursor:default}:host-context([data-theme=\"dark\"]) .ds-primary{color:#172a3f}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting action on the current paper surface.",
+      "html": "<button class=\"ds-secondary\">Câu trước</button>",
+      "css": ".ds-secondary{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;min-height:44px;border:1px solid var(--line,#ccd6e1);border-radius:8px;padding:.6rem .95rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:600;line-height:1.4;cursor:pointer;background:var(--paper,#fff);color:var(--ink,#243447)}.ds-secondary:hover,.ds-secondary:active{border-color:var(--blue,#28547d)}.ds-secondary:focus-visible{outline:3px solid var(--focus,#2d6397);outline-offset:3px;}.ds-secondary:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Labeled Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Persistent label, readable value and visible field edge.",
+      "html": "<label class=\"ds-field\">Tìm chương<input class=\"ds-input\" placeholder=\"Nhập tên chương\"></label>",
+      "css": ".ds-field{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;display:grid;gap:.45rem;color:var(--ink,#243447);font-size:.86rem;font-weight:650}.ds-input{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:.7rem .8rem;background:var(--paper,#fff);color:var(--ink,#243447);border:1px solid var(--field-edge,#6b7d91);border-radius:9px}.ds-input::placeholder{color:var(--muted,#586b7e);opacity:1}.ds-input:hover,.ds-input:active{border-color:var(--field-edge,#6b7d91)}.ds-input:focus-visible{outline:3px solid var(--focus,#2d6397);outline-offset:3px;}"
+    },
+    {
+      "name": "Current Rail Link",
+      "kind": "nav",
+      "refersTo": "navigation-current",
+      "description": "Current location in the course-blue navigation rail.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Điều hướng chính\"><a class=\"ds-nav\" href=\"#learn\" aria-current=\"page\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M3 4h6c2 0 3 2 3 2s1-2 3-2h6v15h-6c-2 0-3 2-3 2s-1-2-3-2H3ZM12 6v15\"/></svg>Học bài</a></nav>",
+      "css": ".ds-rail{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;background:var(--rail,#244b70);padding:.95rem}.ds-nav{display:flex;align-items:center;gap:.65rem;min-height:46px;border-radius:7px;padding:.65rem .6rem;font-size:.86rem;font-weight:650;text-decoration:none;background:var(--rail-selected,#f1f6fb);color:var(--rail-selected-ink,#234c72)}.ds-icon{width:20px;height:20px;flex-shrink:0}.ds-nav:hover,.ds-nav:active{background:var(--rail-selected,#f1f6fb);color:var(--rail-selected-ink,#234c72)}.ds-nav:focus-visible{outline:3px solid var(--rail-ink,#f1f6fb);outline-offset:3px}"
+    },
+    {
+      "name": "Blue Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Quiet context label, distinct from grading.",
+      "html": "<span class=\"ds-badge\">Đúng / Sai</span>",
+      "css": ".ds-badge{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;display:inline-flex;align-items:center;max-width:100%;background:var(--soft,#e4edf6);color:var(--blue,#28547d);padding:.35rem .6rem;border-radius:5px;font-size:.76rem;font-weight:650}"
+    },
+    {
+      "name": "General Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat surface for forms or summaries; questions stay unboxed.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-title\">Tiến độ học</h2><p class=\"ds-copy\">Tiếp tục phần đang học.</p></section>",
+      "css": ".ds-card{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;min-width:0;background:var(--paper,#fff);color:var(--ink,#243447);border:1px solid var(--line,#ccd6e1);border-radius:11px;padding:1.3rem;box-shadow:none}.ds-title{font-size:1.22rem;font-weight:650;line-height:1.4;letter-spacing:-.015em;margin:0 0 .65rem}.ds-copy{line-height:1.7;margin:0}"
+    },
+    {
+      "name": "Grouped Choice States",
+      "kind": "custom",
+      "refersTo": "grouped-choice",
+      "description": "Native radios retain picked/key labels. A source answer named Sai can be correct.",
+      "html": "<fieldset class=\"ds-part\"><legend class=\"ds-legend\">Đáp án cho nhận định</legend><div class=\"ds-choices\"><label class=\"ds-choice ds-wrong\"><input class=\"ds-radio\" type=\"radio\" name=\"ds-statement\" checked disabled><span>Đúng<small class=\"ds-status\">Bạn chọn · Sai</small></span></label><label class=\"ds-choice ds-key\"><input class=\"ds-radio\" type=\"radio\" name=\"ds-statement\" disabled><span>Sai<small class=\"ds-status\">Đáp án đúng</small></span></label></div></fieldset>",
+      "css": ".ds-part{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;border:0;margin:0;padding:1.3rem 0;border-bottom:1px solid var(--line,#ccd6e1);color:var(--ink,#243447)}.ds-legend{font-size:1rem;line-height:1.75;margin-bottom:.8rem}.ds-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-width:24rem}.ds-choice{display:flex;align-items:center;gap:.5rem;min-height:46px;padding:.6rem .8rem;border:1px solid var(--field-edge,#6b7d91);border-radius:7px;background:var(--paper,#fff);color:var(--muted,#586b7e);font-size:.94rem;font-weight:500}.ds-choice:hover,.ds-choice:active{border-color:var(--blue,#28547d)}.ds-radio{width:.95rem;height:.95rem;margin:0;accent-color:var(--blue,#28547d)}.ds-radio:focus-visible{outline:3px solid var(--focus,#2d6397);outline-offset:3px;}.ds-key{border:2px solid var(--good-edge,#629a78);background:var(--good-bg,#e8f3ec);color:var(--good-ink,#20613f)}.ds-wrong{border:2px solid var(--bad-edge,#c97789);background:var(--bad-bg,#fbecef);color:var(--bad-ink,#a52d44)}.ds-status{display:block;margin-top:.1rem;font-size:.76rem;font-weight:650;line-height:1.5}"
+    },
+    {
+      "name": "Reviewed Verdict",
+      "kind": "custom",
+      "refersTo": "verdict-correct",
+      "description": "Explicit learner verdict with separate picked and source answers.",
+      "html": "<div class=\"ds-verdict\" role=\"status\"><strong class=\"ds-verdict-title\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg>BẠN TRẢ LỜI ĐÚNG</strong><div class=\"ds-detail\"><span>Bạn chọn: <b>Sai</b></span><span>Đáp án đúng: <b>Sai</b></span></div></div>",
+      "css": ".ds-verdict{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;padding:.85rem 1rem;border:1px solid var(--good-edge,#629a78);border-radius:8px;background:var(--good-bg,#e8f3ec);color:var(--good-ink,#20613f)}.ds-verdict-title{display:flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:750;line-height:1.5}.ds-icon{width:20px;height:20px;flex-shrink:0}.ds-detail{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:.4rem;font-size:.86rem}"
+    },
+    {
+      "name": "Source Review Note",
+      "kind": "custom",
+      "refersTo": "source-note",
+      "description": "Amber source uncertainty remains separate from grading.",
+      "html": "<p class=\"ds-note\"><strong>CẦN XEM LẠI</strong><br>Lưu ý từ nguồn câu hỏi.</p>",
+      "css": ".ds-note{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;margin:.8rem 0 0;padding:.85rem 1rem;border:1px solid var(--note-edge,#b98b38);border-radius:8px;background:var(--note-bg,#fff4da);color:var(--note-ink,#79500f);font-size:.95rem;line-height:1.8}"
+    },
+    {
+      "name": "Question Map",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Numbered map separates current position from grading markers.",
+      "html": "<nav class=\"ds-map\" aria-label=\"Danh sách câu hỏi\"><button class=\"ds-tile ds-current\" aria-current=\"true\" aria-label=\"Câu 1, hiện tại\">1</button><button class=\"ds-tile ds-correct\" aria-label=\"Câu 2, đúng\">2<span class=\"ds-mark\" aria-hidden=\"true\">✓</span></button><button class=\"ds-tile ds-incorrect\" aria-label=\"Câu 3, sai\">3<span class=\"ds-mark\" aria-hidden=\"true\">✕</span></button></nav>",
+      "css": ".ds-map{font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.65;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;max-width:14rem}.ds-tile{position:relative;min-width:0;min-height:44px;padding:.4rem;border:1px solid var(--line,#ccd6e1);border-radius:6px;background:var(--paper,#fff);color:var(--ink,#243447);font:inherit;font-size:.85rem;cursor:pointer}.ds-current{box-shadow:inset 0 0 0 2px var(--blue,#28547d);font-weight:800}.ds-correct{background:var(--good-bg,#e8f3ec);border-color:var(--good-edge,#629a78);color:var(--good-ink,#20613f)}.ds-incorrect{background:var(--bad-bg,#fbecef);border-color:var(--bad-edge,#c97789);color:var(--bad-ink,#a52d44)}.ds-mark{position:absolute;right:3px;bottom:1px;font-size:.72rem;line-height:1}.ds-tile:hover,.ds-tile:active{border-color:var(--blue,#28547d)}.ds-tile:focus-visible{outline:3px solid var(--focus,#2d6397);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A focused question column",
+    "overview": "The owner chose the botanical preview's layout with the course-blue palette. Blue gives the navigation shell its identity; the central study column stays quiet. Operate mode supports answering and navigation. Read mode gives explanations, lesson text and sources room to breathe.\n\nFrequent dark-mode use calls for neutral charcoal surfaces and readable off-white text. Correctness, selection and unresolved source review have separate visual meanings. Keep familiar web controls, Vietnamese text with diacritics, and each parent question with all its statements.",
+    "keyCharacteristics": [
+      "Blue wayfinding around a calm reading area.",
+      "Explicit chosen-answer, source-answer and grading labels.",
+      "Stationary laptop navigation with responsive secondary content.",
+      "Flat surfaces, restrained borders and compact rounding."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Labels Rule",
+        "body": "Color repeats explicit text and icons. The answer word “Sai” can be the correct source answer: grade the chosen option against the key, then show “BẠN TRẢ LỜI ĐÚNG” or “BẠN TRẢ LỜI SAI” independently of that word. Keep “Bạn chọn” and “Đáp án đúng” separate; amber source uncertainty never substitutes for an incorrect verdict.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do switch the paired light/dark semantic roles together; keep off-white reading ink on neutral charcoal.",
+      "Do retain explicit verdict, chosen-answer and source-answer labels alongside green/rose feedback.",
+      "Do keep amber source-review notes separate from grading and preserve each group's statement order and explanations.",
+      "Do preserve the stationary laptop rail/map, native keyboard behavior, 3px focus outline and reduced-motion behavior."
+    ],
+    "donts": [
+      "Don't infer correctness from the literal answer word “Sai” or from color alone.",
+      "Don't add decorative textures, ornamental maps, invented gamification or marketing claims.",
+      "Don't replace the calm reading column with nested cards, or hide text behind fixed bars.",
+      "Don't treat presentation tokens as authorization to change course content, saved work, backend or hosting."
+    ]
+  }
+}

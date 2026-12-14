@@ -816,5 +816,79 @@
         "questionId": "95a3b282-8a64-56ed-bf03-9fa453acd00e"
       }
     ]
+  },
+  "requirements-4": {
+    "summary": "Bắt đầu từ điều người dùng cần, xác định hệ thống phải có khả năng gì, ai sẽ dùng và chất lượng cần đạt. Sau đó, dùng ma trận truy vết để tìm nhu cầu bị bỏ sót hoặc tính năng làm thừa.",
+    "cards": [
+      {
+        "id": "req4-cay-tinh-nang",
+        "title": "Từ nhu cầu đến tính năng",
+        "idea": "Phòng đào tạo muốn rút ngắn thời gian đăng ký môn. Đăng ký trực tuyến là một tính năng lớn. Kiểm tra lịch trùng là một chức năng con của tính năng đó.",
+        "prompt": "Ba ý này nằm ở đâu trên cây tính năng?",
+        "answer": "Rút ngắn thời gian là NEED ở gốc. Đăng ký trực tuyến là FEAT chính. Kiểm tra lịch trùng là Sub-FEAT.",
+        "questionId": "eae1d972-d00d-5591-bff4-5eb37fd61630"
+      },
+      {
+        "id": "req4-ngoai-le",
+        "title": "Khi đăng ký không thành công",
+        "idea": "Một sinh viên chọn lớp đã đủ chỗ. Hệ thống từ chối lưu đăng ký và giải thích lý do. Hãy xét xem sinh viên có đạt mục tiêu ở cuối luồng hay không.",
+        "prompt": "Đây là luồng thay thế hay luồng ngoại lệ?",
+        "answer": "Đây là luồng ngoại lệ vì sinh viên chưa đăng ký được lớp. Một luồng thay thế vẫn đưa người dùng tới mục tiêu bằng cách khác.",
+        "questionId": "09ee5d95-9828-5090-bdbe-31d331e679d4"
+      },
+      {
+        "id": "req4-chat-luong",
+        "title": "Đo yêu cầu chất lượng",
+        "idea": "Để kiểm thử được một yêu cầu, hãy nêu đại lượng và điều kiện đo. Chẳng hạn, hệ thống phải phản hồi trong hai giây khi có 5.000 người cùng truy cập.",
+        "prompt": "Tốc độ phản hồi và khả năng phục hồi sau sự cố thuộc hai nhóm nào?",
+        "answer": "Tốc độ phản hồi thuộc Performance. Khả năng phục hồi sau sự cố thuộc Reliability. Cả hai là yêu cầu bổ sung có thể kiểm thử.",
+        "questionId": "95afa21f-a177-5c0e-9c67-155daea90019"
+      },
+      {
+        "id": "req4-truy-vet",
+        "title": "Kiểm tra theo hai chiều",
+        "idea": "Đi từ nhu cầu xuống tính năng để tìm phần chưa được đáp ứng. Đi ngược từ một UC lên tính năng và nhu cầu để kiểm tra lý do tồn tại của UC.",
+        "prompt": "Một UC không gắn với nhu cầu nào. Bạn sẽ kiểm tra theo chiều nào và làm gì tiếp?",
+        "answer": "Truy vết ngược từ UC qua FEAT đến NEED. Hỏi lại người liên quan để phân biệt liên kết bị thiếu với chức năng thực sự nằm ngoài phạm vi.",
+        "questionId": "072308f0-269e-576c-84bc-65184a49cbcd"
+      }
+    ]
+  },
+  "history-6": {
+    "summary": "Ôn theo bốn mốc chính. Đại hội VI mở đầu đổi mới năm 1986. Cương lĩnh 1991 và bản bổ sung năm 2011 giúp so sánh mục tiêu, phương hướng phát triển. Đại hội XIII nêu các nhiệm vụ trọng tâm và đột phá chiến lược.",
+    "cards": [
+      {
+        "id": "ls6-ba-chuong-trinh",
+        "title": "Đại hội VI và nhu cầu cấp bách",
+        "idea": "Năm 1986, lương thực và hàng tiêu dùng khan hiếm. Hãy nối bối cảnh đó với ba chương trình kinh tế lớn để nhớ lý do lựa chọn từng nhóm hàng.",
+        "prompt": "Hai chương trình phục vụ nhu cầu trong nước là gì? Nhóm hàng thứ ba phục vụ thị trường nào?",
+        "answer": "Lương thực – thực phẩm và hàng tiêu dùng đáp ứng nhu cầu thiết yếu. Chương trình thứ ba tập trung vào hàng xuất khẩu.",
+        "questionId": "330d8a82-018a-5171-a01e-f0d4ba0b6041"
+      },
+      {
+        "id": "ls6-hai-cuong-linh",
+        "title": "So sánh hai bản Cương lĩnh",
+        "idea": "Khi ghi các con số, hãy tách đặc trưng của xã hội cần xây dựng khỏi phương hướng để đi tới mục tiêu đó.",
+        "prompt": "Năm 1991 có bao nhiêu đặc trưng và phương hướng? Hai con số này thay đổi thế nào trong năm 2011?",
+        "answer": "Năm 1991 có sáu đặc trưng và bảy phương hướng. Bản bổ sung, phát triển năm 2011 có tám đặc trưng và tám phương hướng.",
+        "questionId": "6ebeafe6-913a-531b-b42d-47d81f7a807c"
+      },
+      {
+        "id": "ls6-dong-luc",
+        "title": "Quan điểm công nghiệp hóa tại Đại hội VIII",
+        "idea": "Ba cụm từ dễ nhầm là vai trò chủ đạo, yếu tố cơ bản và động lực. Thử ghép mỗi cụm với đúng nội dung trong sáu quan điểm chỉ đạo.",
+        "prompt": "Kinh tế nhà nước, con người và khoa học công nghệ giữ vai trò gì?",
+        "answer": "Kinh tế nhà nước giữ vai trò chủ đạo. Phát huy nguồn lực con người là yếu tố cơ bản cho phát triển nhanh và bền vững. Khoa học và công nghệ là động lực.",
+        "questionId": "18dd8247-c9c8-567f-9514-433d403a168b"
+      },
+      {
+        "id": "ls6-dot-pha",
+        "title": "Đại hội XIII và ba đột phá",
+        "idea": "Đại hội XIII nêu sáu nhiệm vụ trọng tâm và ba đột phá chiến lược. Phân biệt hai danh mục này trước khi làm câu hỏi yêu cầu tìm phương án sai.",
+        "prompt": "Xây dựng, chỉnh đốn Đảng nằm trong danh mục nào? Kể tên ba đột phá.",
+        "answer": "Xây dựng, chỉnh đốn Đảng là nhiệm vụ trọng tâm. Ba đột phá tập trung vào thể chế, nguồn nhân lực và kết cấu hạ tầng.",
+        "questionId": "6a469bc0-62d8-5cf2-8be1-074f4e7639de"
+      }
+    ]
   }
 }

@@ -1,0 +1,556 @@
+[
+  {
+    "tier": "main",
+    "prompt": "Hãy kéo “Hướng phân tích lỗ hổng” và thả vào đúng “Rủi ro/Lỗ hổng” thực tế của dự án:",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Bỏ xót Yêu cầu Phi chức năng (NFR Gap), khiến hệ thống tuy chạy đúng logic nhưng bị sập mạng khi có 1.000 người dùng truy cập cùng lúc.",
+        "options": [
+          "FURPS+ / NFR Coverage Analysis: Phân tích độ phủ yêu cầu phi chức năng",
+          "Stakeholder Coverage Analysis: Phân tích Độ phủ Stakeholder: Stakeholder → Requirement",
+          "Backward Traceability: Truy vết ngược: Code/Use Case → Requirement",
+          "Forward Traceability: Truy vết xuôi: Requirement → Use Case/Code/Test Case"
+        ],
+        "correct": 0,
+        "explanation": "Hệ thống chạy đúng chức năng nhưng không chịu được tải. Cần kiểm tra độ phủ yêu cầu hiệu năng trong FURPS+, thay vì chỉ đếm chức năng."
+      },
+      {
+        "text": "Một nhóm người dùng bị bỏ xót, dẫn đến hệ thống xây xong nhưng thiếu hẳn nhóm chức năng phục vụ Ban Kế toán.",
+        "options": [
+          "FURPS+ / NFR Coverage Analysis: Phân tích độ phủ yêu cầu phi chức năng",
+          "Stakeholder Coverage Analysis: Phân tích Độ phủ Stakeholder: Stakeholder → Requirement",
+          "Backward Traceability: Truy vết ngược: Code/Use Case → Requirement",
+          "Forward Traceability: Truy vết xuôi: Requirement → Use Case/Code/Test Case"
+        ],
+        "correct": 1,
+        "explanation": "Ban Kế toán là nhóm bị bỏ quên. So danh sách stakeholder với các actor của UC sẽ giúp phát hiện nhóm chưa có chức năng phục vụ."
+      },
+      {
+        "text": "Lập trình viên tự ý thêm tính năng dư thừa mà không xuất phát từ bất kỳ Yêu cầu Kinh doanh (BR) nào của khách hàng.",
+        "options": [
+          "FURPS+ / NFR Coverage Analysis: Phân tích độ phủ yêu cầu phi chức năng",
+          "Stakeholder Coverage Analysis: Phân tích Độ phủ Stakeholder: Stakeholder → Requirement",
+          "Backward Traceability: Truy vết ngược: Code/Use Case → Requirement",
+          "Forward Traceability: Truy vết xuôi: Requirement → Use Case/Code/Test Case"
+        ],
+        "correct": 2,
+        "explanation": "Bắt đầu ở tính năng đã làm rồi lần ngược về yêu cầu nghiệp vụ. Không tìm thấy căn cứ là dấu hiệu làm thừa."
+      },
+      {
+        "text": "Yêu cầu của khách hàng bị bỏ sót, không được chuyển hóa thành Use Case hay mã nguồn trong quá trình phát triển.",
+        "options": [
+          "FURPS+ / NFR Coverage Analysis: Phân tích độ phủ yêu cầu phi chức năng",
+          "Stakeholder Coverage Analysis: Phân tích Độ phủ Stakeholder: Stakeholder → Requirement",
+          "Backward Traceability: Truy vết ngược: Code/Use Case → Requirement",
+          "Forward Traceability: Truy vết xuôi: Requirement → Use Case/Code/Test Case"
+        ],
+        "correct": 3,
+        "explanation": "Bắt đầu từ yêu cầu đã có và đi xuôi tới các sản phẩm thực hiện yêu cầu đó. Thiếu mắt xích phía sau cho thấy nguy cơ bỏ sót."
+      }
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 1",
+    "explanation": "Bốn phép kiểm tra xuất phát từ bốn câu hỏi khác nhau. Chất lượng nào chưa có ràng buộc? Ai chưa được phục vụ? Chức năng nào không có căn cứ? Nhu cầu nào chưa được triển khai?\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 14–16."
+  },
+  {
+    "tier": "main",
+    "prompt": "Các phát biểu sau đúng hay sai? (Nhập đáp án Đúng, hoặc Sai)",
+    "format": "trueFalseGroup",
+    "parts": [
+      {
+        "text": "Traceability là việc “làm một lần rồi để đấy”, không cần duy trì liên tục để tiết kiệm thời gian và công sức, vì chúng khá ổn định.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Sai vì mỗi thay đổi có thể thêm hoặc làm mất liên kết. Cần cập nhật ma trận khi yêu cầu thay đổi và rà soát định kỳ."
+      },
+      {
+        "text": "Backward traceability kiểm tra mỗi NEED đã có FEAT chưa.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 1,
+        "explanation": "Sai vì kiểm tra mỗi NEED đã có FEAT hay chưa là truy vết xuôi. Truy vết ngược đi từ UC về FEAT rồi tới NEED."
+      },
+      {
+        "text": "Traceability matrix giúp trả lời câu hỏi “UC này phục vụ NEED nào?”",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Từ một UC, có thể lần theo liên kết trong ma trận để xác định FEAT và NEED mà UC phục vụ."
+      },
+      {
+        "text": "FURPS+ Gap Analysis phát hiện loại yêu cầu phi chức năng nào chưa có SUPL.",
+        "options": [
+          "Đúng",
+          "Sai"
+        ],
+        "correct": 0,
+        "explanation": "Rà từng loại trong FURPS+ giúp phát hiện loại còn thiếu SUPL, chẳng hạn có mục tiêu tốc độ nhưng chưa có yêu cầu phục hồi."
+      }
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 2",
+    "explanation": "Theo dõi liên kết từ NEED xuống FEAT, UC và SUPL giúp phát hiện cả phần thiếu lẫn phần làm thừa. Khi thay đổi yêu cầu, nhóm phải cập nhật các liên kết liên quan.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 14–17."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong Kỹ nghệ yêu cầu hỗ trợ bởi AI (AI-Assisted RE), hãy kéo các Kỹ thuật Prompting thả vào đúng Bài toán phân tích yêu cầu tương ứng:",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Sinh Kịch bản Use Case chi tiết từ FEAT: Yêu cầu AI phân tích từng bước logic (Pre-condition → Basic Flow → Alternative Flow → Post-condition) để tránh bỏ sót các trường hợp ngoại lệ.",
+        "options": [
+          "Chain-of-Thought (Lập luận suy nghĩ theo từng bước)",
+          "Role-based Prompting, kết hợp Negative Constraint - Gán vai trò + Giới hạn cấm",
+          "Structured Output Prompting (JSON + Constraint) - Ràng buộc định dạng đầu ra có cấu trúc",
+          "Multi-Perspective - Phân tích đa góc nhìn/đa vai trò"
+        ],
+        "correct": 0,
+        "explanation": "Tình huống yêu cầu phân tích lần lượt các thành phần của kịch bản và xét ngoại lệ ở từng bước. Đây là dấu hiệu của cách phân rã theo từng bước."
+      },
+      {
+        "text": "Khám phá Tính năng (FEAT) từ Nhu cầu (NEED): Yêu cầu AI đóng vai Chuyên gia giải pháp đề xuất các FEAT giải quyết triệt để NEED, đồng thời KHÔNG việc đề xuất tên công nghệ/ngôn ngữ lập trình cụ thể.",
+        "options": [
+          "Chain-of-Thought (Lập luận suy nghĩ theo từng bước)",
+          "Role-based Prompting, kết hợp Negative Constraint - Gán vai trò + Giới hạn cấm",
+          "Structured Output Prompting (JSON + Constraint) - Ràng buộc định dạng đầu ra có cấu trúc",
+          "Multi-Perspective - Phân tích đa góc nhìn/đa vai trò"
+        ],
+        "correct": 1,
+        "explanation": "Đề vừa giao vai trò chuyên gia vừa cấm chỉ định công nghệ. Chỉ đặt khuôn đầu ra không thể hiện được hai ràng buộc này."
+      },
+      {
+        "text": "Phân loại Yêu cầu Phi chức năng theo chuẩn FURPS+: Yêu cầu AI phân loại danh sách câu hỏi phi chức năng và bắt buộc trả về đúng cấu trúc dữ liệu mảng JSON để nạp thẳng vào ma trận kiểm thử tự động.",
+        "options": [
+          "Chain-of-Thought (Lập luận suy nghĩ theo từng bước)",
+          "Role-based Prompting, kết hợp Negative Constraint - Gán vai trò + Giới hạn cấm",
+          "Structured Output Prompting (JSON + Constraint) - Ràng buộc định dạng đầu ra có cấu trúc",
+          "Multi-Perspective - Phân tích đa góc nhìn/đa vai trò"
+        ],
+        "correct": 2,
+        "explanation": "Mảng JSON là yêu cầu về cấu trúc kết quả để chương trình khác đọc được. Điểm quyết định là định dạng, không phải vai trò của người phản biện."
+      },
+      {
+        "text": "Phát hiện Lỗ hổng / Bỏ sót Yêu cầu (Gap Analysis): Yêu cầu AI đóng nhiều vai trò khác nhau (End-user, Security Admin, Auditor, Tester) cùng review tài liệu để chỉ ra các điểm mâu thuẫn hoặc yêu cầu bị bỏ sót.",
+        "options": [
+          "Chain-of-Thought (Lập luận suy nghĩ theo từng bước)",
+          "Role-based Prompting, kết hợp Negative Constraint - Gán vai trò + Giới hạn cấm",
+          "Structured Output Prompting (JSON + Constraint) - Ràng buộc định dạng đầu ra có cấu trúc",
+          "Multi-Perspective - Phân tích đa góc nhìn/đa vai trò"
+        ],
+        "correct": 3,
+        "explanation": "Người dùng, quản trị bảo mật và kiểm thử viên có thể phát hiện những thiếu sót khác nhau. Nhiều góc nhìn giúp mở rộng phạm vi rà soát."
+      }
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 3",
+    "explanation": "Cách ghép phụ thuộc vào điều được yêu cầu ở mô hình. Phân rã tuần tự, giới hạn vai trò, quy định cấu trúc kết quả và đổi góc nhìn là bốn yêu cầu khác nhau.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 19–22."
+  },
+  {
+    "tier": "main",
+    "prompt": "Forward Gap Analysis trả lời câu hỏi gì?",
+    "options": [
+      "Mỗi UC có truy vết ngược được về NEED không?",
+      "Mỗi NEED đã được phân rã thành ít nhất một FEAT chưa?",
+      "Nhóm stakeholder nào chưa có UC phục vụ?",
+      "Loại FURPS+ nào chưa có SUPL?"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 4",
+    "explanation": "Truy vết xuôi đi từ NEED tới FEAT, rồi kiểm tra FEAT đã được cụ thể hóa chưa. Bắt đầu ở UC để quay về NEED là chiều ngược. Hai câu hỏi còn lại kiểm tra độ phủ stakeholder và FURPS+.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 14–16."
+  },
+  {
+    "tier": "main",
+    "prompt": "LLM có thể hỗ trợ những tình huống nào dưới đây? (chọn 3 đáp án đúng)? (Sinh viên chọn 3 đáp án đúng nhất)",
+    "options": [
+      "Từ một FEAT (vd: “Đăng ký môn học trực tuyến”), bạn cần xác định các UC — ai làm gì, trình tự ra sao, có những exception flow nào. Đây là công việc tốn thời gian nhất trong phân rã yêu cầu. LLM có thể tạo ra bản nháp UC có cấu trúc từ mô tả FEAT.",
+      "Sau khi đã có danh sách UC và SUPL, câu hỏi quan trọng nhất là: “Có gì bị thiếu không?” Đây là lúc AI có thể đóng vai trò “người phản biện” (devil’s advocate) — cố tình tìm những gì bạn đã bỏ lỡ.",
+      "Bạn có 30 SUPL được viết dưới dạng văn bản tự do. Phân loại thủ công từng SUPL vào 9 loại FURPS+ là công việc tốn thời gian và dễ sai. LLM có thể làm việc này trong vài giây với độ chính xác cao.",
+      "Dự án bị cắt 30% ngân sách, buộc phải loại bỏ các tính năng để kịp deadline ra mắt thị trường. LLM có thể ra quyết định và tự động chốt Phạm vi dự án dựa trên Ngân sách & Nguồn lực thực tế (thực trạng năng lực đội ngũ: dev yếu hay mạnh, văn hóa doanh nghiệp, tình hình tài chính thực sự hay chiến lược cạnh tranh sống còn của công ty)."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 5",
+    "explanation": "LLM có thể soạn bản nháp UC, phản biện để tìm phần thiếu và phân loại SUPL theo FURPS+. Việc cắt phạm vi khi giảm ngân sách cần người có thẩm quyền cân nhắc nguồn lực và mục tiêu thực tế. Bản đề xuất của mô hình chưa phải quyết định của dự án.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 19–22."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong mô hình Tháp Yêu cầu (Requirements Pyramid), tầng Tính năng Sản phẩm (Features - FEAT) đóng vai trò giải quyết câu hỏi cốt lõi nào sau đây?",
+    "options": [
+      "\"Doanh nghiệp cần giải quyết bài toán gì và tại sao lại đầu tư dự án này?\"",
+      "\"Hệ thống cần cung cấp những khả năng / dịch vụ gì để đáp ứng nhu cầu đó?\"",
+      "\"Hệ thống phải thực hiện từng bước chi tiết ra sao để hoàn thành tác vụ?\"",
+      "\"Hệ thống cần đạt được các tiêu chuẩn kỹ thuật về hiệu năng và bảo mật như thế nào?\""
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 6",
+    "explanation": "FEAT mô tả khả năng hệ thống cần cung cấp để đáp ứng NEED. Lý do đầu tư thuộc nhu cầu nghiệp vụ. Các bước tương tác thuộc UC, còn chỉ tiêu hiệu năng và bảo mật được làm rõ trong yêu cầu bổ sung.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 2, 7, 11."
+  },
+  {
+    "tier": "main",
+    "prompt": "SUPL (Supplementary Requirements) thường được phân loại theo mô hình nào?",
+    "options": [
+      "SMART",
+      "INVEST",
+      "FURPS+",
+      "MoSCoW"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 7",
+    "explanation": "FURPS+ giúp rà các loại yêu cầu bổ sung như tính dễ dùng, độ tin cậy và hiệu năng. SMART dùng để xem xét mục tiêu, INVEST đánh giá user story, còn MoSCoW xếp mức ưu tiên. Chúng không phải bảng phân loại SUPL trong bài.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 11–12."
+  },
+  {
+    "tier": "main",
+    "prompt": "Kỹ thuật Chain-of-Thought prompting yêu cầu AI phân rã UC có đặc điểm gì?",
+    "options": [
+      "Cung cấp 2–3 ví dụ mẫu trước khi yêu cầu",
+      "Gán vai trò cụ thể cho LLM",
+      "Yêu cầu LLM suy nghĩ từng bước trước khi đưa ra kết luận",
+      "Đặt ràng buộc về độ dài và định dạng của prompt"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 8",
+    "explanation": "Kỹ thuật trong mục phân rã UC yêu cầu xem xét tuần tự actor, mục tiêu, luồng thành công và tình huống ngoại lệ. Cho ví dụ là few-shot, gán vai trò là role-based, còn giới hạn độ dài hoặc định dạng là ràng buộc đầu ra.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 20."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong Kano Model, tính năng “Gợi ý lộ trình môn học bằng AI” cho TMS thuộc loại nào?",
+    "options": [
+      "Basic (Must-be)",
+      "Performance (One-dimensional)",
+      "Delighter (Attractive)",
+      "Indifferent"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 9",
+    "explanation": "Trong ví dụ TMS, sinh viên không mặc nhiên đòi hỏi hệ thống đề xuất lộ trình cá nhân nhưng rất thích khi có. Đây là Delighter. Basic là điều được coi là đương nhiên, Performance tăng sự hài lòng theo mức đáp ứng, còn Indifferent ít ảnh hưởng.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 3–4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Kéo/thả để điền thông tin thích hợp vào các chỗ trống trong phát biểu sau:Feature Tree có 3 tầng: Tầng 1:____(1)____ (gốc cây), Tầng 2: ____(2)____ (nhánh lớn, mỗi nhánh tương ứng một module/epic), Tầng 3: ____(3)____ (nhánh con, đủ cụ thể để viết UC).",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "NEED",
+          "FEAT chính",
+          "Sub-FEAT"
+        ],
+        "correct": 0,
+        "explanation": "NEED nêu nhu cầu nghiệp vụ nên nằm ở gốc, trước khi chọn tính năng."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "NEED",
+          "FEAT chính",
+          "Sub-FEAT"
+        ],
+        "correct": 1,
+        "explanation": "FEAT chính gom các khả năng lớn, mỗi nhánh có thể ứng với một module hoặc epic."
+      },
+      {
+        "text": "(3)",
+        "options": [
+          "NEED",
+          "FEAT chính",
+          "Sub-FEAT"
+        ],
+        "correct": 2,
+        "explanation": "Sub-FEAT là nhánh con của một FEAT chính, đủ cụ thể để tiếp tục phân rã thành UC."
+      }
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 10",
+    "explanation": "Đọc cây từ nhu cầu ở gốc đến nhóm tính năng trên nhánh lớn, rồi chia mỗi nhóm thành các tính năng con đủ cụ thể để viết UC.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 2–3."
+  },
+  {
+    "tier": "main",
+    "prompt": "Actor chính (Primary Actor) trong Use Case là gì?",
+    "options": [
+      "Người/vai trò tham gia hỗ trợ hệ thống hoàn thành UC",
+      "Người/vai trò khởi động UC để đạt được mục tiêu",
+      "Hệ thống bên ngoài được hệ thống hiện thời gọi đến",
+      "Người kiểm thử UC"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 11",
+    "explanation": "Primary Actor khởi động UC nhằm đạt mục tiêu của mình. Vai trò hay hệ thống được gọi để hỗ trợ thường là Secondary Actor. Chức danh người kiểm thử tự nó không xác định ai khởi động UC.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 7–8."
+  },
+  {
+    "tier": "main",
+    "prompt": "Kéo/thả thông tin thích hợp vào các chỗ trống trong phát biểu sau:4 ứng dụng chính của AI trong phân tích yêu cầu chi tiết: (1) ________từ NEED, (2) ______ từ FEAT (Summary + Fully-Dressed), (3) Phát hiện UC/SUPL bị thiếu (Gap Detection), (4) ________ theo FURPS+.",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "Brainstorm FEAT",
+          "Sinh UC",
+          "Phân loại SUPL"
+        ],
+        "correct": 0,
+        "explanation": "Đầu vào là nhu cầu nghiệp vụ. Brainstorm FEAT giúp tìm những khả năng hệ thống cần có để đáp ứng nhu cầu ấy."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "Brainstorm FEAT",
+          "Sinh UC",
+          "Phân loại SUPL"
+        ],
+        "correct": 1,
+        "explanation": "Khi đã có FEAT, có thể sinh bản UC tóm tắt hoặc chi tiết để mô tả cách actor tương tác với hệ thống."
+      },
+      {
+        "text": "(3)",
+        "options": [
+          "Brainstorm FEAT",
+          "Sinh UC",
+          "Phân loại SUPL"
+        ],
+        "correct": 2,
+        "explanation": "Phân loại SUPL dùng các nhóm của FURPS+. Đây là đáp án Word gắn cho ô trống thứ ba, dù trong câu dẫn vị trí này mang số (4)."
+      }
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 12",
+    "explanation": "Từ NEED, nhóm tìm các FEAT rồi viết UC cho từng FEAT. Khi rà soát, nhóm phát hiện những UC hoặc SUPL còn thiếu và phân loại SUPL theo FURPS+.\n\nLưu ý: Đề ghi ô trống cuối là (4) nhưng bảng đáp án Word ghi (3) Phân loại SUPL. Bài giữ nguyên nhãn và đáp án Word. Khi làm, hãy đọc ba ô theo thứ tự xuất hiện.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 18–22."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong Feature Dependency Mapping, “A không thể hoạt động nếu B chưa hoàn thành” thuộc loại phụ thuộc nào?",
+    "options": [
+      "Soft Dependency",
+      "Hard Dependency",
+      "Data Dependency",
+      "Optional Dependence"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 13",
+    "explanation": "Nếu thiếu B thì A không hoạt động được. Đây là điều kiện bắt buộc của Hard Dependency. Phụ thuộc mềm hoặc tùy chọn vẫn cho phép hoạt động khi thiếu B, còn đề không mô tả việc chia sẻ dữ liệu.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 5."
+  },
+  {
+    "tier": "main",
+    "prompt": "Exception Flow trong Fully-Dressed UC mô tả điều gì?",
+    "options": [
+      "Các biến thể của luồng chính nhưng vẫn đạt được mục tiêu",
+      "Các tình huống không đạt được mục tiêu và cách xử lý tình huống",
+      "Các yêu cầu phi chức năng gắn với UC",
+      "Điều kiện phải đúng trước khi UC bắt đầu"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 14",
+    "explanation": "Exception Flow nêu nguyên nhân làm UC không đạt mục tiêu và cách hệ thống xử lý, chẳng hạn từ chối đăng ký do thiếu điều kiện tiên quyết. Biến thể vẫn thành công thuộc Alternative Flow. Ràng buộc chất lượng và điều kiện ban đầu là các mục riêng.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 9–10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Kỹ thuật Multi-Perspective Review trong AI-assisted gap detection là gì?",
+    "options": [
+      "Dùng một LLM review nhiều lần",
+      "Dùng nhiều LLM review cùng một danh sách UC/SUPL",
+      "Yêu cầu LLM review từ nhiều góc nhìn khác nhau (Sinh viên, Bảo mật, Vận hành)",
+      "Dùng LLM để tự động sửa lỗi"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 15",
+    "explanation": "Mỗi vai trò đặt ra một câu hỏi khác nhau về danh sách yêu cầu. Sinh viên quan tâm thao tác, bảo mật chú ý quyền truy cập, vận hành quan tâm sự cố. Đổi góc nhìn mới là điểm chính. Số lần chạy, số mô hình hay việc tự sửa lỗi không quyết định kỹ thuật này.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 21."
+  },
+  {
+    "tier": "main",
+    "prompt": "Kéo/thả để điền thông tin thích hợp vào các chỗ trống trong phát biểu sau:Kano Model chia tính năng thành 5 loại: Basic - đương nhiên phải có, Performance - ___(1)___ , Delighter - ____(2)____, Indifferent - không khác biệt, và Reverse - ___(3)___.",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "(1)",
+        "options": [
+          "đầu tư tỉ lệ thuận với hài lòng",
+          "người dùng không đòi hỏi nhưng có sẽ rất thích",
+          "càng có càng khó chịu, cần tránh"
+        ],
+        "correct": 0,
+        "explanation": "Performance có quan hệ cùng chiều giữa mức đáp ứng và sự hài lòng, chẳng hạn phản hồi càng nhanh càng tốt."
+      },
+      {
+        "text": "(2)",
+        "options": [
+          "đầu tư tỉ lệ thuận với hài lòng",
+          "người dùng không đòi hỏi nhưng có sẽ rất thích",
+          "càng có càng khó chịu, cần tránh"
+        ],
+        "correct": 1,
+        "explanation": "Delighter là điều người dùng chưa đòi hỏi nhưng rất thích khi có. Nếu thiếu, họ không xem đó là một thiếu sót cơ bản."
+      },
+      {
+        "text": "(3)",
+        "options": [
+          "đầu tư tỉ lệ thuận với hài lòng",
+          "người dùng không đòi hỏi nhưng có sẽ rất thích",
+          "càng có càng khó chịu, cần tránh"
+        ],
+        "correct": 2,
+        "explanation": "Reverse làm người dùng khó chịu hơn khi tăng mức áp dụng, khác Indifferent vốn hầu như không tạo thay đổi."
+      }
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 16",
+    "explanation": "Xét mức hài lòng khi tăng tính năng. Performance cho lợi ích tăng dần, Delighter đem lại bất ngờ tích cực, còn Reverse có thể khiến trải nghiệm tệ đi.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 3–4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Fully-Dressed UC khác Summary UC ở điểm nào?",
+    "options": [
+      "Có thêm tên UC và Actor",
+      "Có thêm đầy đủ các luồng sự kiện: Main Flow, Alternative Flows, Exception Flows",
+      "Có thêm mức ưu tiên MoSCoW",
+      "Có thêm ngày tạo và người tạo"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 17",
+    "explanation": "Summary UC đã nhận diện UC và actor. Bản Fully-Dressed phát triển kịch bản thành luồng chính, các luồng thay thế và ngoại lệ kèm xử lý. Mức ưu tiên hay thông tin người tạo không thể thay thế mô tả các luồng này.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 8–10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Kéo/thả để ghép “Câu hỏi gợi ý xác định SUPL” với loại FURPS+?",
+    "format": "matching",
+    "parts": [
+      {
+        "text": "Usability (U)",
+        "options": [
+          "Người dùng mới mất bao lâu để học cách sử dụng hệ thống?",
+          "Thời gian phản hồi? Số user truy cập đồng thời?",
+          "Uptime? Khả năng phục hồi sau sự cố?",
+          "Giao tiếp với hệ thống ngoài qua giao thức gì?",
+          "Khả năng bảo trì, mở rộng, cấu hình?"
+        ],
+        "correct": 0,
+        "explanation": "Usability đo mức dễ học và dễ sử dụng. Thời gian người mới cần để làm quen khác với thời gian hệ thống trả lời một yêu cầu."
+      },
+      {
+        "text": "Performance (P)",
+        "options": [
+          "Người dùng mới mất bao lâu để học cách sử dụng hệ thống?",
+          "Thời gian phản hồi? Số user truy cập đồng thời?",
+          "Uptime? Khả năng phục hồi sau sự cố?",
+          "Giao tiếp với hệ thống ngoài qua giao thức gì?",
+          "Khả năng bảo trì, mở rộng, cấu hình?"
+        ],
+        "correct": 1,
+        "explanation": "Performance xét tốc độ xử lý và tải hệ thống có thể phục vụ đồng thời. Uptime lại thuộc độ tin cậy."
+      },
+      {
+        "text": "Reliability (R)",
+        "options": [
+          "Người dùng mới mất bao lâu để học cách sử dụng hệ thống?",
+          "Thời gian phản hồi? Số user truy cập đồng thời?",
+          "Uptime? Khả năng phục hồi sau sự cố?",
+          "Giao tiếp với hệ thống ngoài qua giao thức gì?",
+          "Khả năng bảo trì, mở rộng, cấu hình?"
+        ],
+        "correct": 2,
+        "explanation": "Reliability liên quan thời gian hoạt động và khả năng khôi phục sau lỗi. Một hệ thống phản hồi nhanh vẫn có thể thường xuyên gián đoạn."
+      },
+      {
+        "text": "Interface (+)",
+        "options": [
+          "Người dùng mới mất bao lâu để học cách sử dụng hệ thống?",
+          "Thời gian phản hồi? Số user truy cập đồng thời?",
+          "Uptime? Khả năng phục hồi sau sự cố?",
+          "Giao tiếp với hệ thống ngoài qua giao thức gì?",
+          "Khả năng bảo trì, mở rộng, cấu hình?"
+        ],
+        "correct": 3,
+        "explanation": "Interface quy định cách tích hợp với hệ thống ngoài, chẳng hạn giao thức trao đổi với cổng thanh toán."
+      },
+      {
+        "text": "Supportability (S)",
+        "options": [
+          "Người dùng mới mất bao lâu để học cách sử dụng hệ thống?",
+          "Thời gian phản hồi? Số user truy cập đồng thời?",
+          "Uptime? Khả năng phục hồi sau sự cố?",
+          "Giao tiếp với hệ thống ngoài qua giao thức gì?",
+          "Khả năng bảo trì, mở rộng, cấu hình?"
+        ],
+        "correct": 4,
+        "explanation": "Supportability xét khả năng bảo trì, mở rộng, kiểm thử và cấu hình trong quá trình vận hành."
+      }
+    ],
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 18",
+    "explanation": "Ghép mỗi câu hỏi với thuộc tính được đo. Thời gian học thao tác, tốc độ phản hồi, khả năng phục hồi, giao tiếp bên ngoài và khả năng bảo trì là các tiêu chí riêng.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 11–12, 22."
+  },
+  {
+    "tier": "main",
+    "prompt": "Theo chuẩn kỹ thuật phân rã yêu cầu, mô hình Cây tính năng (Feature Tree) tiêu chuẩn thường được cấu trúc thành 3 tầng từ trên xuống dưới. Tên gọi đúng của 3 tầng này là gì?",
+    "options": [
+      "Tầng Nghiệp vụ (Business) => Tầng Người dùng (User) => Tầng Kỹ thuật (Technical).",
+      "Tầng Nhu cầu nghiệp vụ (Business) =>Tầng Tính năng (L2: Feature) => Tầng Tính năng con (L3: Sub-feature).",
+      "Tầng Yêu cầu (Requirement) => Tầng Thiết kế (Design) => Tầng Kiểm thử (Test Case).",
+      "Tầng Epics => Tầng User Story => Tầng Task"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-requirements-4-20261214"
+    ],
+    "from": "Phân-tích-yêu-cầu-bài-4.docx, câu 19",
+    "explanation": "Feature Tree bắt đầu từ nhu cầu nghiệp vụ, chia thành các FEAT chính rồi thành Sub-FEAT. Các dãy còn lại lần lượt mô tả góc nhìn yêu cầu, các công đoạn phát triển hoặc cách chia việc. Chúng không biểu diễn ba tầng của cây tính năng.\n\nNguồn đối chiếu: Bài giảng 4 Phân tích và xác định các yêu cầu chi tiết từ yêu cầu ban đầu.pdf, trang PDF 2–3, 23."
+  }
+]

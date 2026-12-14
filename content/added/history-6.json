@@ -1,0 +1,472 @@
+[
+  {
+    "tier": "main",
+    "prompt": "Hội nghị nào của Ban chấp hành Trung ương Đảng Cộng sản Việt Nam khóa VI tập trung giải quyết vấn đề cấp bách trong công tác xây dựng Đảng?",
+    "options": [
+      "Hội nghị Trung ương 8 khóa VI (tháng 3/1990)",
+      "Hội nghị Trung ương 2 khóa VI (tháng 4/1987)",
+      "Hội nghị Trung ương 8 khóa V (tháng 12/1984)",
+      "Hội nghị Bộ Chính trị khóa V (tháng 8/1986)"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 1",
+    "explanation": "Hội nghị Trung ương 8 khóa VI tháng 3/1990 thông qua nghị quyết có nội dung về nhiệm vụ cấp bách trong công tác xây dựng Đảng. Hội nghị Trung ương 2 cùng khóa diễn ra trước đó, còn hai phương án khóa V thuộc nhiệm kỳ khác.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 5."
+  },
+  {
+    "tier": "main",
+    "prompt": "Cương lĩnh năm 2011 của Đảng Cộng sản Việt Nam chỉ ra mấy phương hướng xây dựng chủ nghĩa xã hội ở Việt Nam?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 2",
+    "explanation": "Cương lĩnh năm 2011 nêu tám phương hướng, bắt đầu bằng đẩy mạnh công nghiệp hóa, hiện đại hóa và kết thúc bằng xây dựng Đảng trong sạch, vững mạnh. Bảy là số phương hướng của Cương lĩnh 1991. Năm và sáu đều thiếu so với danh mục năm 2011.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 15."
+  },
+  {
+    "tier": "main",
+    "prompt": "Cương lĩnh 2011 của Đảng Cộng sản Việt Nam yêu cầu giải quyết tốt các mối quan hệ lớn. Hãy chỉ ra các mối quan hệ đó: (chọn nhiều đáp án) (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Quan hệ giữa phát triển lực lượng sản xuất và xây dựng, hoàn thiện quan hệ sản xuất xã hội chủ nghĩa",
+      "Quan hệ giữa phát triển kinh tế và bảo vệ môi trường",
+      "Quan hệ giữa cơ sở hạ tầng và kiến trúc thượng tầng xã hội chủ nghĩa",
+      "Quan hệ giữa kinh tế thị trường và định hướng xã hội chủ nghĩa"
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 3",
+    "explanation": "Hai cặp có trong danh mục năm 2011 là lực lượng sản xuất với quan hệ sản xuất và kinh tế thị trường với định hướng xã hội chủ nghĩa. Hai cặp về môi trường và kiến trúc thượng tầng không được liệt kê riêng theo cách diễn đạt của đề trong tám mối quan hệ này.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 16."
+  },
+  {
+    "tier": "main",
+    "prompt": "Nghị quyết về đổi mới căn bản, toàn diện giáo dục và đào tạo, đáp ứng yêu cầu của công nghiệp hóa, hiện đại hóa trong điều kiện kinh tế thị trường hội nhập nền kinh tế quốc tế được đưa ra trong hội nghị nào của Đảng Cộng sản Việt Nam?",
+    "options": [
+      "Hội nghị Trung ương 4 Khóa XI (1/2012)",
+      "Hội nghị Trung ương 5 Khóa XI (5/2012)",
+      "Hội nghị Trung ương 8 Khóa XI (11/2013)",
+      "Hội nghị Trung ương 9 Khóa XI (6/2014)"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 4",
+    "explanation": "Bài giảng gắn nghị quyết đổi mới căn bản, toàn diện giáo dục và đào tạo với Hội nghị Trung ương 8 khóa XI tháng 11/2013. Hai hội nghị năm 2012 diễn ra trước mốc này và Hội nghị Trung ương 9 năm 2014 diễn ra sau đó.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 19–20."
+  },
+  {
+    "tier": "main",
+    "prompt": "Việt Nam và Hoa Kỳ thiết lập quan hệ ngoại giao năm nào?",
+    "options": [
+      "1994",
+      "1995",
+      "1996",
+      "1997"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 5",
+    "explanation": "Việt Nam và Hoa Kỳ đặt quan hệ ngoại giao vào tháng 7/1995. Đây cũng là tháng Việt Nam gia nhập ASEAN. Năm 1994 sớm hơn một năm, còn 1996 và 1997 đều muộn hơn.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 9."
+  },
+  {
+    "tier": "main",
+    "prompt": "Động lực của công nghiệp hóa, hiện đại hóa trong thời kỳ mới được Đảng Cộng sản Việt Nam xác định là nhân tố nào?",
+    "options": [
+      "Con người",
+      "Khoa học và công nghệ",
+      "Nguồn lực trong nước",
+      "Nguồn lực bên ngoài"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 6",
+    "explanation": "Quan điểm thứ tư xác định khoa học và công nghệ là động lực của công nghiệp hóa, hiện đại hóa. Con người là yếu tố cơ bản cho phát triển bền vững. Nguồn lực trong nước và bên ngoài được đề cập khi bàn cách huy động nguồn lực.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Quan niệm về nền văn hóa Việt Nam có đặc trưng tiên tiến, đậm đà bản sắc dân tộc được đưa ra lần đầu tiên trong hội nghị nào của Đảng Cộng sản Việt Nam?",
+    "options": [
+      "Hội nghị Trung ương 2 khóa VIII (12/1996)",
+      "Hội nghị Trung ương 3 khóa VIII (6/1997)",
+      "Hội nghị Trung ương 4 khóa VIII (12/1997)",
+      "Hội nghị Trung ương 5 khóa VIII (7/1998)"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 7",
+    "explanation": "Hội nghị Trung ương 5 khóa VIII tháng 7/1998 ban hành nghị quyết chuyên đề về xây dựng và phát triển văn hóa. Ba hội nghị còn lại không phải mốc ban hành nghị quyết này.\n\nLưu ý: Đề dùng cụm “lần đầu tiên” nhưng trang 6 đã nêu đặc trưng văn hóa ấy trong Cương lĩnh 1991. Word chọn mốc hội nghị năm 1998. Cần phân biệt thời điểm nêu đặc trưng và thời điểm ra nghị quyết chuyên đề.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 6, 12, 23, 26."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội nào của Đảng Cộng sản Việt Nam đề ra nhiệm vụ trọng tâm tập trung kiểm soát đại dịch Covid – 19, tiêm chủng đại trà văcxin Covid – 19 cho cộng đồng?",
+    "options": [
+      "Đại hội X",
+      "Đại hội XI",
+      "Đại hội XII",
+      "Đại hội XIII"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 8",
+    "explanation": "Đại hội XIII diễn ra đầu năm 2021, khi nhiệm vụ kiểm soát COVID-19 và tiêm chủng cho cộng đồng được đặt ra cùng phục hồi kinh tế. Đại hội X, XI và XII đều diễn ra trước giai đoạn này.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 20–21."
+  },
+  {
+    "tier": "main",
+    "prompt": "Nội dung Chỉ thị số 03-CT/TƯ (5/2011) của Bộ Chính trị bàn về vấn đề gì?",
+    "options": [
+      "Xây dựng hệ thống cơ sở hạ tầng",
+      "Sắp xếp, đổi mới và nâng cao hiệu quả doanh nghiệp nhà nước",
+      "Tiếp tục đẩy mạnh việc học tập và làm theo tấm gương đạo đức Hồ Chí Minh",
+      "Một số vấn đề cấp bách về xây dựng Đảng hiện nay"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 9",
+    "explanation": "Chỉ thị 03-CT/TƯ tháng 5/2011 tiếp tục đẩy mạnh học tập và làm theo tấm gương đạo đức Hồ Chí Minh. Xây dựng hạ tầng, đổi mới doanh nghiệp nhà nước và các vấn đề cấp bách về xây dựng Đảng là các chủ đề khác trong nhiệm kỳ.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 19."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đường lối đổi mới đất nước được đề ra tại Đại hội VI của Đảng Cộng sản Việt Nam đã giải quyết vấn đề quan trọng nào của cách mạng Việt Nam?",
+    "options": [
+      "Đề ra đường lối công nghiệp hóa, hiện đại hóa trong thời kỳ mới",
+      "Đề ra con đường quá độ lên chủ nghĩa xã hội phù hợp với đặc điểm của Việt Nam",
+      "Đề ra lối thoát cho cuộc khủng hoảng kinh tế - xã hội lúc bấy giờ",
+      "Đưa ra đường lối xây dựng và phát triển nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc văn hóa dân tộc"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 10",
+    "explanation": "Đất nước khi ấy thiếu hàng hóa, sản xuất không đủ tiêu dùng và lạm phát cao. Đường lối đổi mới ở Đại hội VI nhằm tìm lối thoát cho khủng hoảng kinh tế – xã hội. Các phương án kia nói về định hướng lâu dài hoặc chủ trương chuyên đề ở giai đoạn sau.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 1–2."
+  },
+  {
+    "tier": "main",
+    "prompt": "Hội nghị giữa nhiệm kỳ Đại hội VII của Đảng Cộng sản Việt Nam chỉ ra các nguy cơ, thách thức lớn đối với quá trình đi lên xây dựng chủ nghĩa xã hội ở Việt Nam. Theo em, nguy cơ nào tác động trực tiếp đến việc đi lên xây dựng chủ nghĩa xã hội ở Việt Nam?",
+    "options": [
+      "Nguy cơ chệch hướng xã hội chủ nghĩa nếu không khắc phục được những chủ trương, chính sách và chỉ đạo thực hiện",
+      "Nguy cơ từ tình trạng tham nhũng, lãng phí chưa được ngăn chặn, đẩy lùi",
+      "Nguy cơ tụt hậu xa hơn về kinh tế so với các nước trong khu vực và trên thế giới",
+      "Nguy cơ từ những âm mưu, hành động “diễn biến hòa bình” của thế lực thù địch vẫn thường trực và có những biểu hiện mới"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 11",
+    "explanation": "Tụt hậu kinh tế làm giảm khả năng tạo nguồn lực cho phát triển đất nước so với khu vực và thế giới. Chệch hướng, tham nhũng và “diễn biến hòa bình” cũng nằm trong bốn nguy cơ.\n\nLưu ý: Trang 8 liệt kê cả bốn, không xếp hạng mức tác động trực tiếp. Bài chấm theo lựa chọn về kinh tế trong Word.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 8."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội VI của Đảng Cộng sản Việt Nam rút ra các bài học kinh nghiệm quý báu. Hãy xác định phương án sai trong các bài học sau:",
+    "options": [
+      "Trong toàn bộ hoạt động của mình Đảng phải quán triệt tư tưởng “lấy dân làm gốc”",
+      "Đảng phải xuất phát từ thực tế, tôn trọng và hành động theo quy luật khách quan",
+      "Đảng phải nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội",
+      "Chăm lo xây dựng Đảng ngang tầm với một Đảng cầm quyền"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 12",
+    "explanation": "Đề yêu cầu tìm phương án sai trong danh sách bài học của Đại hội VI. Lấy dân làm gốc, tôn trọng quy luật khách quan và chăm lo xây dựng Đảng đều có trong danh sách. Bài học còn lại là kết hợp sức mạnh dân tộc với sức mạnh thời đại, nên phương án về ngọn cờ độc lập dân tộc và chủ nghĩa xã hội nằm ngoài danh sách này.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 2, 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội VI của Đảng Cộng sản Việt Nam đề ra mấy phương hướng phát triển kinh tế?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 13",
+    "explanation": "Danh mục phương hướng phát triển kinh tế được đánh số từ 1 đến 5, bắt đầu ở bố trí lại cơ cấu sản xuất và kết thúc ở mở rộng, nâng cao hiệu quả kinh tế đối ngoại. Đếm bốn sẽ thiếu phần cuối, còn sáu hoặc bảy vượt số mục.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 2–3."
+  },
+  {
+    "tier": "main",
+    "prompt": "Tìm từ còn thiếu trong dấu ba chấm sau : Chủ đề Đại hội XIII của Đảng Cộng sản Việt Nam đưa ra là “Tăng cường xây dựng, chỉnh đốn Đảng và … trong sạch, vững mạnh ; khơi dậy khát vọng phát triển đất nước, phát huy ý chí, sức mạnh đại đoàn kết dân tộc kết hợp với sức mạnh thời đại”",
+    "options": [
+      "Bộ máy chính quyền",
+      "Mặt trận Tổ quốc Việt Nam",
+      "Nhà nước pháp quyền xã hội chủ nghĩa",
+      "Hệ thống chính trị"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 14",
+    "explanation": "Cụm cần điền là “hệ thống chính trị”. Đây là phạm vi bao quát của nhiệm vụ xây dựng, chỉnh đốn cùng với Đảng. Bộ máy chính quyền, Mặt trận Tổ quốc hoặc Nhà nước pháp quyền chỉ nêu từng bộ phận hay thiết chế cụ thể.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 20–21."
+  },
+  {
+    "tier": "main",
+    "prompt": "Hội nghị Trung ương 3 (6/1997) của Đảng Cộng sản Việt Nam đưa ra Chiến lược cán bộ thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước. Hội nghị đưa ra mấy tiêu chuẩn để xây dựng cán bộ trong thời kỳ mới?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 15",
+    "explanation": "Có thể đếm sáu ý theo từng câu ở đoạn tiêu chuẩn cán bộ, gồm yêu nước và tận tụy, cần kiệm liêm chính, chống tham nhũng, kỷ luật, trung thực và gắn bó với dân, cuối cùng là trình độ và năng lực. Đếm bốn hoặc năm gộp các ý, còn bảy tách thêm một ý. Word chọn sáu.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 11–12."
+  },
+  {
+    "tier": "main",
+    "prompt": "Lực lượng kinh tế nào giữ vai trò chủ đạo trong đường lối công nghiệp hóa, hiện đại hóa trong thời kỳ mới?",
+    "options": [
+      "Kinh tế tư nhân",
+      "Kinh tế có vốn đầu tư nước ngoài",
+      "Kinh tế tập thể",
+      "Kinh tế nhà nước"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 16",
+    "explanation": "Quan điểm thứ hai nêu công nghiệp hóa là sự nghiệp của toàn dân và mọi thành phần kinh tế, trong đó kinh tế nhà nước giữ vai trò chủ đạo. Các khu vực tư nhân, tập thể và có vốn đầu tư nước ngoài cùng tham gia nhưng không được giao vai trò ấy trong đoạn này.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Chủ trương đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước trong thời kỳ mới được đặt ra trong Đại hội nào của Đảng Cộng sản Việt Nam?",
+    "options": [
+      "Đại hội VI",
+      "Đại hội VII",
+      "Đại hội VIII",
+      "Đại hội IX"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 17",
+    "explanation": "Đại hội VIII năm 1996 đề ra quan điểm đẩy mạnh công nghiệp hóa, hiện đại hóa trong thời kỳ mới. Đại hội VI mở đầu đổi mới, Đại hội VII thông qua Cương lĩnh 1991, còn Đại hội IX diễn ra sau mốc đề hỏi.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 9–10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Cương lĩnh năm 2011 của Đảng Cộng sản Việt Nam đưa ra mô hình xã hội xã hội chủ nghĩa mà nhân dân ta xây dựng có mấy đặc trưng?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 18",
+    "explanation": "Mô hình năm 2011 có tám đặc trưng, mở đầu bằng mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh. Sáu là số đặc trưng nêu trong Cương lĩnh 1991. Bảy và chín không khớp danh mục năm 2011.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 14–15."
+  },
+  {
+    "tier": "main",
+    "prompt": "Để thực hiện thành công các mục tiêu cụ thể và các chỉ tiêu chủ yếu về phát triển kinh tế xã hội 5 năm 2021-2025, Đại hội XIII của Đảng Cộng sản Việt Nam đề ra mấy nhiệm vụ trọng tâm trong nhiệm kỳ đại hội?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 19",
+    "explanation": "Phần nhiệm vụ trọng tâm có sáu nhóm, từ xây dựng, chỉnh đốn Đảng đến quản lý tài nguyên và bảo vệ môi trường. Đếm bốn hay năm sẽ bỏ sót nhóm ở trang 22. Phần ba đột phá chiến lược tiếp theo có tiêu đề riêng, không tính thành nhiệm vụ thứ bảy.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 21–22."
+  },
+  {
+    "tier": "main",
+    "prompt": "Bài học kinh nghiệm quan trọng nhất rút ra trong quá trình đổi mới đất nước là:",
+    "options": [
+      "Ưu tiên phát triển kinh tế",
+      "Đảng phải chủ động nắm bắt, nghiên cứu, dự báo tình hình, không để bị động, bất ngờ trong mọi tình huống",
+      "Kết hợp sức mạnh dân tộc và sức mạnh thời đại",
+      "Công tác xây dựng, chỉnh đốn Đảng phải tiến hành quyết liệt, toàn diện đồng bộ"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 20",
+    "explanation": "Bài học đầu tiên nhấn mạnh xây dựng, chỉnh đốn Đảng quyết liệt, toàn diện và đồng bộ. Các ý về phát triển kinh tế, dự báo và kết hợp các nguồn sức mạnh đề cập những mặt khác của quá trình đổi mới.\n\nLưu ý: Giáo trình trình bày theo thứ tự, không ghi rõ thứ hạng “quan trọng nhất”. Bài giữ đáp án Word.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 25–26."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đường lối đổi mới đất nước được Đảng đề ra tại Đại hội VI của Đảng Cộng sản Việt Nam. Đại hội diễn ra năm nào?",
+    "options": [
+      "1976",
+      "1982",
+      "1986",
+      "1991"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 21",
+    "explanation": "Đại hội VI họp tại Hà Nội tháng 12/1986 và đề ra đường lối đổi mới. Các năm 1976, 1982 và 1991 lần lượt gắn với Đại hội IV, V và VII.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 1–2."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội VII của Đảng Cộng sản Việt Nam, xác định các đặc trưng cơ bản của chế độ xã hội chủ nghĩa của nhân dân ta xây dựng. Xác định phương án sai?",
+    "options": [
+      "Do nhân dân lao động làm chủ",
+      "Có nền văn hóa tiên tiến đậm đà bản sắc văn hóa dân tộc",
+      "Con người được giải phóng khỏi áp bức, bất công",
+      "Phân phối theo nhu cầu của người lao động"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 22",
+    "explanation": "Cần tìm nội dung không thuộc sáu đặc trưng năm 1991. Cương lĩnh nêu làm theo năng lực, hưởng theo lao động nên “phân phối theo nhu cầu” không khớp. Nhân dân lao động làm chủ, văn hóa tiên tiến và giải phóng con người đều thuộc mô hình này.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội Đảng toàn quốc lần thứ XIII của Đảng Cộng sản Việt Nam đề ra 3 đột phá chiến lược. Tìm ra phương án trả lời sai?",
+    "options": [
+      "Hoàn thiện đồng bộ thể chế",
+      "Phát triển nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao",
+      "Tăng cường xây dựng, chỉnh đốn Đảng",
+      "Xây dựng cơ sở hạ tầng đồng bộ"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 23",
+    "explanation": "Ba đột phá là hoàn thiện thể chế, phát triển nguồn nhân lực và xây dựng kết cấu hạ tầng. Xây dựng, chỉnh đốn Đảng thuộc nhóm nhiệm vụ trọng tâm. Vì đề hỏi phương án sai trong ba đột phá nên chọn nội dung này.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 21–22."
+  },
+  {
+    "tier": "main",
+    "prompt": "Ba chương trình kinh tế lớn mà Đại hội VI của Đảng Cộng sản Việt Nam tập trung phát triển là:",
+    "options": [
+      "Lương thực - thực phẩm, hàng công nghiệp nặng và hàng xuất khẩu",
+      "Khai khoáng, hàng tiêu dùng và hàng xuất khẩu",
+      "Lương thực - thực phẩm, hàng tiêu dùng và hàng xuất khẩu",
+      "Trồng trọt, chăn nuôi và hàng xuất khẩu"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 24",
+    "explanation": "Đại hội VI tập trung vào lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu. Công nghiệp nặng hoặc khai khoáng không thể thay cho một trong ba chương trình. Tách trồng trọt và chăn nuôi thành hai chương trình cũng làm mất nhóm hàng tiêu dùng.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 2."
+  },
+  {
+    "tier": "main",
+    "prompt": "Cương lĩnh năm 1991 của Đảng Cộng sản Việt Nam bàn về vấn đề nào trong các vấn đề sau đây?",
+    "options": [
+      "Ổn định và phát triển kinh tế - xã hội đến năm 2000",
+      "Xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội",
+      "Đẩy mạnh Công nghiệp hóa, hiện đại hóa đất nước",
+      "Xây dựng và phát triển nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc văn hóa dân tộc"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 25",
+    "explanation": "Cương lĩnh 1991 xác định đường hướng xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội. Chiến lược kinh tế – xã hội đến năm 2000 là văn kiện có phạm vi khác. Công nghiệp hóa và văn hóa là từng lĩnh vực cụ thể.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 5–6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đại hội VII của Đảng Cộng sản Việt Nam đề ra mấy phương hướng xây dựng chủ nghĩa xã hội?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 3,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 26",
+    "explanation": "Cương lĩnh thông qua tại Đại hội VII nêu bảy phương hướng, từ xây dựng Nhà nước xã hội chủ nghĩa đến xây dựng Đảng trong sạch, vững mạnh. Sáu là số đặc trưng, năm là số bài học lớn, còn bốn không đủ số phương hướng.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 6–7."
+  },
+  {
+    "tier": "main",
+    "prompt": "Nguyên nhân khách quan dẫn đến những hạn chế, khuyết điểm của công cuộc đổi mới đất nước là:",
+    "options": [
+      "Công tác nghiên cứu lý luận, tổng kết kinh nghiệm chưa được coi trọng đúng mức",
+      "Tình hình thế giới và khu vực có những mặt tác động không thuận lợi tới tình hình đất nước",
+      "Công tác dự báo tình hình chậm và thiếu chính xác ảnh hưởng đến việc ra các quyết sách của Đảng",
+      "Việc giáo dục, rèn luyện Đảng viên chưa được coi trọng thường xuyên, đúng mức, chưa đáp ứng yêu cầu của công cuộc đổi mới"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 27",
+    "explanation": "Tác động bất lợi từ tình hình thế giới và khu vực đến từ môi trường bên ngoài nên là nguyên nhân khách quan. Hạn chế trong nghiên cứu lý luận, dự báo và rèn luyện đảng viên đều liên quan công việc do các tổ chức trong nước thực hiện.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 24–25."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đảng Cộng sản Việt Nam đề ra mấy quan điểm về công nghiệp hóa đất nước trong thời kỳ mới?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 28",
+    "explanation": "Đại hội VIII nêu sáu quan điểm chỉ đạo công nghiệp hóa, hiện đại hóa, trong đó có phát huy nguồn lực con người và coi khoa học, công nghệ là động lực. Danh mục kết thúc ở quan điểm thứ sáu nên bốn, năm hoặc bảy đều không khớp.\n\nNguồn đối chiếu: Bài 6.pdf, trang PDF 9–10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Đâu là nội dung, bước đi để thực hiện công nghiệp hóa xã hội chủ nghĩa trong chặng đường đầu tiên được đề ra tại Đại hội V (1982) của Đảng? (chọn 2 đáp án đúng)",
+    "options": [
+      "Cải cách hành chính theo mô hình phương Tây",
+      "Tự do hóa thương mại và tư nhân hóa doanh nghiệp nhà nước",
+      "Tập trung sức phát triển mạnh nông nghiệp, coi nông nghiệp là mặt trận hàng đầu",
+      "Kết hợp nông nghiệp, công nghiệp hàng tiêu dùng và công nghiệp nặng trong cơ cấu công-nông nghiệp hợp lý"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "sources": [
+      "lms-history-6-20261214"
+    ],
+    "from": "Lịch-sử-đảng-bài-6.docx, câu 29",
+    "explanation": "Đại hội V đặt nông nghiệp ở vị trí hàng đầu để tạo cơ sở đẩy mạnh công nghiệp hóa. Word cũng chọn phương án kết hợp nông nghiệp với các ngành công nghiệp trong cơ cấu hợp lý. Cải cách theo mô hình phương Tây và tư nhân hóa không thuộc chủ trương được nêu.\n\nLưu ý: Câu này nằm cuối đề Bài 6 nhưng hỏi Đại hội V năm 1982. Phần đối chiếu thuộc Bài 5, trang 7 nêu trực tiếp vai trò của nông nghiệp, trang 9 bàn cơ cấu đầu tư sau đó. Giữ cả hai lựa chọn đỏ trong đề.\n\nNguồn đối chiếu: Bài 5.pdf, trang PDF 7, 9."
+  }
+]

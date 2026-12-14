@@ -36,6 +36,16 @@
       "id": "history-5",
       "subject": "history",
       "title": "Bài 5. Thống nhất đất nước về mặt nhà nước và xây dựng chủ nghĩa xã hội (1975–1986)"
+    },
+    {
+      "id": "requirements-4",
+      "subject": "requirements",
+      "title": "Bài 4. Phân tích yêu cầu chi tiết và xác định FEAT, UC, SUPL"
+    },
+    {
+      "id": "history-6",
+      "subject": "history",
+      "title": "Bài 6. Đổi mới, công nghiệp hóa, hiện đại hóa và hội nhập quốc tế (từ 1986 đến nay)"
     }
   ],
   "explanationCorrections": [
@@ -114,6 +124,34 @@
       "filename": "Phân-tích-yêu-cầu-bài-3-bản-đầy-đủ.docx",
       "title": "Phân tích và quản lý yêu cầu · Bài 3 · Bản cập nhật 10/12/2026",
       "sha256": "fdefa90df9838cecaf60fff560b81ad4425fdc47b33c3fc11fab8a578484c3a3"
+    },
+    {
+      "id": "lms-distributed-5-20261214",
+      "chapter": "distributed-5",
+      "filename": "Phân-tán-bài-5.docx",
+      "title": "Phát triển ứng dụng phân tán · Bài 5",
+      "sha256": "d5c61851205f31786325737ee8bcdbc110bffe7d6484ab5c61c0d7f9ad7dfbe3"
+    },
+    {
+      "id": "lms-lan-6-20261214",
+      "chapter": "lan-6",
+      "filename": "Mạng-lan-bài-6.docx",
+      "title": "Công nghệ mạng LAN · Bài 6",
+      "sha256": "f7f5ceb6e84051e1a64f38de0d3b0157229bce7dffe5a18b1a12721f648842da"
+    },
+    {
+      "id": "lms-requirements-4-20261214",
+      "chapter": "requirements-4",
+      "filename": "Phân-tích-yêu-cầu-bài-4.docx",
+      "title": "Phân tích và quản lý yêu cầu · Bài 4",
+      "sha256": "43b70e5956de747ff37905e7a60f65c6a3215b5d47219fc6481e56ca5a6862cc"
+    },
+    {
+      "id": "lms-history-6-20261214",
+      "chapter": "history-6",
+      "filename": "Lịch-sử-đảng-bài-6.docx",
+      "title": "Lịch sử Đảng · Bài 6",
+      "sha256": "1211e44092d1fb84569f45468af1e6bf5da8c07f8f5d0001ec2e90d05634b1fa"
     }
   ],
   "questionUpdates": {

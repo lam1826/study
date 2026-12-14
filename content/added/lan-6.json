@@ -1,5 +1,437 @@
 [
   {
+    "tier": "main",
+    "prompt": "Giao thức nào không thuộc nhóm EtherChannel?",
+    "options": [
+      "LACP",
+      "PAgP",
+      "RIP",
+      "None"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 1",
+    "explanation": "LACP và PAgP là hai giao thức thương lượng EtherChannel. RIP phục vụ định tuyến, nên thuộc nhóm khác. Phương án None không phù hợp vì đã có một giao thức thỏa điều kiện đề hỏi.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 6, 22."
+  },
+  {
+    "tier": "main",
+    "prompt": "Traffic qua EtherChannel phụ thuộc vào yếu tố nào?",
+    "options": [
+      "Thuật toán load balancing",
+      "Dung lượng RAM",
+      "VLAN ID",
+      "Số port vật lý"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 2",
+    "explanation": "Switch dùng thuật toán cân bằng tải để ánh xạ từng luồng vào đường thành viên theo các trường được chọn. Số cổng giới hạn số đường có thể dùng, còn RAM và VLAN ID không quyết định cách phân phối mô tả trong bài.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4–5."
+  },
+  {
+    "tier": "main",
+    "prompt": "Giao thức EtherChannel nào là độc quyền của Cisco?",
+    "options": [
+      "LACP",
+      "PAgP",
+      "STP",
+      "VLAN"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 3",
+    "explanation": "PAgP là giao thức thương lượng EtherChannel riêng của Cisco. LACP là chuẩn IEEE, STP xử lý vòng lặp và VLAN dùng để phân chia mạng logic.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Lợi ích lớn nhất của EtherChannel là gì?",
+    "options": [
+      "Tăng tốc độ mạng và cung cấp khả năng dự phòng",
+      "Giảm chi phí dây dẫn",
+      "Thay thế các giao thức Layer 3",
+      "Tự động cấu hình VLAN"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 4",
+    "explanation": "Nhiều đường cùng chuyển tiếp giúp tăng tổng băng thông. Khi một đường hỏng, các đường còn lại tiếp tục mang lưu lượng. Cơ chế này không tự cấu hình VLAN, thay thế định tuyến hay làm giảm số dây cần cho các đường thành viên.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 3–4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào sau đây cấu hình LACP với mode Active?",
+    "options": [
+      "channel-group 1 mode auto",
+      "channel-group 1 mode desirable",
+      "channel-group 1 mode active",
+      "channel-group 1 mode passive"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 5",
+    "explanation": "Từ khóa active trong lệnh channel-group 1 mode active yêu cầu cổng chủ động thương lượng LACP. Passive chỉ đáp lại yêu cầu. Auto và desirable là hai chế độ thương lượng của PAgP.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 9–11."
+  },
+  {
+    "tier": "main",
+    "prompt": "Cấu hình EtherChannel trên hai switch với giao thức LACP, port gig 1/0/1 và gig 1/0/2 là Active Port, còn gig 1/0/3 và gig 1/0/4 là Hot-Standby. Lệnh nào cần thiết để thực hiện điều này?",
+    "options": [
+      "channel-protocol pagp",
+      "channel-group 1 mode passive",
+      "lacp port-priority 100",
+      "lacp port-priority 65535"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 6",
+    "explanation": "Đặt lacp port-priority 100 cho hai cổng muốn ưu tiên làm giảm Port ID so với các cổng dùng mặc định 32768. Giá trị 65535 làm giảm ưu tiên. Passive chỉ quy định cách thương lượng, còn pagp chọn giao thức khác.\n\nLưu ý: Chỉ giảm port-priority chưa bảo đảm hai cổng còn lại chuyển sang Hot-Standby. Phải có giới hạn số cổng hoạt động phù hợp. Đáp án giữ theo Word.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 6, 9–10, 17–18."
+  },
+  {
+    "tier": "main",
+    "prompt": "Điều kiện nào để một port trở thành Active Port trong LACP?",
+    "options": [
+      "Port có MAC nhỏ nhất",
+      "Port có port-id nhỏ hơn",
+      "Port có số thứ tự lớn nhất",
+      "Port có IP nhỏ nhất"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 7",
+    "explanation": "Khi cần chọn giữa các cổng đủ điều kiện, LACP ưu tiên Port ID nhỏ hơn. Port ID ghép độ ưu tiên cổng và số cổng. Địa chỉ MAC hoặc IP của cổng và số cổng lớn nhất không phải tiêu chí chọn trong bảng 6.2.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 9."
+  },
+  {
+    "tier": "main",
+    "prompt": "Tại sao EtherChannel được sử dụng thay vì nâng cấp module Switch để tăng băng thông?",
+    "options": [
+      "Dễ dàng triển khai hơn",
+      "Chi phí thấp hơn và không gây Loop khi sử dụng đúng cách",
+      "Không yêu cầu thiết bị hỗ trợ EtherChannel",
+      "Tăng tốc độ không giới hạn"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 8",
+    "explanation": "Tận dụng cổng hiện có giúp tránh chi phí thay module. Khi cấu hình đúng ở cả hai đầu, STP nhìn cả nhóm như một liên kết. Mức độ dễ triển khai tùy thiết bị, cả hai đầu phải hỗ trợ EtherChannel và băng thông vẫn bị giới hạn bởi các đường thành viên.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 1–4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi nào mode \"passive\" của LACP hoạt động?",
+    "options": [
+      "Khi nhận gói tin thương lượng từ neighbor",
+      "Khi khởi xướng thương lượng với neighbor",
+      "Khi được cấu hình với mode \"on\"",
+      "Khi không có neighbor kết nối"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 9",
+    "explanation": "Passive chờ gói thương lượng LACP từ thiết bị bên kia rồi mới đáp lại. Active mới khởi xướng. Chế độ on không thương lượng, còn thiếu thiết bị đối tác thì không thể hình thành nhóm qua LACP.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 6–7, 10."
+  },
+  {
+    "tier": "main",
+    "prompt": "EtherChannel tăng băng thông bằng cách nào?",
+    "options": [
+      "Nâng cấp module Switch",
+      "Bó nhiều link vật lý thành một link ảo",
+      "Thay dây dẫn",
+      "Thay Switch"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 10",
+    "explanation": "EtherChannel gộp nhiều liên kết vật lý thành một liên kết logic. Ví dụ bốn đường 1 Gbps tạo tổng băng thông danh nghĩa 4 Gbps cho nhiều luồng. Thay dây, module hoặc switch không phải thao tác gộp đường.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 3–4."
+  },
+  {
+    "tier": "main",
+    "prompt": "LACP khác gì so với PAgP?",
+    "options": [
+      "LACP là chuẩn quốc tế, PAgP là chuẩn của Cisco",
+      "PAgP hỗ trợ nhiều switch hơn LACP",
+      "LACP chỉ hoạt động trên các cổng tốc độ 10GE",
+      "PAgP không hỗ trợ load balancing"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 11",
+    "explanation": "LACP tuân theo IEEE 802.3ad, còn PAgP thuộc Cisco. Do đó không thể suy ra PAgP tương thích rộng hơn. LACP không chỉ dùng với 10GE, và cân bằng tải là cơ chế của nhóm đường kể cả khi dùng PAgP.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4, 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Một trong những chế độ hoạt động của LACP là gì?",
+    "options": [
+      "Auto",
+      "Dynamic",
+      "Passive",
+      "Standby"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 12",
+    "explanation": "Passive là chế độ LACP chờ thiết bị bên kia khởi xướng. Auto thuộc PAgP, Dynamic không phải từ khóa trong cú pháp này. Standby chỉ vai trò dự phòng của cổng.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 6–7, 10."
+  },
+  {
+    "tier": "main",
+    "prompt": "EtherChannel khác gì so với việc mở nhiều kết nối dây mà không cấu hình EtherChannel?",
+    "options": [
+      "Giảm chi phí dây dẫn",
+      "EtherChannel cho phép tăng băng thông mà không bị STP Block",
+      "EtherChannel không hỗ trợ load balancing",
+      "EtherChannel yêu cầu nâng cấp Switch"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 13",
+    "explanation": "Với nhiều đường lớp 2 độc lập, STP có thể chặn đường dư để tránh vòng lặp. Khi gộp đúng, STP coi nhóm là một cổng nên nhiều thành viên có thể chia tải. Việc này không nhằm giảm dây và không nhất thiết phải thay switch.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 3–4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Lệnh nào sau đây cấu hình load balancing dựa trên port nguồn và đích?",
+    "options": [
+      "Switch(config)# load-balance src-dst-port",
+      "Switch(config)# port-channel load-balance src-dst-port",
+      "Switch(config)# load-balance vlan",
+      "Switch(config)# load-balance src-dst-mac"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 14",
+    "explanation": "Lệnh toàn cục bắt đầu bằng port-channel load-balance. Tham số src-dst-port đưa cả cổng TCP/UDP nguồn và đích vào phép băm. Các lệnh còn lại thiếu port-channel hoặc chọn nhầm tiêu chí VLAN hay MAC.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4, 10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Mode \"desirable\" trong PAgP hoạt động như thế nào?",
+    "options": [
+      "Khởi xướng và phản hồi thương lượng với neighbor",
+      "Chỉ phản hồi thương lượng nếu neighbor khởi xướng",
+      "Không gửi gói tin thương lượng với neighbor",
+      "Hoạt động giống như mode \"on\" nhưng an toàn hơn"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 15",
+    "explanation": "Desirable chủ động gửi yêu cầu PAgP và có thể thương lượng với đầu kia ở auto hoặc desirable. Chỉ chờ phản hồi là đặc điểm của auto. Mode on tạo nhóm tĩnh, bỏ qua thương lượng.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 7, 9."
+  },
+  {
+    "tier": "main",
+    "prompt": "Nếu một link thuộc EtherChannel bị down, traffic sẽ được chuyển qua các link còn lại trong bao lâu?",
+    "options": [
+      "Vài giây",
+      "Vài mili giây",
+      "Vài phút",
+      "Ngay lập tức"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 16",
+    "explanation": "Bài giảng mô tả việc chuyển lưu lượng sang đường còn hoạt động mất vài mili giây. Nhóm vẫn hoạt động nên không phải chờ STP hội tụ lại. Vài giây hoặc vài phút đều dài hơn mốc này, còn “ngay lập tức” bỏ qua thời gian chuyển đường.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4."
+  },
+  {
+    "tier": "main",
+    "prompt": "LACP có thể ghép tối đa bao nhiêu link vật lý trong một EtherChannel?",
+    "options": [
+      "8",
+      "12",
+      "16",
+      "24"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 17",
+    "explanation": "LACP quản lý tối đa 16 đường trong ví dụ của bài, gồm 8 Active và 8 Hot-Standby. Con số 8 chỉ tính số đường đang chuyển tiếp. Hai giá trị 12 và 24 không phải giới hạn được nêu.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi cấu hình load balancing cho EtherChannel, tham số nào có thể được sử dụng?",
+    "options": [
+      "src-dst-port",
+      "vlan-id",
+      "mac-address",
+      "network-id"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 18",
+    "explanation": "Tham số src-dst-port chọn đồng thời cổng nguồn và cổng đích để tính giá trị băm. vlan-id, network-id và tên chung mac-address không phải tham số của lệnh minh họa.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4–5, 10."
+  },
+  {
+    "tier": "main",
+    "prompt": "Nếu một port trong EtherChannel bị down, Switch sẽ xử lý thế nào?",
+    "options": [
+      "Tự động ngắt EtherChannel",
+      "Tự động chuyển traffic sang các link khác trong vài miliseconds",
+      "Dừng toàn bộ traffic qua EtherChannel",
+      "Báo lỗi và không xử lý"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 19",
+    "explanation": "Khi vẫn còn liên kết hoạt động, switch tự phân phối lại lưu lượng qua các đường đó trong vài mili giây. Một cổng hỏng không làm cả nhóm ngắt, dừng mọi lưu lượng hay chỉ phát cảnh báo rồi bỏ mặc luồng.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Giao thức cấu hình EtherChannel nào thuộc chuẩn IEEE 802.3ad?",
+    "options": [
+      "PAgP",
+      "LACP",
+      "STP",
+      "VLAN"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 20",
+    "explanation": "IEEE 802.3ad là chuẩn gộp liên kết mà LACP sử dụng trong bài. PAgP là giao thức riêng của Cisco. STP chống vòng lặp, còn VLAN tổ chức mạng logic.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi cấu hình EtherChannel, điều kiện nào phải thỏa mãn giữa các cổng vật lý?",
+    "options": [
+      "Các cổng phải thuộc cùng một VLAN",
+      "Các cổng phải có tốc độ và duplex giống nhau",
+      "Các cổng phải thuộc cùng một module",
+      "Các cổng phải được cấu hình trunk mode"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 21",
+    "explanation": "Các cổng phải đồng nhất về tốc độ và duplex. Yêu cầu VLAN phụ thuộc cổng access hay trunk, và bài còn cho phép cổng định tuyến. Không có yêu cầu chung phải dùng một module hoặc luôn cấu hình trunk.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Điều kiện nào sau đây là bắt buộc khi cấu hình EtherChannel giữa hai Switch?",
+    "options": [
+      "Các port phải có cùng tốc độ, băng thông, và mode Switchport",
+      "Chỉ cần cấu hình EtherChannel trên một Switch",
+      "Port có thể có tốc độ khác nhau nhưng phải chung Native VLAN",
+      "Không yêu cầu cấu hình giống nhau giữa các port"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 22",
+    "explanation": "Hai đầu cần cấu hình tương thích về tốc độ, băng thông và chế độ switchport. Cùng Native VLAN không bù được chênh lệch tốc độ. Chỉ cấu hình một phía hoặc để các cổng tùy ý có thể làm nhóm hoạt động sai.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 23. Switch nào sẽ quyết định Active Port nếu không cấu hình system-priority?",
+    "options": [
+      "Switch có system-id nhỏ hơn",
+      "Switch có số lượng cổng nhiều hơn",
+      "Switch có VLAN nhỏ hơn",
+      "Switch có địa chỉ MAC lớn hơn"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 23",
+    "explanation": "Switch có System ID nhỏ hơn quyết định cổng hoạt động. Khi hai đầu giữ cùng system-priority mặc định, địa chỉ MAC nhỏ hơn phân định kết quả. Số cổng và VLAN không tham gia so sánh này.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 9, 17."
+  },
+  {
+    "tier": "main",
+    "prompt": "Câu 24. Switch nào sẽ quyết định Active Port nếu không cấu hình system-priority?",
+    "options": [
+      "Switch có địa chỉ MAC lớn hơn",
+      "Switch có system-priority nhỏ hơn",
+      "Switch có số lượng port nhiều hơn",
+      "Switch có VLAN thấp hơn"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 24",
+    "explanation": "System-priority là thành phần được xét trước trong System ID. Giá trị nhỏ hơn được ưu tiên khi hai switch có giá trị khác nhau. Số cổng và VLAN không quyết định, MAC lớn hơn cũng không được ưu tiên.\n\nLưu ý: Đề hỏi khi chưa cấu hình system-priority nhưng Word chọn “Switch có system-priority nhỏ hơn”. Hai đầu mặc định cùng 32768 nên khi đó phải so MAC trong System ID. Giữ nguyên đáp án Word để bạn đối chiếu với câu 23.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 9, 17."
+  },
+  {
+    "tier": "main",
+    "prompt": "Công nghệ EtherChannel có thể kết hợp tối đa bao nhiêu đường link vật lý thành một link luận lý?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 25",
+    "explanation": "Một liên kết logic trong phần giới thiệu EtherChannel có tối đa 8 thành viên đang chuyển tiếp. Bốn và sáu là các số lượng chưa đạt giới hạn, còn mười vượt giới hạn này. Con số 16 của LACP tính thêm cả cổng dự phòng.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 3–4, 6."
+  },
+  {
+    "tier": "main",
+    "prompt": "Để sử dụng EtherChannel, hai Switch cần phải được cấu hình các port như thế nào?",
+    "options": [
+      "Không cần cấu hình giống nhau",
+      "Cấu hình giống nhau",
+      "Cấu hình ngẫu nhiên",
+      "Tùy chọn"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 26",
+    "explanation": "Hai switch phải thống nhất các thuộc tính của cổng như tốc độ, duplex và cấu hình VLAN tương ứng. Cấu hình ngẫu nhiên hoặc tùy ý dễ làm nhóm không hình thành. Hai đầu vẫn có thể dùng cặp chế độ thương lượng tương thích như active và passive.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 4, 7."
+  },
+  {
+    "tier": "main",
+    "prompt": "Cách chọn Active Port trong LACP phụ thuộc vào yếu tố nào?",
+    "options": [
+      "Tốc độ đường truyền của port",
+      "VLAN của port",
+      "Port-id (port-priority + số hiệu port)",
+      "MAC của port"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-lan-6-20261214"
+    ],
+    "from": "Mạng-lan-bài-6.docx, câu 27",
+    "explanation": "Port ID gồm port-priority và số hiệu cổng. Nếu độ ưu tiên bằng nhau thì số cổng nhỏ hơn được ưu tiên. Tốc độ và VLAN là điều kiện tương thích, còn địa chỉ MAC tham gia so sánh System ID của switch.\n\nNguồn đối chiếu: chapter06.pdf, trang PDF 9."
+  },
+  {
     "tier": "extra",
     "prompt": "Bốn đường 1 Gbps được gộp thành EtherChannel. Với thuật toán chọn đường theo một luồng và không có cơ chế chia nhỏ luồng, một luồng đơn được ánh xạ vào một thành viên. Giới hạn tốc độ danh nghĩa của luồng đó là gì?",
     "options": [

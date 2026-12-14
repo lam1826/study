@@ -1,5 +1,257 @@
 [
   {
+    "tier": "main",
+    "prompt": "Đặc điểm nào phân biệt RPC một chiều với RPC đồng bộ truyền thống?",
+    "options": [
+      "Client luôn chờ kết quả nghiệp vụ từ server",
+      "Server luôn gửi ACK trước khi xử lý",
+      "Client gửi yêu cầu rồi tiếp tục mà không chờ phản hồi",
+      "Client chỉ có thể gọi thủ tục trên cùng một tiến trình"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 1",
+    "explanation": "RPC một chiều cho phép client tiếp tục ngay sau khi gửi yêu cầu, kể cả khi chưa nhận ACK. Chờ kết quả là đặc điểm của RPC đồng bộ. Gửi ACK trước khi xử lý thuộc biến thể bất đồng bộ trong bài. Lời gọi vẫn có thể đi qua mạng.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 2."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi hai dịch vụ nội bộ cần giao tiếp với tần suất cao, độ trễ thấp và hợp đồng kiểu dữ liệu chặt chẽ, lựa chọn nào phù hợp nhất?",
+    "options": [
+      "gRPC",
+      "REST dành cho API công khai",
+      "GraphQL dành cho giao diện truy vấn linh hoạt",
+      "Long Polling dành cho cập nhật thời gian thực"
+    ],
+    "correct": 0,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 2",
+    "explanation": "gRPC dùng HTTP/2 để truyền nhiều lời gọi trên một kết nối và dùng hợp đồng protobuf để kiểm tra kiểu dữ liệu. REST phù hợp với API công khai, GraphQL cho phép chọn trường dữ liệu, còn Long Polling chờ bản cập nhật. Các đặc điểm ấy không giải quyết đồng thời yêu cầu về độ trễ và hợp đồng kiểu của đề.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 3–7."
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai thông tin nào có trong một Status được truyền qua RpcException? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "StatusCode mô tả loại lỗi",
+      "Detail mô tả chi tiết lỗi",
+      "Toàn bộ mã nguồn của server",
+      "Danh sách tất cả lời gọi trước đó của client"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 3",
+    "explanation": "StatusCode cho biết loại lỗi để client chọn cách xử lý. Detail cung cấp thông điệp cụ thể, chẳng hạn lý do phép chia thất bại. Đối tượng Status trong ví dụ không mang mã nguồn máy chủ hay lịch sử lời gọi.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 12–13."
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai thao tác nào cần thiết để đưa một gRPC service vào ứng dụng ASP.NET Core? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Đăng ký gRPC bằng builder.Services.AddGrpc()",
+      "Ánh xạ lớp dịch vụ bằng app.MapGrpcService<T>()",
+      "Đăng ký mọi RPC bằng app.MapGet()",
+      "Tự serialize mọi message thành JSON trước khi gửi"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 4",
+    "explanation": "AddGrpc đăng ký các dịch vụ cần thiết vào bộ chứa phụ thuộc. MapGrpcService<T> đưa lớp triển khai ra các tuyến gRPC. Không cần tự ánh xạ từng thủ tục bằng MapGet hay chuyển message sang JSON vì thư viện xử lý hợp đồng protobuf.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 10, 17."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi một lời gọi đồng thời có deadline và CancellationToken, hai phát biểu nào đúng? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "Điều kiện xảy ra trước có thể làm lời gọi kết thúc trước",
+      "Hủy token trước deadline có thể dẫn đến trạng thái Cancelled",
+      "Deadline luôn được ưu tiên bất kể token bị hủy lúc nào",
+      "Cả hai cơ chế đều chỉ có tác dụng sau khi lời gọi thành công"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 5",
+    "explanation": "Nếu deadline là 5 giây và token bị hủy ở giây thứ 2, lời gọi có thể kết thúc với Cancelled ngay lúc đó. Nếu hết hạn trước, trạng thái là DeadlineExceeded. Cả hai đều tác động khi lời gọi đang diễn ra, thứ tự xảy ra quyết định kết quả.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 13."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi một lời gọi vượt quá deadline, mã trạng thái nào được dùng để biểu diễn tình huống đó?",
+    "options": [
+      "Cancelled",
+      "InvalidArgument",
+      "DeadlineExceeded",
+      "NotFound"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 6",
+    "explanation": "Vượt thời hạn của lời gọi dẫn tới DeadlineExceeded. Cancelled ứng với việc chủ động hủy, InvalidArgument báo đối số không hợp lệ, còn NotFound báo không tìm thấy đối tượng.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 12–13."
+  },
+  {
+    "tier": "main",
+    "prompt": "Vai trò chính của client stub trong một lời gọi RPC là gì?",
+    "options": [
+      "Thực thi trực tiếp logic nghiệp vụ của máy chủ",
+      "Đóng gói tham số và gửi yêu cầu đến phía máy chủ",
+      "Lưu trữ lâu dài kết quả của mọi lời gọi RPC",
+      "Thay thế hoàn toàn thủ tục thật ở phía máy chủ"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 7",
+    "explanation": "Client stub nhận tham số từ chương trình gọi, đóng gói chúng thành thông điệp và gửi sang máy chủ. Server stub mới mở gói để gọi thủ tục thật. Client stub không thay thế nghiệp vụ trên máy chủ hay lưu trữ lâu dài mọi kết quả.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 1–2."
+  },
+  {
+    "tier": "main",
+    "prompt": "Vai trò của GrpcChannel ở phía máy khách là gì?",
+    "options": [
+      "Chứa định nghĩa schema của Protocol Buffers",
+      "Biểu diễn kênh giao tiếp HTTP/2 tới máy chủ gRPC",
+      "Thay thế lớp client được sinh từ .proto",
+      "Lưu các lỗi nghiệp vụ đã xảy ra trên server"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 8",
+    "explanation": "GrpcChannel biểu diễn kênh HTTP/2 mà nhiều lời gọi có thể dùng chung. Lớp client sinh từ hợp đồng sử dụng kênh này. Cấu trúc message nằm trong .proto, còn lỗi của lời gọi được xử lý riêng.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 11."
+  },
+  {
+    "tier": "main",
+    "prompt": "Vì sao các lời gọi gRPC phía client trong .NET thường có hậu tố Async?",
+    "options": [
+      "Vì service gRPC không thể trả phản hồi trực tiếp",
+      "Vì protobuf chỉ hỗ trợ hàm bất đồng bộ",
+      "Vì mọi lời gọi mạng được xử lý theo mô hình bất đồng bộ",
+      "Vì HTTP/2 không hỗ trợ lời gọi đồng bộ ở tầng vận chuyển"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 9",
+    "explanation": "Trong ví dụ .NET, client dùng await với AddAsync hoặc DivideAsync để chờ kết quả mà không giữ luồng bị chặn. Unary RPC vẫn có phản hồi. Hậu tố này thể hiện cách gọi bất đồng bộ của API, không phải giới hạn của protobuf hay HTTP/2.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 11–12."
+  },
+  {
+    "tier": "main",
+    "prompt": "Trong khai báo protobuf, số thứ tự của một trường message được dùng chủ yếu để làm gì?",
+    "options": [
+      "Chỉ định giá trị mặc định cho trường",
+      "Nhận diện trường trong quá trình tuần tự hóa nhị phân",
+      "Xác định thứ tự gọi các phương thức RPC",
+      "Chọn cổng mạng cho dịch vụ gRPC"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 10",
+    "explanation": "Khi giải mã dữ liệu nhị phân, protobuf dựa vào số trường để nhận ra giá trị thuộc trường nào. Chẳng hạn số 1 trong khai báo trường a là định danh, không phải giá trị mặc định, thứ tự gọi thủ tục hay cổng mạng.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 5, 8."
+  },
+  {
+    "tier": "main",
+    "prompt": "Vai trò của file .proto trong giao tiếp gRPC là gì?",
+    "options": [
+      "Chỉ lưu cấu hình triển khai của máy chủ",
+      "Mô tả hợp đồng gồm message và service để sinh mã giao tiếp",
+      "Chỉ chứa dữ liệu mẫu dùng khi kiểm thử",
+      "Thay thế hoàn toàn mã nghiệp vụ của dịch vụ"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 11",
+    "explanation": "Message xác định cấu trúc dữ liệu và service khai báo các RPC. Từ hợp đồng này, công cụ sinh lớp giao tiếp cho hai phía. Tệp .proto không chỉ chứa cấu hình hay dữ liệu thử và lập trình viên vẫn phải viết nghiệp vụ.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 5, 7–9."
+  },
+  {
+    "tier": "main",
+    "prompt": "Deadline trong gRPC dùng để làm gì?",
+    "options": [
+      "Chỉ định thời điểm server phải khởi động",
+      "Giới hạn tổng thời gian một lời gọi được phép tồn tại",
+      "Đặt thời gian sống của tệp .proto",
+      "Xác định số lần client được phép gọi một service"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 12",
+    "explanation": "Deadline đặt mốc kết thúc cho toàn bộ một lời gọi, giúp client tránh chờ vô hạn và server biết thời gian còn lại. Mốc này không điều khiển giờ khởi động server, tuổi thọ tệp hợp đồng hay số lượt gọi.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 13."
+  },
+  {
+    "tier": "main",
+    "prompt": "Giá trị GrpcServices=\"Server\" trong khai báo <Protobuf> có ý nghĩa gì?",
+    "options": [
+      "Bật chế độ truyền dữ liệu bằng JSON",
+      "Yêu cầu chỉ sinh lớp máy khách",
+      "Yêu cầu sinh mã cần thiết cho phía máy chủ",
+      "Tự động triển khai dịch vụ lên máy chủ từ xa"
+    ],
+    "correct": 2,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 13",
+    "explanation": "Trong dự án máy chủ, GrpcServices=\"Server\" yêu cầu sinh lớp cơ sở để lập trình viên triển khai dịch vụ. Giá trị \"Client\" mới dùng cho phía gọi. Tùy chọn sinh mã này không đổi định dạng truyền sang JSON và cũng không triển khai ứng dụng.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 8–9."
+  },
+  {
+    "tier": "main",
+    "prompt": "Hai thành phần nào là trụ cột kỹ thuật của gRPC được dùng để tăng hiệu quả giao tiếp và định nghĩa hợp đồng? (Sinh viên chọn 2 đáp án đúng nhất)",
+    "options": [
+      "HTTP/2 làm tầng vận chuyển",
+      "Protocol Buffers làm IDL và định dạng tuần tự hóa",
+      "HTML làm định dạng thông điệp nhị phân",
+      "HTTP/1.1 bắt buộc cho mọi kết nối"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 14",
+    "explanation": "HTTP/2 đảm nhiệm vận chuyển, còn Protocol Buffers mô tả giao diện và mã hóa thông điệp dạng nhị phân. HTML không giữ vai trò của protobuf. HTTP/1.1 không phải tầng vận chuyển được trình bày cho gRPC trong bài.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 3–5."
+  },
+  {
+    "tier": "main",
+    "prompt": "Khi nhiều thủ tục RPC có cùng hình dạng dữ liệu đầu vào và đầu ra, cách thiết kế hợp đồng nào phù hợp?",
+    "options": [
+      "Bắt buộc tạo một message hoàn toàn mới cho từng thủ tục",
+      "Có thể dùng chung các message để giảm trùng lặp",
+      "Bỏ message và truyền trực tiếp chuỗi JSON",
+      "Chuyển mọi thủ tục sang bidirectional streaming"
+    ],
+    "correct": 1,
+    "sources": [
+      "lms-distributed-5-20261214"
+    ],
+    "from": "Phân-tán-bài-5.docx, câu 15",
+    "explanation": "Các phép Add, Subtract, Multiply và Divide cùng nhận hai toán hạng và trả một kết quả nên dùng chung CalcRequest và CalcReply. Tạo bốn cặp giống nhau gây lặp. Đổi sang JSON hay streaming làm thay đổi cách giao tiếp mà không giải quyết việc trùng cấu trúc.\n\nNguồn đối chiếu: chapter05.pdf, trang PDF 7–8."
+  },
+  {
     "tier": "extra",
     "prompt": "Một dịch vụ gửi một yêu cầu theo dõi tác vụ và muốn nhận liên tiếp nhiều cập nhật tiến độ từ dịch vụ xử lý. Kiểu gRPC nào khớp số lượng thông điệp hai phía?",
     "options": [
